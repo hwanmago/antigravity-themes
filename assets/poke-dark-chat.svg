@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges">
   <defs>
     <!-- Ultra-faint 2x2 pixel matrix (center corridor x=74..246 stays calm & unobstructed) -->
     <pattern id="pixelGrid" width="2" height="2" patternUnits="userSpaceOnUse">
@@ -20,14 +20,14 @@
       50%, 100% { opacity: 0.16; }
     }
     .mouse-b, .lizard-b, .zap-a, .zap-b, .flame-a, .flame-b { opacity: 0; }
-    .patrol-mouse { animation: patrolMouse 12s steps(12, end) infinite; }
+    .patrol-mouse { animation: patrolMouse 12s steps(11, end) infinite; }
     .flip-mouse { transform-origin: 8px 8px; animation: flipMouse 12s steps(1, end) infinite; }
     .hop-mouse { animation: hopMouse 12s steps(1, end) infinite; }
     .mouse-a { animation: walkA 0.6s steps(1, end) infinite; }
     .mouse-b { opacity: 0; animation: walkB 0.6s steps(1, end) infinite; }
     .zap-a { opacity: 0; animation: zapA 12s steps(1, end) infinite; }
     .zap-b { opacity: 0; animation: zapB 12s steps(1, end) infinite; }
-    .patrol-lizard { animation: patrolLizard 15s steps(12, end) infinite; }
+    .patrol-lizard { animation: patrolLizard 15s steps(11, end) infinite; }
     .flip-lizard { transform-origin: 8px 8px; animation: flipLizard 15s steps(1, end) infinite; }
     .hop-lizard { animation: hopLizard 15s steps(1, end) infinite; }
     .lizard-a { animation: walkA 0.56s steps(1, end) infinite; }
@@ -36,7 +36,7 @@
     .flame-b { opacity: 0; animation: flameB 15s steps(1, end) infinite; }
     @keyframes patrolMouse {
       0%, 4% { transform: translateX(0px); }
-      40%, 54% { transform: translateX(24px); }
+      40%, 54% { transform: translateX(22px); }
       90%, 100% { transform: translateX(0px); }
     }
     @keyframes flipMouse {
@@ -65,7 +65,7 @@
     }
     @keyframes patrolLizard {
       0%, 6% { transform: translateX(0px); }
-      44%, 58% { transform: translateX(-24px); }
+      44%, 58% { transform: translateX(-22px); }
       92%, 100% { transform: translateX(0px); }
     }
     @keyframes flipLizard {
@@ -159,9 +159,9 @@
 
   <!-- Scaled 16x16 animated pixel companions (scale 0.625 => 10x10 SVG units, feet at y=157) -->
   <g opacity="1">
-    <g transform="translate(106, 147)">
+    <g transform="translate(114, 161)">
       <g class="patrol-mouse">
-        <g transform="scale(0.625)">
+        <g transform="scale(0.375)">
           <rect x="4" y="15" width="9" height="1" fill="#080A10" fill-opacity="0.45"/>
           <g class="flip-mouse">
             <g class="hop-mouse">
@@ -174,9 +174,9 @@
         </g>
       </g>
     </g>
-    <g transform="translate(204, 147)">
+    <g transform="translate(200, 161)">
       <g class="patrol-lizard">
-        <g transform="scale(0.625)">
+        <g transform="scale(0.375)">
           <rect x="4" y="15" width="9" height="1" fill="#080A10" fill-opacity="0.45"/>
           <g class="flip-lizard">
             <g class="hop-lizard">

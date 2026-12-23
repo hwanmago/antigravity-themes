@@ -167,9 +167,9 @@
 
   <!-- Scaled 16x16 animated pixel companions (scale 0.625 => 10x10 SVG units, feet at y=89) -->
   <g opacity="1">
-    <g transform="translate(108, 79)">
+    <g transform="translate(110, 84)">
       <g class="patrol-mouse">
-        <g transform="scale(0.625)">
+        <g transform="scale(0.375)">
           <rect x="4" y="15" width="9" height="1" fill="#080A10" fill-opacity="0.45"/>
           <g class="flip-mouse">
             <g class="hop-mouse">
@@ -182,9 +182,9 @@
         </g>
       </g>
     </g>
-    <g transform="translate(202, 79)">
+    <g transform="translate(204, 84)">
       <g class="patrol-lizard">
-        <g transform="scale(0.625)">
+        <g transform="scale(0.375)">
           <rect x="4" y="15" width="9" height="1" fill="#080A10" fill-opacity="0.45"/>
           <g class="flip-lizard">
             <g class="hop-lizard">
