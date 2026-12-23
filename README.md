@@ -47,7 +47,7 @@ Modeled after the minimalist Light Table and Bubbleship HUD graphics from *Obliv
 
 ### 2. Matrix CRT (`Dark`)
 
-Modeled after the 1999 Blu-ray transfer of *The Matrix*: cool ice/mint-white leading heads (`#ECEDF1` / `#D8FFE8` / `#87DCBB`) with soft optical halation stepping through vivid emerald-teal (`#42DC9B` → `#12BA67`) into deep forest-teal over pure obsidian void, irregular mirrored half-width katakana rain, faint 4px CRT scanlines, numeric trace grids, and the `Call trans opt` / `Trace program: running` prompt.
+Modeled after the 1999 Blu-ray transfer of *The Matrix*: dense, multi-depth falling Digital Rain across both Home and Chat with cool ice/mint-white leading heads (`#ECEDF1` / `#D8FFE8` / `#87DCBB`), soft optical halation stepping through vivid emerald-teal (`#42DC9B` → `#12BA67`) into forest-teal over obsidian void, mirrored half-width katakana streams with paired double-waves, ultra-faint 4px CRT scanlines, a whisper-dim central rain wash, a clean rail-free chat layout, and the `Call trans opt` / `Trace program: running` prompt.
 
 | Home | Chat |
 | :---: | :---: |

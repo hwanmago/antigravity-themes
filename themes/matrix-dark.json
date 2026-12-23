@@ -46,17 +46,12 @@
     "home": {
       "src": "assets/matrix-home.svg",
       "rendering": "auto",
-      "opacity": 0.62
+      "opacity": 0.72
     },
     "chat": {
       "src": "assets/matrix-chat.svg",
       "rendering": "auto",
-      "opacity": 0.48
-    },
-    "chatColumn": {
-      "src": "assets/matrix-chat-column.svg",
-      "rendering": "auto",
-      "opacity": 0.46
+      "opacity": 0.62
     }
   }
 }
