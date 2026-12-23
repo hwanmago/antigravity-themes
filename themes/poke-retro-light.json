@@ -46,12 +46,12 @@
     "home": {
       "src": "assets/poke-light-home.svg",
       "rendering": "pixelated",
-      "opacity": 0.5
+      "opacity": 0.54
     },
     "chat": {
       "src": "assets/poke-light-chat.svg",
       "rendering": "pixelated",
-      "opacity": 0.38
+      "opacity": 0.46
     },
     "chatColumn": {
       "src": "assets/poke-light-chat-column.svg",
