@@ -2,6 +2,16 @@
 
 Curated collection of eye-comfortable cinematic, retro pixel-art, and anime-inspired UI themes for **Google Antigravity** — packaged as a single theme pack plugin with custom color palettes, Prism syntax highlighting, and lightweight animated SVG wallpapers (including native `rendering: "pixelated"` pixel art).
 
+## Live Preview
+
+### Animated Pixel Companions (2-Frame Skill FX · All 7 Themes)
+
+![Animated pixel companions firing live 2-frame skill FX above the chat composer](previews/threads-companions.gif)
+
+### Full 14-Theme Showcase (16 Presets · Dark & Light)
+
+![Full 14-theme Antigravity Themes showcase reel](previews/threads-showcase.gif)
+
 ## Included Themes (14 Themes · 16 Presets)
 
 | Theme | Mode | Aesthetic | Base | Accent |
