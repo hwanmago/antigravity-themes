@@ -46,12 +46,12 @@
     "home": {
       "src": "assets/jurassic-home.svg",
       "rendering": "auto",
-      "opacity": 0.54
+      "opacity": 0.64
     },
     "chat": {
       "src": "assets/jurassic-chat.svg",
       "rendering": "auto",
-      "opacity": 0.44
+      "opacity": 0.50
     },
     "chatColumn": {
       "src": "assets/jurassic-chat-column.svg",

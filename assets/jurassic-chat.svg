@@ -41,21 +41,59 @@
       <stop offset="28%" stop-color="#6AD48E" stop-opacity="0.60"/>
       <stop offset="100%" stop-color="#6AD48E" stop-opacity="0.22"/>
     </linearGradient>
+
+    <!-- Right flank bio-tracker panel backdrop gradient -->
+    <linearGradient id="bioPanelFill" gradientUnits="userSpaceOnUse" x1="1471" y1="290" x2="1564" y2="565">
+      <stop offset="0%" stop-color="#0E1A14" stop-opacity="0.70"/>
+      <stop offset="50%" stop-color="#0A130F" stop-opacity="0.56"/>
+      <stop offset="100%" stop-color="#090E0C" stop-opacity="0.66"/>
+    </linearGradient>
+
+    <!-- Bio-tracker T-Rex head fill -->
+    <linearGradient id="bioRexFill" gradientUnits="userSpaceOnUse" x1="1484" y1="358" x2="1560" y2="478">
+      <stop offset="0%" stop-color="#182B22" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#0C1712" stop-opacity="0.84"/>
+    </linearGradient>
+
+    <!-- Subtle inner mouth depth on bio-tracker T-Rex -->
+    <linearGradient id="bioMouthDepth" gradientUnits="userSpaceOnUse" x1="1540" y1="406" x2="1494" y2="424">
+      <stop offset="0%" stop-color="#4A1A14" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#090E0C" stop-opacity="0.16"/>
+    </linearGradient>
+
+    <!-- Clipping box so right bio-tracker stays strictly inside x=1471..1564 -->
+    <clipPath id="bioClip">
+      <rect x="1471" y="294" width="93" height="190"/>
+    </clipPath>
   </defs>
 
   <style>
     .volt-drift {
       animation: driftY 16s ease-in-out infinite;
     }
-    .sensor-ping {
-      transform-box: fill-box;
-      transform-origin: center;
+    /* Explicit SVG transform-origin coordinates */
+    .sensor-ping-l {
+      transform-origin: 414px 756px;
       animation: pingRing 7.6s ease-out infinite;
     }
-    .sensor-ping-b {
-      transform-box: fill-box;
-      transform-origin: center;
+    .sensor-ping-r {
+      transform-origin: 1518px 756px;
       animation: pingRing 7.6s ease-out infinite 3.8s;
+    }
+    .bio-roar-1 {
+      transform-origin: 1484px 412px;
+      animation: bioRoarPulse 3.8s ease-out infinite;
+    }
+    .bio-roar-2 {
+      transform-origin: 1484px 412px;
+      animation: bioRoarPulse 3.8s ease-out infinite 1.9s;
+    }
+    .bio-jaw {
+      transform-origin: 916px 342px;
+      animation: bioJawCycle 7.5s ease-in-out infinite;
+    }
+    .bio-scanline {
+      animation: bioScan 9s ease-in-out infinite;
     }
     .rail-glide {
       animation: glideX 11s ease-in-out infinite;
@@ -68,16 +106,34 @@
       font-size: 9px;
       letter-spacing: 0.14em;
       fill: #6AD48E;
-      fill-opacity: 0.56;
+      fill-opacity: 0.62;
+    }
+    .bio-mono {
+      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.12em;
     }
     @keyframes driftY {
       0%, 100% { transform: translateY(-28px); }
       50% { transform: translateY(34px); }
     }
     @keyframes pingRing {
-      0% { transform: scale(0.45); opacity: 0.62; }
-      72% { transform: scale(1.85); opacity: 0; }
-      100% { transform: scale(1.85); opacity: 0; }
+      0% { transform: scale(0.45); opacity: 0.68; }
+      72% { transform: scale(1.75); opacity: 0; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+    @keyframes bioRoarPulse {
+      0% { transform: translateX(2px) scale(0.86); opacity: 0; }
+      22% { opacity: 0.84; }
+      100% { transform: translateX(-8px) scale(1.22); opacity: 0; }
+    }
+    @keyframes bioJawCycle {
+      0%, 100% { transform: rotate(-3deg); }
+      24%, 44% { transform: rotate(6deg); }
+      72% { transform: rotate(-1deg); }
+    }
+    @keyframes bioScan {
+      0%, 100% { transform: translateY(0px); opacity: 0.14; }
+      50% { transform: translateY(126px); opacity: 0.36; }
     }
     @keyframes glideX {
       0%, 100% { transform: translateX(-280px); opacity: 0.30; }
@@ -85,15 +141,19 @@
     }
     @keyframes latchBlink {
       0%, 100% { opacity: 0.38; }
-      50% { opacity: 0.92; }
+      50% { opacity: 0.94; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .volt-drift, .sensor-ping, .sensor-ping-b, .rail-glide, .latch-pulse {
+      .volt-drift, .sensor-ping-l, .sensor-ping-r,
+      .bio-roar-1, .bio-roar-2, .bio-jaw, .bio-scanline,
+      .rail-glide, .latch-pulse {
         animation: none;
       }
-      .sensor-ping, .sensor-ping-b {
-        opacity: 0.28;
-      }
+      .sensor-ping-l, .sensor-ping-r { opacity: 0.34; transform: none; }
+      .bio-roar-1 { opacity: 0.64; transform: none; }
+      .bio-roar-2 { opacity: 0.32; transform: none; }
+      .bio-jaw { transform: rotate(0deg); }
+      .bio-scanline { opacity: 0; }
     }
   </style>
 
@@ -103,7 +163,7 @@
   <!-- Ultra-faint flank GIS micro-grid (center corridor x=460..1460 calm & clear) -->
   <rect x="0" y="0" width="1920" height="1080" fill="url(#flankGis)" mask="url(#flankMask)"/>
 
-  <!-- Subtle elevation contour arcs tucked strictly inside left flank (x <= 452) -->
+  <!-- Subtle elevation contour arcs tucked strictly inside left flank (x <= 450) -->
   <g fill="none" stroke-linecap="round">
     <path d="M 190 120 C 310 170, 392 260, 408 380 C 424 500, 376 620, 290 720 C 242 776, 206 812, 180 860"
           stroke="#6AD48E" stroke-opacity="0.11" stroke-width="1"/>
@@ -113,7 +173,7 @@
           stroke="#6AD48E" stroke-opacity="0.08" stroke-width="0.8"/>
   </g>
 
-  <!-- Subtle elevation contour arcs tucked strictly inside right flank (x >= 1468) -->
+  <!-- Subtle elevation contour arcs tucked strictly inside right flank (x >= 1470) -->
   <g fill="none" stroke-linecap="round">
     <path d="M 1730 120 C 1610 170, 1528 260, 1512 380 C 1496 500, 1544 620, 1630 720 C 1678 776, 1714 812, 1740 860"
           stroke="#6AD48E" stroke-opacity="0.11" stroke-width="1"/>
@@ -125,14 +185,11 @@
 
   <!-- Left Crop-Safe Flank Voltage Gauge (x=366..448, strictly outside x=460..1460) -->
   <g fill="none">
-    <text x="414" y="268" class="gauge-label" text-anchor="middle" style="fill:#E6A42E;fill-opacity:0.74;">10kV</text>
-    <!-- Main vertical scale & phosphor/amber load column -->
+    <text x="414" y="268" class="gauge-label" text-anchor="middle" style="fill:#E6A42E;fill-opacity:0.78;">10kV</text>
     <line x1="414" y1="286" x2="414" y2="634" stroke="#6AD48E" stroke-opacity="0.24" stroke-width="1"/>
     <rect x="420" y="308" width="4" height="326" fill="url(#voltBarGrad)"/>
-    <!-- Caution top band -->
-    <rect x="420" y="288" width="4" height="16" fill="#EB5D4E" fill-opacity="0.52"/>
+    <rect x="420" y="288" width="4" height="16" fill="#EB5D4E" fill-opacity="0.56"/>
 
-    <!-- Major & minor voltage ticks -->
     <g stroke="#6AD48E">
       <line x1="400" y1="290" x2="414" y2="290" stroke-opacity="0.46" stroke-width="1"/>
       <line x1="407" y1="324" x2="414" y2="324" stroke-opacity="0.20" stroke-width="0.8"/>
@@ -147,10 +204,9 @@
       <line x1="400" y1="630" x2="414" y2="630" stroke-opacity="0.44" stroke-width="1"/>
     </g>
 
-    <!-- Drifting amber voltage index pointer -->
     <g class="volt-drift">
-      <line x1="396" y1="396" x2="428" y2="396" stroke="#E6A42E" stroke-opacity="0.68" stroke-width="1.2"/>
-      <polygon points="431,396 437,392.5 437,399.5" fill="#E6A42E" fill-opacity="0.62"/>
+      <line x1="396" y1="396" x2="428" y2="396" stroke="#E6A42E" stroke-opacity="0.72" stroke-width="1.2"/>
+      <polygon points="431,396 437,392.5 437,399.5" fill="#E6A42E" fill-opacity="0.68"/>
     </g>
   </g>
   <g class="gauge-label" text-anchor="end">
@@ -161,53 +217,143 @@
     <text x="394" y="565">02</text>
     <text x="394" y="633">00</text>
   </g>
-  <text x="414" y="658" class="gauge-label" text-anchor="middle" style="fill-opacity:0.56;font-size:8px;">PERIMETER</text>
+  <text x="414" y="658" class="gauge-label" text-anchor="middle" style="fill-opacity:0.60;font-size:8px;">PERIMETER</text>
 
-  <!-- Right Crop-Safe Flank Voltage Gauge (x=1472..1554, strictly outside x=460..1460) -->
-  <g fill="none">
-    <text x="1506" y="268" class="gauge-label" text-anchor="middle" style="fill:#E6A42E;fill-opacity:0.74;">10kV</text>
-    <line x1="1506" y1="286" x2="1506" y2="634" stroke="#6AD48E" stroke-opacity="0.24" stroke-width="1"/>
-    <rect x="1496" y="308" width="4" height="326" fill="url(#voltBarGrad)"/>
-    <rect x="1496" y="288" width="4" height="16" fill="#EB5D4E" fill-opacity="0.52"/>
+  <!-- ====================================================================== -->
+  <!-- Right Crop-Safe Flank (x=1471..1564): Specimen Bio-Tracker Panel      -->
+  <!-- Fierce chiseled left-facing T-Rex profile with acoustic roar arcs      -->
+  <!-- ====================================================================== -->
+  <g id="specimen-bio-tracker">
+    <rect x="1471" y="292" width="93" height="264" rx="2" fill="url(#bioPanelFill)" stroke="#6AD48E" stroke-opacity="0.24" stroke-width="0.9"/>
 
-    <g stroke="#6AD48E">
-      <line x1="1506" y1="290" x2="1520" y2="290" stroke-opacity="0.46" stroke-width="1"/>
-      <line x1="1506" y1="324" x2="1513" y2="324" stroke-opacity="0.20" stroke-width="0.8"/>
-      <line x1="1506" y1="358" x2="1520" y2="358" stroke-opacity="0.38" stroke-width="1"/>
-      <line x1="1506" y1="392" x2="1513" y2="392" stroke-opacity="0.20" stroke-width="0.8"/>
-      <line x1="1506" y1="426" x2="1520" y2="426" stroke-opacity="0.38" stroke-width="1"/>
-      <line x1="1506" y1="460" x2="1513" y2="460" stroke-opacity="0.20" stroke-width="0.8"/>
-      <line x1="1506" y1="494" x2="1520" y2="494" stroke-opacity="0.38" stroke-width="1"/>
-      <line x1="1506" y1="528" x2="1513" y2="528" stroke-opacity="0.20" stroke-width="0.8"/>
-      <line x1="1506" y1="562" x2="1520" y2="562" stroke-opacity="0.38" stroke-width="1"/>
-      <line x1="1506" y1="596" x2="1513" y2="596" stroke-opacity="0.20" stroke-width="0.8"/>
-      <line x1="1506" y1="630" x2="1520" y2="630" stroke-opacity="0.44" stroke-width="1"/>
+    <!-- Industrial amber corner L-brackets -->
+    <g fill="none" stroke="#E6A42E" stroke-opacity="0.72" stroke-width="1.2">
+      <path d="M 1471 304 L 1471 292 L 1483 292"/>
+      <path d="M 1552 292 L 1564 292 L 1564 304"/>
+      <path d="M 1471 544 L 1471 556 L 1483 556"/>
+      <path d="M 1552 556 L 1564 556 L 1564 544"/>
     </g>
 
-    <g class="volt-drift">
-      <line x1="1492" y1="396" x2="1524" y2="396" stroke="#E6A42E" stroke-opacity="0.68" stroke-width="1.2"/>
-      <polygon points="1489,396 1483,392.5 1483,399.5" fill="#E6A42E" fill-opacity="0.62"/>
-    </g>
-  </g>
-  <g class="gauge-label">
-    <text x="1526" y="293">10</text>
-    <text x="1526" y="361">08</text>
-    <text x="1526" y="429">06</text>
-    <text x="1526" y="497">04</text>
-    <text x="1526" y="565">02</text>
-    <text x="1526" y="633">00</text>
-  </g>
-  <text x="1506" y="658" class="gauge-label" text-anchor="middle" style="fill-opacity:0.56;font-size:8px;">PERIMETER</text>
+    <text x="1517.5" y="311" class="bio-mono" font-size="7.2" fill="#E6A42E" fill-opacity="0.92" text-anchor="middle">SPECIMEN-01</text>
+    <line x1="1479" y1="319" x2="1556" y2="319" stroke="#6AD48E" stroke-opacity="0.28" stroke-width="0.8"/>
 
-  <!-- Slow flank thermal sensor pings -->
+    <!-- Inner fierce roaring T-Rex profile facing LEFT (mirrored exact hero geometry!) -->
+    <g clip-path="url(#bioClip)">
+      <g stroke="#6AD48E" stroke-opacity="0.10" stroke-width="0.6">
+        <line x1="1496" y1="330" x2="1496" y2="482"/>
+        <line x1="1518" y1="330" x2="1518" y2="482"/>
+        <line x1="1540" y1="330" x2="1540" y2="482"/>
+        <line x1="1476" y1="364" x2="1560" y2="364"/>
+        <line x1="1476" y1="408" x2="1560" y2="408"/>
+        <line x1="1476" y1="452" x2="1560" y2="452"/>
+      </g>
+
+      <line x1="1472" y1="340" x2="1563" y2="340" stroke="#6AD48E" stroke-width="0.9" class="bio-scanline"/>
+
+      <!-- Leftward pulsing roar arcs cleanly inside panel border & outside snout -->
+      <g fill="none" stroke-linecap="round">
+        <path class="bio-roar-1" d="M 1488 408 A 16 16 0 0 0 1489 434" stroke="#E6A42E" stroke-width="1.2"/>
+        <path class="bio-roar-2" d="M 1482 402 A 24 24 0 0 0 1483 440" stroke="#EB5D4E" stroke-width="0.95"/>
+      </g>
+
+      <!-- Scaled & mirrored exact roaring T-Rex skull + neck (sharp angular consistency!) -->
+      <g transform="translate(1526, 422) scale(-0.222, 0.222) translate(-960, -340)">
+        <!-- Inner dark throat cavern -->
+        <path d="M 918 338 L 1068 308 L 1038 438 L 916 392 Z" fill="url(#mouthDepth)"/>
+
+        <!-- Hinged lower jaw (pivots around local 916px 342px) -->
+        <g class="bio-jaw">
+          <path d="M 906 346 L 924 342 L 944 362 C 964 380, 992 402, 1020 422 L 1048 436 L 1052 446 L 1042 462 L 1024 466 C 996 456, 960 438, 926 414 C 908 402, 898 386, 900 364 Z"
+                fill="#0E1B15" fill-opacity="0.92"/>
+          <!-- Muscular curved tongue -->
+          <path d="M 936 364 C 962 346, 990 356, 1008 380 C 1018 394, 1022 406, 1018 416 C 1008 414, 992 396, 974 388 C 956 380, 942 376, 934 370 Z"
+                fill="#5D241E" stroke="#EB5D4E" stroke-width="3.6" stroke-opacity="0.82"/>
+          <!-- Lower serrated teeth -->
+          <path d="M 1042 435 L 1040 420 L 1047 439 Z
+                   M 1030 428 L 1032 406 L 1038 433 Z
+                   M 1016 420 L 1020 392 L 1026 426 Z
+                   M 1002 410 L 1006 382 L 1012 416 Z
+                   M 988 399 L 992 374 L 998 405 Z
+                   M 974 388 L 978 368 L 984 394 Z"
+                fill="#E4E8E2"/>
+          <!-- Lower mandible amber outline -->
+          <path d="M 936 355 C 962 380, 996 408, 1048 436 L 1052 446 L 1042 462 L 1024 466 C 994 456, 956 436, 920 410 C 912 404, 907 399, 905 393"
+                fill="none" stroke="#E6A42E" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Upper chiseled skull & flaring muscular neck extending flush to panel bottom divider -->
+        <path d="M 786 620 L 792 488 C 790 450, 798 408, 814 366 C 828 326, 846 286, 868 252 C 880 232, 892 216, 906 204 L 924 192 L 948 193 L 958 202 L 980 190 L 996 196 L 1004 209 L 1032 210 L 1062 218 L 1094 230 L 1114 244 L 1124 264 L 1122 288 L 1112 302 L 1096 310 C 1072 315, 1046 312, 1018 316 C 990 320, 962 328, 932 338 C 922 341, 916 348, 912 362 C 906 388, 900 422, 898 456 L 896 488 L 894 620 Z"
+              fill="#12211A" fill-opacity="0.90"/>
+
+        <!-- Upper serrated fangs -->
+        <path d="M 1112 301 L 1108 321 L 1102 305 Z
+                 M 1098 308 L 1092 331 L 1086 310 Z
+                 M 1081 311 C 1080 324, 1075 335, 1068 345 C 1067 332, 1068 321, 1069 311 Z
+                 M 1064 311 C 1063 327, 1057 342, 1049 354 C 1048 338, 1049 324, 1050 311 Z
+                 M 1046 311 C 1045 326, 1039 340, 1032 350 C 1031 335, 1032 323, 1033 312 Z
+                 M 1028 314 C 1027 326, 1022 337, 1015 346 C 1014 334, 1015 324, 1016 314 Z
+                 M 1009 316 L 1000 342 L 998 319 Z
+                 M 990 321 L 982 341 L 980 324 Z"
+              fill="#E4E8E2"/>
+
+        <!-- Upper amber skull & muscular throat outline flush to panel bottom divider -->
+        <path d="M 786 620 L 792 488 C 790 450, 798 408, 814 366 C 828 326, 846 286, 868 252 C 880 232, 892 216, 906 204 L 924 192 L 948 193 L 958 202 L 980 190 L 996 196 L 1004 209 L 1032 210 L 1062 218 L 1094 230 L 1114 244 L 1124 264 L 1122 288 L 1112 302 L 1096 310 C 1072 315, 1046 312, 1018 316 C 990 320, 962 328, 932 338"
+              fill="none" stroke="#E6A42E" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 906 396 C 901 422, 898 452, 896 488 L 894 620" fill="none" stroke="#E6A42E" stroke-width="6.0" stroke-linecap="round"/>
+
+        <!-- Nostril, antorbital fenestra & neck cervical spine -->
+        <path d="M 1086 244 L 1106 249 L 1110 264 L 1090 263 Z" fill="#060A08" stroke="#E6A42E" stroke-width="3.6"/>
+        <path d="M 1006 230 L 1054 236 L 1066 266 L 1046 286 L 1006 286 L 1002 254 Z"
+              fill="#08100C" fill-opacity="0.56" stroke="#6AD48E" stroke-opacity="0.60" stroke-width="3.4"/>
+        <path d="M 896 238 C 870 278, 848 326, 834 382 C 824 422, 822 456, 824 616"
+              fill="none" stroke="#6AD48E" stroke-opacity="0.50" stroke-width="3.8" stroke-dasharray="18 14"/>
+
+        <!-- Fierce amber almond eye angled downward toward snout -->
+        <path d="M 952 222 L 988 228 L 994 242 L 978 260 L 954 256 L 948 238 Z" fill="#060A08"/>
+        <path d="M 958 228 L 989 235 L 982 245 L 962 241 Z" fill="#E6A42E"/>
+        <path d="M 974 232 L 976.5 237.5 L 974 243 L 971.5 237.5 Z" fill="#090E0C"/>
+        <circle cx="974" cy="237.5" r="3.6" fill="#EB5D4E"/>
+      </g>
+    </g>
+
+    <!-- Lower Bio-Tracker Telemetry Readout -->
+    <line x1="1479" y1="484" x2="1556" y2="484" stroke="#6AD48E" stroke-opacity="0.26" stroke-width="0.8"/>
+    <text x="1517.5" y="502" class="bio-mono" font-size="9.2" font-weight="700" fill="#E4E8E2" fill-opacity="0.90" text-anchor="middle">T-REX</text>
+    <g>
+      <circle cx="1482" cy="518" r="2.1" fill="#EB5D4E" class="latch-pulse"/>
+      <text x="1522" y="520.5" class="bio-mono" font-size="6.4" fill="#EB5D4E" fill-opacity="0.92" text-anchor="middle">SEC-07 · ALERT</text>
+    </g>
+
+    <!-- Acoustic dB micro-bar meter -->
+    <g>
+      <rect x="1481" y="534" width="6" height="8" fill="#5ED486" fill-opacity="0.56"/>
+      <rect x="1489" y="534" width="6" height="8" fill="#5ED486" fill-opacity="0.62"/>
+      <rect x="1497" y="534" width="6" height="8" fill="#5ED486" fill-opacity="0.68"/>
+      <rect x="1505" y="534" width="6" height="8" fill="#E6A42E" fill-opacity="0.74"/>
+      <rect x="1513" y="534" width="6" height="8" fill="#E6A42E" fill-opacity="0.80"/>
+      <rect x="1521" y="534" width="6" height="8" fill="#E6A42E" fill-opacity="0.72"/>
+      <rect x="1529" y="534" width="6" height="8" fill="#EB5D4E" fill-opacity="0.78" class="latch-pulse"/>
+      <rect x="1537" y="534" width="6" height="8" fill="#EB5D4E" fill-opacity="0.86" class="latch-pulse"/>
+      <rect x="1545" y="534" width="6" height="8" fill="#EB5D4E" fill-opacity="0.34"/>
+    </g>
+    <text x="1517.5" y="572" class="gauge-label" text-anchor="middle" style="fill:#E6A42E;fill-opacity:0.64;font-size:7.6;">BIO-TRACK</text>
+  </g>
+
+  <!-- Slow flank thermal sensor pings (with subtle 3-toed T-Rex track inside right sensor y=756) -->
   <g>
-    <circle cx="414" cy="756" r="14" fill="none" stroke="#6AD48E" stroke-width="1" class="sensor-ping"/>
+    <circle cx="414" cy="756" r="14" fill="none" stroke="#6AD48E" stroke-width="1" class="sensor-ping-l"/>
     <circle cx="414" cy="756" r="7" fill="none" stroke="#E6A42E" stroke-opacity="0.36" stroke-width="0.9"/>
     <circle cx="414" cy="756" r="2.2" fill="#E6A42E" fill-opacity="0.72"/>
 
-    <circle cx="1506" cy="756" r="14" fill="none" stroke="#6AD48E" stroke-width="1" class="sensor-ping-b"/>
-    <circle cx="1506" cy="756" r="7" fill="none" stroke="#E6A42E" stroke-opacity="0.36" stroke-width="0.9"/>
-    <circle cx="1506" cy="756" r="2.2" fill="#E6A42E" fill-opacity="0.72"/>
+    <circle cx="1518" cy="756" r="20" fill="none" stroke="#6AD48E" stroke-width="1" class="sensor-ping-r"/>
+    <circle cx="1518" cy="756" r="14" fill="none" stroke="#E6A42E" stroke-opacity="0.42" stroke-width="0.95"/>
+    <g fill="#E6A42E" fill-opacity="0.78">
+      <path d="M 1514.5 760 C 1514.5 763, 1521.5 763, 1521.5 760 C 1521.5 757.8, 1519.8 756.5, 1518 756.5 C 1516.2 756.5, 1514.5 757.8, 1514.5 760 Z"/>
+      <path d="M 1516.5 756 L 1518 747.5 L 1519.5 756 Z"/>
+      <path d="M 1514.6 757.2 L 1510.2 750.8 L 1516.2 755.2 Z"/>
+      <path d="M 1521.4 757.2 L 1525.8 750.8 L 1519.8 755.2 Z"/>
+    </g>
+    <text x="1518" y="788" class="bio-mono" font-size="6.4" fill="#6AD48E" fill-opacity="0.54" text-anchor="middle">TREMOR</text>
   </g>
 
   <!-- Whisper-faint industrial amber/charcoal bottom ticks & horizon hairline -->

@@ -26,7 +26,7 @@ Curated collection of eye-comfortable cinematic, retro pixel-art, and anime-insp
 | **Dragon Radar** | Dark | Emerald radar dial, 4-star orb & mini fighter FX | `#0A0D16` | Gi orange + energy-wave cyan |
 | **Grand Line Log** | Dark | Brass nautical chart, Log Pose & mini pirate FX | `#0B1119` | Brass gold + ocean cyan |
 | **Soul Blade** | Dark | Woodblock ink frame, crescent moon & mini swordsmen FX | `#090A0E` | Vermilion-orange + ice-blue |
-| **Jurassic Park 93** | Dark | 1993 IRIX security map, 10kV fence & amber DNA HUD | `#090E0C` | Fossil amber + phosphor green |
+| **Jurassic Park 93** | Dark | 1993 IRIX security map, roaring T-Rex radar & bio-tracker HUD | `#090E0C` | Fossil amber + phosphor green |
 | **Bebop Noir** | Dark | 1998 jazz-noir space bounty terminal & brass vector HUD | `#0B090D` | Jazz brass + CRT cyan |
 | **Case File 4869** | Dark | Mystery brick bezel, keyhole-lens & mini detective/thief FX | `#0B0E17` | Crimson bow-tie + radar cyan |
 | **Touge Drift 86** | Dark | Midnight 11k RPM cluster & mini drift-car backfire FX | `#0B0C10` | Fog-lamp gold + ice cyan |
@@ -149,7 +149,7 @@ Midnight woodblock-ink sword-opera homage rendered on a crisp `320×180` pixelat
 
 ### 11. Jurassic Park 93 (`Dark`)
 
-Restrained 1993 IRIX security console homage rendered as crisp scalable vector HUD art (100% original copyright-safe fan homage — zero copyrighted logos, film stills, trademarks, or proprietary fonts). Features a deep jungle-obsidian base (`#090E0C`), fossil-amber (`#E6A42E`) and phosphor-green (`#6AD48E`) telemetry accents, security perimeter map framing, 10kV fence grid lines, dual amber DNA helix flanking diagrams, and a calm distraction-free center chat corridor (with `prefers-reduced-motion` support).
+Restrained 1993 IRIX security console homage rendered as crisp scalable vector HUD art (100% original copyright-safe fan homage — zero copyrighted logos, film stills, trademarks, or proprietary fonts). Features a deep jungle-obsidian base (`#090E0C`), fossil-amber (`#E6A42E`) and phosphor-green (`#6AD48E`) telemetry accents, an original anatomical roaring T-Rex radar centerpiece with animated hinged jaws and acoustic roar arcs (`SPECIMEN 01 · T-REX · 118 dB`), 10kV fence grid lines, dual amber DNA helix flanking diagrams, a right-flank specimen bio-tracker panel with a mirrored roaring T-Rex profile and 3-toed tremor sensor, and a calm distraction-free center chat corridor (with `prefers-reduced-motion` support).
 
 | Home | Chat |
 | :---: | :---: |
