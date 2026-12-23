@@ -2,7 +2,7 @@
 
 Curated collection of eye-comfortable cinematic & retro pixel-art UI themes for **Google Antigravity** — packaged as a single theme pack plugin with custom color palettes, Prism syntax highlighting, and lightweight animated SVG wallpapers (including native `rendering: "pixelated"` pixel art).
 
-## Included Themes (5 Themes · 6 Presets)
+## Included Themes (6 Themes · 8 Presets)
 
 | Theme | Mode | Aesthetic | Base | Accent |
 | :--- | :---: | :--- | :---: | :---: |
@@ -11,8 +11,9 @@ Curated collection of eye-comfortable cinematic & retro pixel-art UI themes for 
 | **Minority Report** | Dark | PreCrime frosted glass wall & timeline scrubbers | `#091015` | Frosted ice-silver + Redball |
 | **Retro Tetris** | Dark | 8-bit bevel Tetromino playfield & pixel HUD | `#0B0D14` | Classic 7-piece palette |
 | **Game Boy DMG** | Light & Dark | 1989 dot-matrix LCD & RPG double-line frame | `#C4D4A0` / `#0E150F` | Olive green / backlit moss |
+| **Poké Retro** | Dark & Light | Handheld Pokédex bezel & elemental RPG route | `#0D1019` / `#F3F0E6` | Crimson + Fire/Water/Grass/Electric |
 
-All presets pass WCAG AA contrast across body copy, primary controls, accents, and all 18 Prism syntax tokens, and honor `@media (prefers-reduced-motion: reduce)`.
+All presets meet WCAG AA contrast floors (`>= 4.5:1` for body copy & primary controls, `>= 3.0:1` for accents & all 18 Prism syntax tokens) and honor `@media (prefers-reduced-motion: reduce)`.
 
 ---
 
@@ -72,6 +73,22 @@ Nostalgic 1989 dot-matrix LCD + classic RPG dialog frame (100% original pixel ar
 
 ---
 
+### 6. Poké Retro (`Dark` + `Light` Paired)
+
+Classic handheld monster-catching RPG & Pokédex hardware homage (100% original geometric pixel art, zero copyrighted sprites or logos). Features a stepped crimson bezel with glass lens & 3 status LEDs, `LV`/`HP`/`DEX`/`EXP` bitmap status plates, geometric capture-capsule emblem, tall-grass route horizon, double-framed crimson RPG rails, and an elemental Fire/Water/Grass/Electric/Psychic syntax palette.
+
+#### Dark Mode (Night Route / Pokédex Dark)
+| Home | Chat |
+| :---: | :---: |
+| ![Poké Retro Dark Home](previews/preview-poke-dark-home.png) | ![Poké Retro Dark Chat](previews/preview-poke-dark-chat.png) |
+
+#### Light Mode (Day Route / Pokédex Cream)
+| Home | Chat |
+| :---: | :---: |
+| ![Poké Retro Light Home](previews/preview-poke-light-home.png) | ![Poké Retro Light Chat](previews/preview-poke-light-chat.png) |
+
+---
+
 ## Installation
 
 ### macOS / Linux
@@ -97,8 +114,8 @@ git -C ~/.gemini/config/plugins/antigravity-themes pull
 ## How to Apply
 
 1. Open **Settings → Appearance → Preset** in Google Antigravity.
-2. Select **Light** or **Dark** mode (`Game Boy DMG` includes both!).
-3. Pick **Oblivion HUD**, **Matrix CRT**, **Minority Report**, **Retro Tetris**, or **Game Boy DMG**.
+2. Select **Light** or **Dark** mode (`Game Boy DMG` and `Poké Retro` include both!).
+3. Pick **Oblivion HUD**, **Matrix CRT**, **Minority Report**, **Retro Tetris**, **Game Boy DMG**, or **Poké Retro**.
 4. Switch back to **Default** anytime under the same menu.
 
 *(If you just cloned the repo and don't see the presets immediately, refresh or restart the Antigravity desktop app once.)*

@@ -1,0 +1,62 @@
+{
+  "id": "poke-retro-light",
+  "label": "Poké Retro",
+  "mode": "light",
+  "seeds": {
+    "background": "#F3F0E6",
+    "foreground": "#1A2130",
+    "primary": "#C93830",
+    "primaryForeground": "#FAFBF8",
+    "codeForeground": "#1B5A96",
+    "sidebar": "#EAE5D8F2",
+    "card": "#FAF8F2EB",
+    "homeGlow": "#D6453D1A",
+    "border": "#1A213022",
+    "cardBorder": "#C9383042",
+    "link": "#1A5C9E",
+    "success": "#1D6B36",
+    "warning": "#8C5B08",
+    "error": "#BD2C26",
+    "sidebarStrong": "#E2DCCB",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#1A21303D",
+    "cardBorderStrong": "#C938306E"
+  },
+  "syntax": {
+    "comment": "#5A6475",
+    "punctuation": "#465166",
+    "property": "#1B5A96",
+    "deleted": "#BD2C26",
+    "inserted": "#1D6B36",
+    "tag": "#C4322B",
+    "constant": "#8A5506",
+    "number": "#9A4D0C",
+    "string": "#1D6B36",
+    "attrName": "#8A5506",
+    "builtin": "#1A5C9E",
+    "operator": "#3C4A63",
+    "variable": "#1A2130",
+    "attrValue": "#1D6B36",
+    "keyword": "#C4322B",
+    "function": "#1A5C9E",
+    "className": "#6A3B9E",
+    "regex": "#8A5506"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/poke-light-home.svg",
+      "rendering": "pixelated",
+      "opacity": 0.5
+    },
+    "chat": {
+      "src": "assets/poke-light-chat.svg",
+      "rendering": "pixelated",
+      "opacity": 0.38
+    },
+    "chatColumn": {
+      "src": "assets/poke-light-chat-column.svg",
+      "rendering": "auto",
+      "opacity": 0.48
+    }
+  }
+}

@@ -1,8 +1,8 @@
 {
   "name": "antigravity-themes",
   "displayName": "Antigravity Themes",
-  "description": "Curated cinematic and retro pixel-art UI themes for Google Antigravity: Oblivion HUD, Matrix CRT, Minority Report, Retro Tetris, and paired Game Boy DMG (Light + Dark).",
-  "version": "1.0.0",
+  "description": "Curated cinematic and retro pixel-art UI themes for Google Antigravity: Oblivion HUD, Matrix CRT, Minority Report, Retro Tetris, Game Boy DMG (Light + Dark), and Poké Retro (Dark + Light).",
+  "version": "1.1.0",
   "author": {
     "name": "Jung Yoon Hwang",
     "url": "https://github.com/hwanmago"
