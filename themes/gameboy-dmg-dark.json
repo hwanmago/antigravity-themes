@@ -1,0 +1,62 @@
+{
+  "id": "gameboy-dmg-dark",
+  "label": "Game Boy DMG",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0E150F",
+    "foreground": "#CADB9F",
+    "primary": "#8BAC0F",
+    "primaryForeground": "#0B120C",
+    "codeForeground": "#B4D46E",
+    "sidebar": "#0A100BF2",
+    "card": "#141E15EB",
+    "homeGlow": "#8BAC0F1C",
+    "border": "#8BAC0F26",
+    "cardBorder": "#9BBC0F3D",
+    "link": "#A5C953",
+    "success": "#7BC462",
+    "warning": "#D4B055",
+    "error": "#D96B5C",
+    "sidebarStrong": "#070C08",
+    "cardStrong": "#19261B",
+    "borderStrong": "#8BAC0F42",
+    "cardBorderStrong": "#9BBC0F66"
+  },
+  "syntax": {
+    "comment": "#677E58",
+    "punctuation": "#839C6E",
+    "property": "#B9D97A",
+    "deleted": "#D96B5C",
+    "inserted": "#7BC462",
+    "tag": "#9BBC0F",
+    "constant": "#D4B055",
+    "number": "#DEC06A",
+    "string": "#A8D482",
+    "attrName": "#9AC278",
+    "builtin": "#8CC49E",
+    "operator": "#8EA872",
+    "variable": "#CADB9F",
+    "attrValue": "#A8D482",
+    "keyword": "#9BBC0F",
+    "function": "#DCEBB6",
+    "className": "#C9B864",
+    "regex": "#D96B5C"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/gameboy-dark-home.svg",
+      "rendering": "pixelated",
+      "opacity": 0.52
+    },
+    "chat": {
+      "src": "assets/gameboy-dark-chat.svg",
+      "rendering": "pixelated",
+      "opacity": 0.40
+    },
+    "chatColumn": {
+      "src": "assets/gameboy-dark-chat-column.svg",
+      "rendering": "auto",
+      "opacity": 0.48
+    }
+  }
+}

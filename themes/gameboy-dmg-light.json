@@ -1,0 +1,62 @@
+{
+  "id": "gameboy-dmg-light",
+  "label": "Game Boy DMG",
+  "mode": "light",
+  "seeds": {
+    "background": "#C4D4A0",
+    "foreground": "#0F2B0F",
+    "primary": "#1E4A1E",
+    "primaryForeground": "#DCE8B8",
+    "codeForeground": "#1A421A",
+    "sidebar": "#B6C890F2",
+    "card": "#CEDCABEB",
+    "homeGlow": "#E0ECBF26",
+    "border": "#1E4A1E30",
+    "cardBorder": "#0F2B0F4D",
+    "link": "#184735",
+    "success": "#1A4E20",
+    "warning": "#6E460E",
+    "error": "#8A2222",
+    "sidebarStrong": "#AABF82",
+    "cardStrong": "#D6E3B6",
+    "borderStrong": "#1E4A1E52",
+    "cardBorderStrong": "#0F2B0F78"
+  },
+  "syntax": {
+    "comment": "#425B32",
+    "punctuation": "#2B4A28",
+    "property": "#184534",
+    "deleted": "#8A2222",
+    "inserted": "#1A4E20",
+    "tag": "#1C4A22",
+    "constant": "#6E460E",
+    "number": "#6B410C",
+    "string": "#1E5238",
+    "attrName": "#2A4E24",
+    "builtin": "#1B4646",
+    "operator": "#2A4728",
+    "variable": "#0F2B0F",
+    "attrValue": "#1E5238",
+    "keyword": "#133A18",
+    "function": "#0F2B0F",
+    "className": "#593E12",
+    "regex": "#7D2A1C"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/gameboy-light-home.svg",
+      "rendering": "pixelated",
+      "opacity": 0.50
+    },
+    "chat": {
+      "src": "assets/gameboy-light-chat.svg",
+      "rendering": "pixelated",
+      "opacity": 0.38
+    },
+    "chatColumn": {
+      "src": "assets/gameboy-light-chat-column.svg",
+      "rendering": "auto",
+      "opacity": 0.48
+    }
+  }
+}

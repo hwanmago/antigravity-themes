@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1000" preserveAspectRatio="none">
+  <defs>
+    <!-- Frosted transparent glass-pane vertical edge rails (userSpaceOnUse for 0-width lines) -->
+    <linearGradient id="glassRailV" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="982">
+      <stop offset="0%" stop-color="#D8EAF4" stop-opacity="0.26"/>
+      <stop offset="20%" stop-color="#D8EAF4" stop-opacity="0.15"/>
+      <stop offset="78%" stop-color="#D8EAF4" stop-opacity="0.17"/>
+      <stop offset="100%" stop-color="#D8EAF4" stop-opacity="0.26"/>
+    </linearGradient>
+
+    <!-- Soft optical glass edge-glint sweep gliding vertically along rails (userSpaceOnUse) -->
+    <linearGradient id="edgeGlintV" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="210">
+      <stop offset="0%" stop-color="#D8EAF4" stop-opacity="0"/>
+      <stop offset="34%" stop-color="#D8EAF4" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#EFF6FA" stop-opacity="0.68"/>
+      <stop offset="66%" stop-color="#D8EAF4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#D8EAF4" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Subtle milky-white bottom refraction shimmer (userSpaceOnUse for 0-height line) -->
+    <linearGradient id="bottomShimmer" gradientUnits="userSpaceOnUse" x1="220" y1="0" x2="660" y2="0">
+      <stop offset="0%" stop-color="#D8EAF4" stop-opacity="0"/>
+      <stop offset="36%" stop-color="#D8EAF4" stop-opacity="0.24"/>
+      <stop offset="50%" stop-color="#EFF6FA" stop-opacity="0.54"/>
+      <stop offset="64%" stop-color="#D8EAF4" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#D8EAF4" stop-opacity="0"/>
+    </linearGradient>
+
+    <clipPath id="colRailClip">
+      <rect x="0" y="18" width="880" height="964"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .glint-l {
+      animation: railGlintL 13s ease-in-out infinite;
+    }
+    .glint-r {
+      animation: railGlintR 16s ease-in-out infinite 3.5s;
+    }
+    .bottom-refract {
+      animation: refractSweep 8s ease-in-out infinite;
+    }
+    .status-amber {
+      animation: statusSoft 6.5s ease-in-out infinite;
+    }
+    .status-red {
+      animation: statusSoft 6.5s ease-in-out infinite 2.2s;
+    }
+    @keyframes railGlintL {
+      0% { transform: translateY(-210px); opacity: 0; }
+      14% { opacity: 0.85; }
+      86% { opacity: 0.80; }
+      100% { transform: translateY(1000px); opacity: 0; }
+    }
+    @keyframes railGlintR {
+      0% { transform: translateY(1000px); opacity: 0; }
+      14% { opacity: 0.78; }
+      86% { opacity: 0.74; }
+      100% { transform: translateY(-210px); opacity: 0; }
+    }
+    @keyframes refractSweep {
+      0%, 100% { transform: translateX(-180px); opacity: 0.30; }
+      50% { transform: translateX(180px); opacity: 0.78; }
+    }
+    @keyframes statusSoft {
+      0%, 100% { opacity: 0.48; }
+      50% { opacity: 0.92; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .glint-l, .glint-r, .bottom-refract, .status-amber, .status-red {
+        animation: none;
+      }
+    }
+  </style>
+
+  <!-- Frosted transparent glass-pane vertical edge rails (strictly inside outer 20px margins) -->
+  <g fill="none">
+    <line x1="12" y1="18" x2="12" y2="982" stroke="url(#glassRailV)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="18" x2="868" y2="982" stroke="url(#glassRailV)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <!-- Subtle inner refraction hairlines -->
+    <line x1="16" y1="36" x2="16" y2="964" stroke="#E2EBF0" stroke-opacity="0.06" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <line x1="864" y1="36" x2="864" y2="964" stroke="#E2EBF0" stroke-opacity="0.06" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <!-- Whisper-thin bottom glass edge rail -->
+    <line x1="56" y1="982" x2="824" y2="982" stroke="#D8EAF4" stroke-opacity="0.14" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  </g>
+
+  <!-- Delicate timeline graduation ticks along outer rails -->
+  <g fill="none" stroke="#E2EBF0" stroke-width="1">
+    <line x1="8.5" y1="100" x2="12" y2="100" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="100" x2="871.5" y2="100" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="8.5" y1="140" x2="12" y2="140" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="140" x2="871.5" y2="140" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="8.5" y1="180" x2="12" y2="180" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="180" x2="871.5" y2="180" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="8.5" y1="220" x2="12" y2="220" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="220" x2="871.5" y2="220" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="8.5" y1="260" x2="12" y2="260" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="260" x2="871.5" y2="260" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="8.5" y1="300" x2="12" y2="300" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="300" x2="871.5" y2="300" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="8.5" y1="340" x2="12" y2="340" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="340" x2="871.5" y2="340" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="8.5" y1="380" x2="12" y2="380" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="380" x2="871.5" y2="380" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="8.5" y1="420" x2="12" y2="420" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="420" x2="871.5" y2="420" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="8.5" y1="460" x2="12" y2="460" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="460" x2="871.5" y2="460" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="8.5" y1="540" x2="12" y2="540" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="540" x2="871.5" y2="540" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="8.5" y1="580" x2="12" y2="580" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="580" x2="871.5" y2="580" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="8.5" y1="620" x2="12" y2="620" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="620" x2="871.5" y2="620" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="8.5" y1="660" x2="12" y2="660" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="660" x2="871.5" y2="660" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="8.5" y1="700" x2="12" y2="700" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="700" x2="871.5" y2="700" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="8.5" y1="740" x2="12" y2="740" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="740" x2="871.5" y2="740" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="8.5" y1="780" x2="12" y2="780" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="780" x2="871.5" y2="780" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="8.5" y1="820" x2="12" y2="820" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="820" x2="871.5" y2="820" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="8.5" y1="860" x2="12" y2="860" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="860" x2="871.5" y2="860" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="8.5" y1="900" x2="12" y2="900" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <line x1="868" y1="900" x2="871.5" y2="900" stroke-opacity="0.13" vector-effect="non-scaling-stroke"/>
+    <!-- Mid-height subtle frosted registration notches -->
+    <line x1="5" y1="500" x2="18" y2="500" stroke-opacity="0.34" vector-effect="non-scaling-stroke"/>
+    <line x1="862" y1="500" x2="875" y2="500" stroke-opacity="0.34" vector-effect="non-scaling-stroke"/>
+  </g>
+
+  <!-- Soft optical glass edge-glint sweeps (13s / 16s staggered) -->
+  <g clip-path="url(#colRailClip)">
+    <g class="glint-l">
+      <line x1="12" y1="0" x2="12" y2="210" stroke="url(#edgeGlintV)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </g>
+    <g class="glint-r">
+      <line x1="868" y1="0" x2="868" y2="210" stroke="url(#edgeGlintV)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </g>
+  </g>
+
+  <!-- Clean, minimal frosted corner hairlines (sleek glass-edge extensions) -->
+  <g fill="none" stroke="#E2EBF0">
+    <path d="M 12 34 L 12 18 L 36 18" stroke-opacity="0.32" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <path d="M 868 34 L 868 18 L 844 18" stroke-opacity="0.32" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <path d="M 12 962 L 12 982 L 56 982" stroke-opacity="0.36" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <path d="M 868 962 L 868 982 L 824 982" stroke-opacity="0.36" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  </g>
+
+  <!-- Tiny muted PreCrime status ticks at bottom corners (crisp lines avoid object-fill stretch) -->
+  <g fill="none" stroke-linecap="round">
+    <line x1="22" y1="982" x2="23" y2="982" stroke="#D96259" stroke-width="3.6" vector-effect="non-scaling-stroke" class="status-red"/>
+    <line x1="33" y1="982" x2="34" y2="982" stroke="#D19D62" stroke-width="3.2" vector-effect="non-scaling-stroke" class="status-amber"/>
+    <line x1="846" y1="982" x2="847" y2="982" stroke="#D19D62" stroke-width="3.2" vector-effect="non-scaling-stroke" class="status-amber"/>
+    <line x1="857" y1="982" x2="858" y2="982" stroke="#D96259" stroke-width="3.6" vector-effect="non-scaling-stroke" class="status-red"/>
+  </g>
+
+  <!-- Subtle milky-white bottom refraction shimmer (8s) -->
+  <g class="bottom-refract">
+    <line x1="220" y1="982" x2="660" y2="982" stroke="url(#bottomShimmer)" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>

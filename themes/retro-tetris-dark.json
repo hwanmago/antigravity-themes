@@ -1,0 +1,62 @@
+{
+  "id": "retro-tetris-dark",
+  "label": "Retro Tetris",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0B0D14",
+    "foreground": "#E4E9F2",
+    "primary": "#52D6F0",
+    "primaryForeground": "#080B12",
+    "codeForeground": "#8BE4FA",
+    "sidebar": "#080A10F2",
+    "card": "#121622EB",
+    "homeGlow": "#52D6F016",
+    "border": "#8A9BB824",
+    "cardBorder": "#8A9BB83D",
+    "link": "#68D4F5",
+    "success": "#5ED47A",
+    "warning": "#F0C64A",
+    "error": "#EB5E66",
+    "sidebarStrong": "#06080D",
+    "cardStrong": "#161B29",
+    "borderStrong": "#8A9BB83D",
+    "cardBorderStrong": "#8A9BB85E"
+  },
+  "syntax": {
+    "comment": "#68738A",
+    "punctuation": "#8A96B0",
+    "property": "#8BE4FA",
+    "deleted": "#EB5E66",
+    "inserted": "#5ED47A",
+    "tag": "#52D6F0",
+    "constant": "#F0944D",
+    "number": "#F0C64A",
+    "string": "#6EDB88",
+    "attrName": "#B983F5",
+    "builtin": "#6C9EF8",
+    "operator": "#94A8C8",
+    "variable": "#E4E9F2",
+    "attrValue": "#6EDB88",
+    "keyword": "#B983F5",
+    "function": "#68D4F5",
+    "className": "#F0C64A",
+    "regex": "#F0944D"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/tetris-home.svg",
+      "rendering": "pixelated",
+      "opacity": 0.56
+    },
+    "chat": {
+      "src": "assets/tetris-chat.svg",
+      "rendering": "pixelated",
+      "opacity": 0.42
+    },
+    "chatColumn": {
+      "src": "assets/tetris-chat-column.svg",
+      "rendering": "auto",
+      "opacity": 0.48
+    }
+  }
+}

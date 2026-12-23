@@ -1,0 +1,62 @@
+{
+  "id": "oblivion-dark",
+  "label": "Oblivion HUD",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0B0D0F",
+    "foreground": "#DCE1E6",
+    "primary": "#C9D6E0",
+    "primaryForeground": "#0B0D0F",
+    "codeForeground": "#9BC0D8",
+    "sidebar": "#080A0CF2",
+    "card": "#121519EB",
+    "homeGlow": "#B8CAD812",
+    "border": "#DCE3EA17",
+    "cardBorder": "#DCE3EA2B",
+    "link": "#8EB6D0",
+    "success": "#6BC29E",
+    "warning": "#D49A5A",
+    "error": "#E05A4D",
+    "sidebarStrong": "#06080A",
+    "cardStrong": "#161A20",
+    "borderStrong": "#DCE3EA2E",
+    "cardBorderStrong": "#DCE3EA47"
+  },
+  "syntax": {
+    "comment": "#636D77",
+    "punctuation": "#85909B",
+    "property": "#B4C6D4",
+    "deleted": "#E05A4D",
+    "inserted": "#6BC29E",
+    "tag": "#8EB6D0",
+    "constant": "#D49A5A",
+    "number": "#DEAC72",
+    "string": "#9EC4B8",
+    "attrName": "#AAB8C4",
+    "builtin": "#8EB6D0",
+    "operator": "#96A5B4",
+    "variable": "#DCE1E6",
+    "attrValue": "#9EC4B8",
+    "keyword": "#89B2CC",
+    "function": "#E4ECF2",
+    "className": "#D8A66E",
+    "regex": "#E05A4D"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/oblivion-home.svg",
+      "rendering": "auto",
+      "opacity": 0.58
+    },
+    "chat": {
+      "src": "assets/oblivion-chat.svg",
+      "rendering": "auto",
+      "opacity": 0.46
+    },
+    "chatColumn": {
+      "src": "assets/oblivion-chat-column.svg",
+      "rendering": "auto",
+      "opacity": 0.48
+    }
+  }
+}

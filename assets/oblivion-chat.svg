@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Ultra-faint architectural square grid -->
+    <pattern id="flankGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.036" stroke-width="0.8"/>
+    </pattern>
+
+    <!-- Mask showing subtle grid strictly on left/right outer flanks -->
+    <linearGradient id="flankFadeMask" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="22%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="32%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="68%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+    </linearGradient>
+    <mask id="flankMask">
+      <rect x="0" y="0" width="1920" height="1080" fill="url(#flankFadeMask)"/>
+    </mask>
+
+    <!-- Flat horizontal architectural shelf hairline (no 3D floor grid) -->
+    <linearGradient id="shelfLine" gradientUnits="userSpaceOnUse" x1="250" y1="0" x2="1670" y2="0">
+      <stop offset="0%" stop-color="#DCE1E6" stop-opacity="0"/>
+      <stop offset="16%" stop-color="#DCE1E6" stop-opacity="0.20"/>
+      <stop offset="50%" stop-color="#DCE1E6" stop-opacity="0.26"/>
+      <stop offset="84%" stop-color="#DCE1E6" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#DCE1E6" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Subtle gliding flat silver-blue indicator along bottom shelf -->
+    <linearGradient id="shelfCursor" gradientUnits="userSpaceOnUse" x1="760" y1="0" x2="1160" y2="0">
+      <stop offset="0%" stop-color="#8EB6D0" stop-opacity="0"/>
+      <stop offset="40%" stop-color="#8EB6D0" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#DCE1E6" stop-opacity="0.72"/>
+      <stop offset="60%" stop-color="#8EB6D0" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#8EB6D0" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .index-drift {
+      animation: driftY 18s ease-in-out infinite;
+    }
+    .cursor-glide {
+      animation: glideX 9s ease-in-out infinite;
+    }
+    .red-lock {
+      animation: subtleLock 5s ease-in-out infinite;
+    }
+    .tape-label {
+      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      fill: #DCE1E6;
+      fill-opacity: 0.30;
+    }
+    @keyframes driftY {
+      0%, 100% { transform: translateY(-48px); }
+      50% { transform: translateY(48px); }
+    }
+    @keyframes glideX {
+      0%, 100% { transform: translateX(-300px); opacity: 0.35; }
+      50% { transform: translateX(300px); opacity: 0.9; }
+    }
+    @keyframes subtleLock {
+      0%, 100% { opacity: 0.48; }
+      50% { opacity: 0.95; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .index-drift, .cursor-glide, .red-lock {
+        animation: none;
+      }
+    }
+  </style>
+
+  <!-- Matte neutral charcoal base -->
+  <rect x="0" y="0" width="1920" height="1080" fill="#0B0D0F"/>
+
+  <!-- Ultra-faint outer architectural micro-grid (center corridor completely calm) -->
+  <rect x="0" y="0" width="1920" height="1080" fill="url(#flankGrid)" mask="url(#flankMask)"/>
+
+  <!-- Left Bubbleship Aviation Altitude / Pitch Tape (crop-safe x=276..350) -->
+  <g fill="none" stroke="#DCE1E6">
+    <line x1="312" y1="220" x2="312" y2="700" stroke-opacity="0.20" stroke-width="0.9"/>
+    <line x1="298" y1="260" x2="312" y2="260" stroke-opacity="0.34" stroke-width="0.9"/>
+    <line x1="305" y1="300" x2="312" y2="300" stroke-opacity="0.18" stroke-width="0.8"/>
+    <line x1="305" y1="340" x2="312" y2="340" stroke-opacity="0.18" stroke-width="0.8"/>
+    <line x1="296" y1="380" x2="312" y2="380" stroke-opacity="0.36" stroke-width="0.9"/>
+    <line x1="305" y1="420" x2="312" y2="420" stroke-opacity="0.18" stroke-width="0.8"/>
+    <line x1="305" y1="460" x2="312" y2="460" stroke-opacity="0.18" stroke-width="0.8"/>
+    <line x1="296" y1="500" x2="312" y2="500" stroke-opacity="0.36" stroke-width="0.9"/>
+    <line x1="305" y1="540" x2="312" y2="540" stroke-opacity="0.18" stroke-width="0.8"/>
+    <line x1="305" y1="580" x2="312" y2="580" stroke-opacity="0.18" stroke-width="0.8"/>
+    <line x1="298" y1="620" x2="312" y2="620" stroke-opacity="0.34" stroke-width="0.9"/>
+    <line x1="305" y1="660" x2="312" y2="660" stroke-opacity="0.18" stroke-width="0.8"/>
+    <!-- Subtle drifting horizontal index pointer -->
+    <g class="index-drift">
+      <line x1="290" y1="460" x2="318" y2="460" stroke="#7FA6BE" stroke-opacity="0.58" stroke-width="1.2"/>
+      <polygon points="320,460 326,456.5 326,463.5" fill="#DCE1E6" fill-opacity="0.52" stroke="none"/>
+    </g>
+  </g>
+  <g class="tape-label" text-anchor="end">
+    <text x="292" y="263">240</text>
+    <text x="292" y="383">230</text>
+    <text x="292" y="503">220</text>
+    <text x="292" y="623">210</text>
+  </g>
+
+  <!-- Right Bubbleship Aviation Altitude / Pitch Tape (crop-safe x=1570..1644) -->
+  <g fill="none" stroke="#DCE1E6">
+    <line x1="1608" y1="220" x2="1608" y2="700" stroke-opacity="0.20" stroke-width="0.9"/>
+    <line x1="1608" y1="260" x2="1622" y2="260" stroke-opacity="0.34" stroke-width="0.9"/>
+    <line x1="1608" y1="300" x2="1615" y2="300" stroke-opacity="0.18" stroke-width="0.8"/>
+    <line x1="1608" y1="340" x2="1615" y2="340" stroke-opacity="0.18" stroke-width="0.8"/>
+    <line x1="1608" y1="380" x2="1624" y2="380" stroke-opacity="0.36" stroke-width="0.9"/>
+    <line x1="1608" y1="420" x2="1615" y2="420" stroke-opacity="0.18" stroke-width="0.8"/>
+    <line x1="1608" y1="460" x2="1615" y2="460" stroke-opacity="0.18" stroke-width="0.8"/>
+    <line x1="1608" y1="500" x2="1624" y2="500" stroke-opacity="0.36" stroke-width="0.9"/>
+    <line x1="1608" y1="540" x2="1615" y2="540" stroke-opacity="0.18" stroke-width="0.8"/>
+    <line x1="1608" y1="580" x2="1615" y2="580" stroke-opacity="0.18" stroke-width="0.8"/>
+    <line x1="1608" y1="620" x2="1622" y2="620" stroke-opacity="0.34" stroke-width="0.9"/>
+    <line x1="1608" y1="660" x2="1615" y2="660" stroke-opacity="0.18" stroke-width="0.8"/>
+    <!-- Subtle drifting horizontal index pointer -->
+    <g class="index-drift">
+      <line x1="1602" y1="460" x2="1630" y2="460" stroke="#7FA6BE" stroke-opacity="0.58" stroke-width="1.2"/>
+      <polygon points="1600,460 1594,456.5 1594,463.5" fill="#DCE1E6" fill-opacity="0.52" stroke="none"/>
+    </g>
+  </g>
+  <g class="tape-label">
+    <text x="1628" y="263">240</text>
+    <text x="1628" y="383">230</text>
+    <text x="1628" y="503">220</text>
+    <text x="1628" y="623">210</text>
+  </g>
+
+  <!-- Tiny symmetrical flank telemetry waveforms beneath tapes -->
+  <g fill="#DCE1E6" fill-opacity="0.34">
+    <rect x="280" y="758" width="2" height="6"/>
+    <rect x="286" y="753" width="2" height="16"/>
+    <rect x="292" y="756" width="2" height="10"/>
+    <rect x="298" y="749" width="2" height="24" fill="#7FA6BE" fill-opacity="0.52"/>
+    <rect x="304" y="755" width="2" height="12"/>
+    <rect x="310" y="752" width="2" height="18"/>
+    <rect x="316" y="757" width="2" height="8"/>
+    <rect x="322" y="759" width="2" height="4"/>
+
+    <rect x="1596" y="759" width="2" height="4"/>
+    <rect x="1602" y="757" width="2" height="8"/>
+    <rect x="1608" y="752" width="2" height="18"/>
+    <rect x="1614" y="755" width="2" height="12"/>
+    <rect x="1620" y="749" width="2" height="24" fill="#7FA6BE" fill-opacity="0.52"/>
+    <rect x="1626" y="756" width="2" height="10"/>
+    <rect x="1632" y="753" width="2" height="16"/>
+    <rect x="1638" y="758" width="2" height="6"/>
+  </g>
+
+  <!-- Bottom Composer Flat Architectural Optical Shelf (NO 3D perspective Tron grid) -->
+  <g fill="none">
+    <line x1="250" y1="1044" x2="1670" y2="1044" stroke="url(#shelfLine)" stroke-width="1"/>
+    <!-- Delicate registration ticks along bottom shelf -->
+    <g stroke="#DCE1E6" stroke-opacity="0.24" stroke-width="0.9">
+      <line x1="286" y1="1044" x2="286" y2="1052"/>
+      <line x1="360" y1="1044" x2="360" y2="1049" stroke-opacity="0.14"/>
+      <line x1="1560" y1="1044" x2="1560" y2="1049" stroke-opacity="0.14"/>
+      <line x1="1634" y1="1044" x2="1634" y2="1052"/>
+    </g>
+    <!-- Flat silver-blue optical cursor gliding smoothly across bottom hairline -->
+    <g class="cursor-glide">
+      <line x1="760" y1="1044" x2="1160" y2="1044" stroke="url(#shelfCursor)" stroke-width="1.8"/>
+    </g>
+  </g>
+
+  <!-- Flat segmented bottom micro-bar (silver + steel-blue + 1 surgical red lock segment) -->
+  <g>
+    <rect x="286" y="1026" width="12" height="3.5" fill="#DCE1E6" fill-opacity="0.30"/>
+    <rect x="302" y="1026" width="12" height="3.5" fill="#7FA6BE" fill-opacity="0.54"/>
+    <rect x="318" y="1026" width="12" height="3.5" fill="#E05A4D" fill-opacity="0.86" class="red-lock"/>
+
+    <rect x="1590" y="1026" width="12" height="3.5" fill="#E05A4D" fill-opacity="0.86" class="red-lock"/>
+    <rect x="1606" y="1026" width="12" height="3.5" fill="#7FA6BE" fill-opacity="0.54"/>
+    <rect x="1622" y="1026" width="12" height="3.5" fill="#DCE1E6" fill-opacity="0.30"/>
+  </g>
+</svg>

@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Soft outer-flank fade mask keeping central reading corridor calm & unobstructed -->
+    <linearGradient id="flankArcFadeL" gradientUnits="userSpaceOnUse" x1="160" y1="240" x2="420" y2="240">
+      <stop offset="0%" stop-color="#E2EBF0" stop-opacity="0.16"/>
+      <stop offset="58%" stop-color="#D2E6F0" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#D2E6F0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="flankArcFadeR" gradientUnits="userSpaceOnUse" x1="1760" y1="240" x2="1500" y2="240">
+      <stop offset="0%" stop-color="#E2EBF0" stop-opacity="0.16"/>
+      <stop offset="58%" stop-color="#D2E6F0" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#D2E6F0" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Very soft frosted glass tint behind outer arcs -->
+    <radialGradient id="flankGlassL" cx="160" cy="480" r="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D2E6F0" stop-opacity="0.045"/>
+      <stop offset="72%" stop-color="#D2E6F0" stop-opacity="0.018"/>
+      <stop offset="100%" stop-color="#091015" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flankGlassR" cx="1760" cy="480" r="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D2E6F0" stop-opacity="0.045"/>
+      <stop offset="72%" stop-color="#D2E6F0" stop-opacity="0.018"/>
+      <stop offset="100%" stop-color="#091015" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Bottom timeline scrubber ruler fade (userSpaceOnUse for 0-height line) -->
+    <linearGradient id="bottomTrackFade" gradientUnits="userSpaceOnUse" x1="250" y1="0" x2="1670" y2="0">
+      <stop offset="0%" stop-color="#E2EBF0" stop-opacity="0"/>
+      <stop offset="12%" stop-color="#E2EBF0" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#E2EBF0" stop-opacity="0.28"/>
+      <stop offset="88%" stop-color="#E2EBF0" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#E2EBF0" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Gliding frosted-white needle vertical fade (userSpaceOnUse for 0-width line) -->
+    <linearGradient id="needleFade" gradientUnits="userSpaceOnUse" x1="0" y1="1014" x2="0" y2="1056">
+      <stop offset="0%" stop-color="#EFF6FA" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#EFF6FA" stop-opacity="0.64"/>
+      <stop offset="50%" stop-color="#EFF6FA" stop-opacity="0.90"/>
+      <stop offset="70%" stop-color="#EFF6FA" stop-opacity="0.64"/>
+      <stop offset="100%" stop-color="#EFF6FA" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .needle-glide {
+      animation: glideNeedle 14s ease-in-out infinite;
+    }
+    .arc-drift-l {
+      transform-origin: 160px 480px;
+      animation: swayL 18s ease-in-out infinite;
+    }
+    .arc-drift-r {
+      transform-origin: 1760px 480px;
+      animation: swayR 18s ease-in-out infinite;
+    }
+    .dot-pulse {
+      animation: dotSoft 6.8s ease-in-out infinite;
+    }
+    .timecode {
+      font-family: "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      fill: #E2EBF0;
+      fill-opacity: 0.36;
+    }
+    @keyframes glideNeedle {
+      0%, 100% { transform: translateX(-340px); opacity: 0.56; }
+      50% { transform: translateX(340px); opacity: 0.94; }
+    }
+    @keyframes swayL {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+    @keyframes swayR {
+      0%, 100% { transform: rotate(4deg); }
+      50% { transform: rotate(-4deg); }
+    }
+    @keyframes dotSoft {
+      0%, 100% { opacity: 0.56; }
+      50% { opacity: 0.92; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .needle-glide, .arc-drift-l, .arc-drift-r, .dot-pulse {
+        animation: none;
+      }
+    }
+  </style>
+
+  <!-- Calm unobstructed bleach-bypassed charcoal-teal noir base -->
+  <rect x="0" y="0" width="1920" height="1080" fill="#091015"/>
+
+  <!-- Subtle outer-flank frosted glass halos -->
+  <circle cx="160" cy="480" r="270" fill="url(#flankGlassL)"/>
+  <circle cx="1760" cy="480" r="270" fill="url(#flankGlassR)"/>
+
+  <!-- Left Outer-Flank Curved Frosted Glass Scrubber Arc (cx=160, cy=480) -->
+  <g fill="none">
+    <path d="M 231.36 345.79 A 152.00 152.00 0 0 1 231.36 614.21" stroke="url(#flankArcFadeL)" stroke-width="0.9"/>
+    <path d="M 255.00 315.46 A 190.00 190.00 0 0 1 255.00 644.54" stroke="#E2EBF0" stroke-opacity="0.16" stroke-width="0.95"/>
+    <path d="M 285.26 294.30 A 224.00 224.00 0 0 1 285.26 665.70" stroke="#D2E6F0" stroke-opacity="0.10" stroke-width="0.8"/>
+    <path d="M 337.83 295.85 A 256.00 256.00 0 0 1 337.83 664.15" stroke="url(#flankArcFadeL)" stroke-width="0.7"/>
+    <g class="arc-drift-l">
+      <path d="M 348.19 396.21 A 206.00 206.00 0 0 1 348.19 563.79" stroke="#E2EBF0" stroke-opacity="0.24" stroke-width="1.2"/>
+      <line x1="352" y1="480" x2="374" y2="480" stroke="#EFF6FA" stroke-opacity="0.42" stroke-width="0.95"/>
+    </g>
+    <g stroke="#E2EBF0">
+    <line x1="258.56" y1="322.26" x2="262.80" y2="315.48" stroke-opacity="0.045" stroke-width="0.7"/>
+    <line x1="274.51" y1="333.43" x2="279.44" y2="327.13" stroke-opacity="0.045" stroke-width="0.7"/>
+    <line x1="289.21" y1="346.20" x2="294.76" y2="340.45" stroke-opacity="0.053" stroke-width="0.7"/>
+    <line x1="302.48" y1="360.44" x2="308.61" y2="355.30" stroke-opacity="0.071" stroke-width="0.7"/>
+    <line x1="314.20" y1="375.99" x2="320.83" y2="371.52" stroke-opacity="0.086" stroke-width="0.7"/>
+    <line x1="324.23" y1="392.68" x2="331.29" y2="388.92" stroke-opacity="0.101" stroke-width="0.7"/>
+    <line x1="332.46" y1="410.32" x2="339.87" y2="407.33" stroke-opacity="0.113" stroke-width="0.7"/>
+    <line x1="338.79" y1="428.73" x2="346.48" y2="426.53" stroke-opacity="0.124" stroke-width="0.7"/>
+    <line x1="343.17" y1="447.70" x2="351.05" y2="446.31" stroke-opacity="0.132" stroke-width="0.7"/>
+    <line x1="345.55" y1="467.03" x2="353.53" y2="466.47" stroke-opacity="0.138" stroke-width="0.7"/>
+    <line x1="345.89" y1="486.49" x2="353.88" y2="486.77" stroke-opacity="0.139" stroke-width="0.7"/>
+    <line x1="344.19" y1="505.89" x2="352.11" y2="507.00" stroke-opacity="0.135" stroke-width="0.7"/>
+    <line x1="340.48" y1="525.00" x2="348.24" y2="526.93" stroke-opacity="0.127" stroke-width="0.7"/>
+    <line x1="334.78" y1="543.62" x2="342.30" y2="546.35" stroke-opacity="0.117" stroke-width="0.7"/>
+    <line x1="327.18" y1="561.54" x2="334.37" y2="565.04" stroke-opacity="0.105" stroke-width="0.7"/>
+    <line x1="317.74" y1="578.56" x2="324.52" y2="582.80" stroke-opacity="0.091" stroke-width="0.7"/>
+    <line x1="306.57" y1="594.51" x2="312.87" y2="599.44" stroke-opacity="0.076" stroke-width="0.7"/>
+    <line x1="293.80" y1="609.21" x2="299.55" y2="614.76" stroke-opacity="0.059" stroke-width="0.7"/>
+    <line x1="279.56" y1="622.48" x2="284.70" y2="628.61" stroke-opacity="0.045" stroke-width="0.7"/>
+    <line x1="264.01" y1="634.20" x2="268.48" y2="640.83" stroke-opacity="0.045" stroke-width="0.7"/>
+    </g>
+    <!-- Delicate frosted pane edge hairline -->
+    <line x1="286" y1="186" x2="286" y2="294" stroke="#D2E6F0" stroke-opacity="0.12" stroke-width="0.8"/>
+    <line x1="286" y1="666" x2="286" y2="774" stroke="#D2E6F0" stroke-opacity="0.12" stroke-width="0.8"/>
+  </g>
+
+  <!-- Right Outer-Flank Curved Frosted Glass Scrubber Arc (cx=1760, cy=480) -->
+  <g fill="none">
+    <path d="M 1688.64 614.21 A 152.00 152.00 0 0 1 1688.64 345.79" stroke="url(#flankArcFadeR)" stroke-width="0.9"/>
+    <path d="M 1665.00 644.54 A 190.00 190.00 0 0 1 1665.00 315.46" stroke="#E2EBF0" stroke-opacity="0.16" stroke-width="0.95"/>
+    <path d="M 1634.74 665.70 A 224.00 224.00 0 0 1 1634.74 294.30" stroke="#D2EBF0" stroke-opacity="0.10" stroke-width="0.8"/>
+    <path d="M 1582.17 664.15 A 256.00 256.00 0 0 1 1582.17 295.85" stroke="url(#flankArcFadeR)" stroke-width="0.7"/>
+    <g class="arc-drift-r">
+      <path d="M 1571.81 563.79 A 206.00 206.00 0 0 1 1571.81 396.21" stroke="#E2EBF0" stroke-opacity="0.24" stroke-width="1.2"/>
+      <line x1="1546" y1="480" x2="1568" y2="480" stroke="#EFF6FA" stroke-opacity="0.42" stroke-width="0.95"/>
+    </g>
+    <g stroke="#E2EBF0">
+    <line x1="1661.44" y1="322.26" x2="1657.20" y2="315.48" stroke-opacity="0.045" stroke-width="0.7"/>
+    <line x1="1645.49" y1="333.43" x2="1640.56" y2="327.13" stroke-opacity="0.045" stroke-width="0.7"/>
+    <line x1="1630.79" y1="346.20" x2="1625.24" y2="340.45" stroke-opacity="0.053" stroke-width="0.7"/>
+    <line x1="1617.52" y1="360.44" x2="1611.39" y2="355.30" stroke-opacity="0.071" stroke-width="0.7"/>
+    <line x1="1605.80" y1="375.99" x2="1599.17" y2="371.52" stroke-opacity="0.086" stroke-width="0.7"/>
+    <line x1="1595.77" y1="392.68" x2="1588.71" y2="388.92" stroke-opacity="0.101" stroke-width="0.7"/>
+    <line x1="1587.54" y1="410.32" x2="1580.13" y2="407.33" stroke-opacity="0.113" stroke-width="0.7"/>
+    <line x1="1581.21" y1="428.73" x2="1573.52" y2="426.53" stroke-opacity="0.124" stroke-width="0.7"/>
+    <line x1="1576.83" y1="447.70" x2="1568.95" y2="446.31" stroke-opacity="0.132" stroke-width="0.7"/>
+    <line x1="1574.45" y1="467.03" x2="1566.47" y2="466.47" stroke-opacity="0.138" stroke-width="0.7"/>
+    <line x1="1574.11" y1="486.49" x2="1566.12" y2="486.77" stroke-opacity="0.139" stroke-width="0.7"/>
+    <line x1="1575.81" y1="505.89" x2="1567.89" y2="507.00" stroke-opacity="0.135" stroke-width="0.7"/>
+    <line x1="1579.52" y1="525.00" x2="1571.76" y2="526.93" stroke-opacity="0.127" stroke-width="0.7"/>
+    <line x1="1585.22" y1="543.62" x2="1577.70" y2="546.35" stroke-opacity="0.117" stroke-width="0.7"/>
+    <line x1="1592.82" y1="561.54" x2="1585.63" y2="565.04" stroke-opacity="0.105" stroke-width="0.7"/>
+    <line x1="1602.26" y1="578.56" x2="1595.48" y2="582.80" stroke-opacity="0.091" stroke-width="0.7"/>
+    <line x1="1613.43" y1="594.51" x2="1607.13" y2="599.44" stroke-opacity="0.076" stroke-width="0.7"/>
+    <line x1="1626.20" y1="609.21" x2="1620.45" y2="614.76" stroke-opacity="0.059" stroke-width="0.7"/>
+    <line x1="1640.44" y1="622.48" x2="1635.30" y2="628.61" stroke-opacity="0.045" stroke-width="0.7"/>
+    <line x1="1655.99" y1="634.20" x2="1651.52" y2="640.83" stroke-opacity="0.045" stroke-width="0.7"/>
+    </g>
+    <!-- Delicate frosted pane edge hairline -->
+    <line x1="1634" y1="186" x2="1634" y2="294" stroke="#D2E6F0" stroke-opacity="0.12" stroke-width="0.8"/>
+    <line x1="1634" y1="666" x2="1634" y2="774" stroke="#D2E6F0" stroke-opacity="0.12" stroke-width="0.8"/>
+  </g>
+
+  <!-- Bottom Horizontal Timeline Scrubber Track (y=1036, x=250..1670) -->
+  <g fill="none">
+    <line x1="250" y1="1036" x2="1670" y2="1036" stroke="url(#bottomTrackFade)" stroke-width="1"/>
+    <g stroke="#E2EBF0">
+    <line x1="266" y1="1033" x2="266" y2="1039" stroke-opacity="0.03" stroke-width="0.7"/>
+    <line x1="290" y1="1033" x2="290" y2="1039" stroke-opacity="0.03" stroke-width="0.7"/>
+    <line x1="314" y1="1033" x2="314" y2="1039" stroke-opacity="0.03" stroke-width="0.7"/>
+    <line x1="338" y1="1033" x2="338" y2="1039" stroke-opacity="0.03" stroke-width="0.7"/>
+    <line x1="362" y1="1033" x2="362" y2="1039" stroke-opacity="0.03" stroke-width="0.7"/>
+    <line x1="386" y1="1033" x2="386" y2="1039" stroke-opacity="0.032" stroke-width="0.7"/>
+    <line x1="410" y1="1033" x2="410" y2="1039" stroke-opacity="0.036" stroke-width="0.7"/>
+    <line x1="434" y1="1033" x2="434" y2="1039" stroke-opacity="0.04" stroke-width="0.7"/>
+    <line x1="458" y1="1033" x2="458" y2="1039" stroke-opacity="0.044" stroke-width="0.7"/>
+    <line x1="482" y1="1033" x2="482" y2="1039" stroke-opacity="0.048" stroke-width="0.7"/>
+    <line x1="506" y1="1033" x2="506" y2="1039" stroke-opacity="0.052" stroke-width="0.7"/>
+    <line x1="530" y1="1033" x2="530" y2="1039" stroke-opacity="0.056" stroke-width="0.7"/>
+    <line x1="554" y1="1033" x2="554" y2="1039" stroke-opacity="0.059" stroke-width="0.7"/>
+    <line x1="578" y1="1033" x2="578" y2="1039" stroke-opacity="0.063" stroke-width="0.7"/>
+    <line x1="602" y1="1033" x2="602" y2="1039" stroke-opacity="0.066" stroke-width="0.7"/>
+    <line x1="626" y1="1033" x2="626" y2="1039" stroke-opacity="0.07" stroke-width="0.7"/>
+    <line x1="650" y1="1033" x2="650" y2="1039" stroke-opacity="0.073" stroke-width="0.7"/>
+    <line x1="674" y1="1033" x2="674" y2="1039" stroke-opacity="0.076" stroke-width="0.7"/>
+    <line x1="698" y1="1033" x2="698" y2="1039" stroke-opacity="0.079" stroke-width="0.7"/>
+    <line x1="722" y1="1033" x2="722" y2="1039" stroke-opacity="0.082" stroke-width="0.7"/>
+    <line x1="746" y1="1033" x2="746" y2="1039" stroke-opacity="0.084" stroke-width="0.7"/>
+    <line x1="770" y1="1033" x2="770" y2="1039" stroke-opacity="0.087" stroke-width="0.7"/>
+    <line x1="794" y1="1033" x2="794" y2="1039" stroke-opacity="0.089" stroke-width="0.7"/>
+    <line x1="818" y1="1033" x2="818" y2="1039" stroke-opacity="0.092" stroke-width="0.7"/>
+    <line x1="842" y1="1033" x2="842" y2="1039" stroke-opacity="0.094" stroke-width="0.7"/>
+    <line x1="866" y1="1033" x2="866" y2="1039" stroke-opacity="0.095" stroke-width="0.7"/>
+    <line x1="890" y1="1033" x2="890" y2="1039" stroke-opacity="0.097" stroke-width="0.7"/>
+    <line x1="914" y1="1033" x2="914" y2="1039" stroke-opacity="0.098" stroke-width="0.7"/>
+    <line x1="938" y1="1033" x2="938" y2="1039" stroke-opacity="0.099" stroke-width="0.7"/>
+    <line x1="962" y1="1033" x2="962" y2="1039" stroke-opacity="0.1" stroke-width="0.7"/>
+    <line x1="986" y1="1033" x2="986" y2="1039" stroke-opacity="0.099" stroke-width="0.7"/>
+    <line x1="1010" y1="1033" x2="1010" y2="1039" stroke-opacity="0.098" stroke-width="0.7"/>
+    <line x1="1034" y1="1033" x2="1034" y2="1039" stroke-opacity="0.097" stroke-width="0.7"/>
+    <line x1="1058" y1="1033" x2="1058" y2="1039" stroke-opacity="0.095" stroke-width="0.7"/>
+    <line x1="1082" y1="1033" x2="1082" y2="1039" stroke-opacity="0.093" stroke-width="0.7"/>
+    <line x1="1106" y1="1033" x2="1106" y2="1039" stroke-opacity="0.091" stroke-width="0.7"/>
+    <line x1="1130" y1="1033" x2="1130" y2="1039" stroke-opacity="0.089" stroke-width="0.7"/>
+    <line x1="1154" y1="1033" x2="1154" y2="1039" stroke-opacity="0.087" stroke-width="0.7"/>
+    <line x1="1178" y1="1033" x2="1178" y2="1039" stroke-opacity="0.084" stroke-width="0.7"/>
+    <line x1="1202" y1="1033" x2="1202" y2="1039" stroke-opacity="0.081" stroke-width="0.7"/>
+    <line x1="1226" y1="1033" x2="1226" y2="1039" stroke-opacity="0.078" stroke-width="0.7"/>
+    <line x1="1250" y1="1033" x2="1250" y2="1039" stroke-opacity="0.075" stroke-width="0.7"/>
+    <line x1="1274" y1="1033" x2="1274" y2="1039" stroke-opacity="0.072" stroke-width="0.7"/>
+    <line x1="1298" y1="1033" x2="1298" y2="1039" stroke-opacity="0.069" stroke-width="0.7"/>
+    <line x1="1322" y1="1033" x2="1322" y2="1039" stroke-opacity="0.066" stroke-width="0.7"/>
+    <line x1="1346" y1="1033" x2="1346" y2="1039" stroke-opacity="0.062" stroke-width="0.7"/>
+    <line x1="1370" y1="1033" x2="1370" y2="1039" stroke-opacity="0.059" stroke-width="0.7"/>
+    <line x1="1394" y1="1033" x2="1394" y2="1039" stroke-opacity="0.055" stroke-width="0.7"/>
+    <line x1="1418" y1="1033" x2="1418" y2="1039" stroke-opacity="0.051" stroke-width="0.7"/>
+    <line x1="1442" y1="1033" x2="1442" y2="1039" stroke-opacity="0.047" stroke-width="0.7"/>
+    <line x1="1466" y1="1033" x2="1466" y2="1039" stroke-opacity="0.043" stroke-width="0.7"/>
+    <line x1="1490" y1="1033" x2="1490" y2="1039" stroke-opacity="0.039" stroke-width="0.7"/>
+    <line x1="1514" y1="1033" x2="1514" y2="1039" stroke-opacity="0.035" stroke-width="0.7"/>
+    <line x1="1538" y1="1033" x2="1538" y2="1039" stroke-opacity="0.031" stroke-width="0.7"/>
+    <line x1="1562" y1="1033" x2="1562" y2="1039" stroke-opacity="0.03" stroke-width="0.7"/>
+    <line x1="1586" y1="1033" x2="1586" y2="1039" stroke-opacity="0.03" stroke-width="0.7"/>
+    <line x1="1610" y1="1033" x2="1610" y2="1039" stroke-opacity="0.03" stroke-width="0.7"/>
+    <line x1="1634" y1="1033" x2="1634" y2="1039" stroke-opacity="0.03" stroke-width="0.7"/>
+    <line x1="286" y1="1026" x2="286" y2="1046" stroke-opacity="0.34" stroke-width="0.95"/>
+    <line x1="410" y1="1026" x2="410" y2="1046" stroke-opacity="0.34" stroke-width="0.95"/>
+    <line x1="960" y1="1026" x2="960" y2="1046" stroke-opacity="0.34" stroke-width="0.95"/>
+    <line x1="1510" y1="1026" x2="1510" y2="1046" stroke-opacity="0.34" stroke-width="0.95"/>
+    <line x1="1634" y1="1026" x2="1634" y2="1046" stroke-opacity="0.34" stroke-width="0.95"/>
+    </g>
+
+    <!-- Gliding frosted-white scrubber needle (14s) -->
+    <g class="needle-glide">
+      <line x1="960" y1="1014" x2="960" y2="1056" stroke="url(#needleFade)" stroke-width="1.4"/>
+      <polygon points="960,1027 956.5,1022 963.5,1022" fill="#EFF6FA" fill-opacity="0.68" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- Crop-safe flank tabular timecodes & tiny symmetric Redball / Brownball dots -->
+  <g class="timecode" text-anchor="middle">
+    <text x="286" y="1018">-01:30</text>
+    <text x="410" y="1018">-00:45</text>
+    <text x="1510" y="1018">+00:45</text>
+    <text x="1634" y="1018">+01:30</text>
+  </g>
+  <g class="dot-pulse">
+    <circle cx="330" cy="1015" r="2.4" fill="#D96259" fill-opacity="0.86"/>
+    <circle cx="342" cy="1015" r="2.4" fill="#D19D62" fill-opacity="0.80"/>
+    <circle cx="1578" cy="1015" r="2.4" fill="#D19D62" fill-opacity="0.80"/>
+    <circle cx="1590" cy="1015" r="2.4" fill="#D96259" fill-opacity="0.86"/>
+  </g>
+</svg>
