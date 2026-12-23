@@ -1,0 +1,62 @@
+{
+  "id": "jurassic-park-dark",
+  "label": "Jurassic Park 93",
+  "mode": "dark",
+  "seeds": {
+    "background": "#090E0C",
+    "foreground": "#E4E8E2",
+    "primary": "#E6A42E",
+    "primaryForeground": "#090E0C",
+    "codeForeground": "#6AD48E",
+    "sidebar": "#060A08F2",
+    "card": "#101714EB",
+    "homeGlow": "#E6A42E12",
+    "border": "#C8D8CE18",
+    "cardBorder": "#C8D8CE2B",
+    "link": "#6AD48E",
+    "success": "#5ED486",
+    "warning": "#E8B23A",
+    "error": "#EB5D4E",
+    "sidebarStrong": "#050806",
+    "cardStrong": "#151E1A",
+    "borderStrong": "#C8D8CE30",
+    "cardBorderStrong": "#C8D8CE4A"
+  },
+  "syntax": {
+    "comment": "#6D7E74",
+    "punctuation": "#8E9E94",
+    "property": "#B9CFC0",
+    "deleted": "#EB5D4E",
+    "inserted": "#5ED486",
+    "tag": "#E6A42E",
+    "constant": "#E8B23A",
+    "number": "#F0BF58",
+    "string": "#8ED6A6",
+    "attrName": "#B2C4B8",
+    "builtin": "#6AD48E",
+    "operator": "#9DB0A4",
+    "variable": "#E4E8E2",
+    "attrValue": "#8ED6A6",
+    "keyword": "#E6A42E",
+    "function": "#F0F2EC",
+    "className": "#E8B23A",
+    "regex": "#EB5D4E"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/jurassic-home.svg",
+      "rendering": "auto",
+      "opacity": 0.54
+    },
+    "chat": {
+      "src": "assets/jurassic-chat.svg",
+      "rendering": "auto",
+      "opacity": 0.44
+    },
+    "chatColumn": {
+      "src": "assets/jurassic-chat-column.svg",
+      "rendering": "auto",
+      "opacity": 0.48
+    }
+  }
+}

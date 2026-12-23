@@ -1,0 +1,62 @@
+{
+  "id": "soul-blade-dark",
+  "label": "Soul Blade",
+  "mode": "dark",
+  "seeds": {
+    "background": "#090A0E",
+    "foreground": "#ECEEF2",
+    "primary": "#EB5B34",
+    "primaryForeground": "#090A0E",
+    "codeForeground": "#68D4F8",
+    "sidebar": "#050609F2",
+    "card": "#11141CEB",
+    "homeGlow": "#EB5B3418",
+    "border": "#949EB224",
+    "cardBorder": "#EB5B343D",
+    "link": "#68D4F8",
+    "success": "#62D498",
+    "warning": "#F2BE4E",
+    "error": "#F56262",
+    "sidebarStrong": "#040507",
+    "cardStrong": "#171B26",
+    "borderStrong": "#949EB23D",
+    "cardBorderStrong": "#EB5B3466"
+  },
+  "syntax": {
+    "comment": "#7A8499",
+    "punctuation": "#9CA6BA",
+    "property": "#68D4F8",
+    "deleted": "#F56262",
+    "inserted": "#62D498",
+    "tag": "#F56262",
+    "constant": "#F2BE4E",
+    "number": "#F2995E",
+    "string": "#62D498",
+    "attrName": "#F2BE4E",
+    "builtin": "#68D4F8",
+    "operator": "#B6BFCE",
+    "variable": "#ECEEF2",
+    "attrValue": "#7CE0AD",
+    "keyword": "#FF7652",
+    "function": "#68D4F8",
+    "className": "#C4A2FA",
+    "regex": "#F2BE4E"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/soulblade-home.svg",
+      "rendering": "pixelated",
+      "opacity": 0.58
+    },
+    "chat": {
+      "src": "assets/soulblade-chat.svg",
+      "rendering": "pixelated",
+      "opacity": 0.5
+    },
+    "chatColumn": {
+      "src": "assets/soulblade-chat-column.svg",
+      "rendering": "auto",
+      "opacity": 0.48
+    }
+  }
+}

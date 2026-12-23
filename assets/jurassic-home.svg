@@ -1,0 +1,450 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Ultra-faint SGI IRIX cartographic grid -->
+    <pattern id="gisGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#6AD48E" stroke-opacity="0.045" stroke-width="0.7"/>
+    </pattern>
+
+    <!-- Fine phosphor dot matrix inside the perimeter scan ring -->
+    <pattern id="radarDots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="0.8" fill="#6AD48E" fill-opacity="0.22"/>
+    </pattern>
+
+    <!-- Restrained jungle-amber control room sheen (no neon glow) -->
+    <radialGradient id="consoleSheen" cx="50%" cy="32%" r="54%">
+      <stop offset="0%" stop-color="#E6A42E" stop-opacity="0.048"/>
+      <stop offset="40%" stop-color="#6AD48E" stop-opacity="0.025"/>
+      <stop offset="100%" stop-color="#090E0C" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Fade mask for background GIS grid -->
+    <radialGradient id="gisMaskGrad" cx="50%" cy="36%" r="54%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="56%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="gisMask">
+      <rect x="0" y="0" width="1920" height="1080" fill="url(#gisMaskGrad)"/>
+    </mask>
+
+    <!-- Clip circle for subtle radar sweep -->
+    <clipPath id="radarClip">
+      <circle cx="960" cy="348" r="212"/>
+    </clipPath>
+
+    <!-- Amber-to-phosphor radar wedge gradient -->
+    <linearGradient id="sweepWedge" gradientUnits="userSpaceOnUse" x1="960" y1="136" x2="1130" y2="290">
+      <stop offset="0%" stop-color="#E6A42E" stop-opacity="0.18"/>
+      <stop offset="45%" stop-color="#6AD48E" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#6AD48E" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Horizontal header tape fade -->
+    <linearGradient id="headerRail" gradientUnits="userSpaceOnUse" x1="310" y1="0" x2="1610" y2="0">
+      <stop offset="0%" stop-color="#6AD48E" stop-opacity="0"/>
+      <stop offset="16%" stop-color="#6AD48E" stop-opacity="0.24"/>
+      <stop offset="50%" stop-color="#E6A42E" stop-opacity="0.34"/>
+      <stop offset="84%" stop-color="#6AD48E" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#6AD48E" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Vertical helix fade -->
+    <linearGradient id="helixAmber" gradientUnits="userSpaceOnUse" x1="0" y1="240" x2="0" y2="540">
+      <stop offset="0%" stop-color="#E6A42E" stop-opacity="0.16"/>
+      <stop offset="30%" stop-color="#E6A42E" stop-opacity="0.62"/>
+      <stop offset="70%" stop-color="#E8B23A" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#E6A42E" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="helixGreen" gradientUnits="userSpaceOnUse" x1="0" y1="240" x2="0" y2="540">
+      <stop offset="0%" stop-color="#6AD48E" stop-opacity="0.14"/>
+      <stop offset="30%" stop-color="#6AD48E" stop-opacity="0.46"/>
+      <stop offset="70%" stop-color="#5ED486" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#6AD48E" stop-opacity="0.14"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .radar-sweep {
+      transform-origin: 960px 348px;
+      animation: spinCW 32s linear infinite;
+    }
+    .ring-ccw {
+      transform-origin: 960px 348px;
+      animation: spinCCW 135s linear infinite;
+    }
+    .ring-cw {
+      transform-origin: 960px 348px;
+      animation: spinCW 180s linear infinite;
+    }
+    .ping-a {
+      animation: nodeBlink 4.8s ease-in-out infinite;
+    }
+    .ping-b {
+      animation: nodeBlink 6.2s ease-in-out infinite 1.7s;
+    }
+    .ping-c {
+      animation: nodeBlink 5.4s ease-in-out infinite 3.1s;
+    }
+    .alert-pulse {
+      animation: hazardBlink 3.8s ease-in-out infinite;
+    }
+    .helix-breathe {
+      animation: helixFade 7.5s ease-in-out infinite;
+    }
+    .helix-breathe-r {
+      animation: helixFade 7.5s ease-in-out infinite 3.4s;
+    }
+    .hud-mono {
+      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.2em;
+    }
+    .hud-sec {
+      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.14em;
+    }
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes nodeBlink {
+      0%, 100% { opacity: 0.28; }
+      50% { opacity: 0.94; }
+    }
+    @keyframes hazardBlink {
+      0%, 100% { opacity: 0.36; }
+      50% { opacity: 0.98; }
+    }
+    @keyframes helixFade {
+      0%, 100% { opacity: 0.56; }
+      50% { opacity: 0.88; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .radar-sweep, .ring-ccw, .ring-cw,
+      .ping-a, .ping-b, .ping-c, .alert-pulse,
+      .helix-breathe, .helix-breathe-r {
+        animation: none;
+      }
+    }
+  </style>
+
+  <!-- Deep jungle-slate obsidian base & restrained sheen -->
+  <rect x="0" y="0" width="1920" height="1080" fill="#090E0C"/>
+  <rect x="0" y="0" width="1920" height="1080" fill="url(#consoleSheen)"/>
+  <rect x="0" y="0" width="1920" height="1080" fill="url(#gisGrid)" mask="url(#gisMask)"/>
+
+  <!-- Top SGI IRIX System Telemetry Bar (crop-safe x=310..1610) -->
+  <g fill="none">
+    <line x1="310" y1="62" x2="1610" y2="62" stroke="url(#headerRail)" stroke-width="1"/>
+    <g stroke="#6AD48E">
+      <line x1="360" y1="53" x2="360" y2="62" stroke-opacity="0.34" stroke-width="1"/>
+      <line x1="420" y1="58" x2="420" y2="62" stroke-opacity="0.18" stroke-width="0.9"/>
+      <line x1="480" y1="54" x2="480" y2="62" stroke-opacity="0.30" stroke-width="1"/>
+      <line x1="540" y1="58" x2="540" y2="62" stroke-opacity="0.18" stroke-width="0.9"/>
+      <line x1="600" y1="53" x2="600" y2="62" stroke-opacity="0.36" stroke-width="1"/>
+      <line x1="660" y1="58" x2="660" y2="62" stroke-opacity="0.18" stroke-width="0.9"/>
+      <line x1="720" y1="54" x2="720" y2="62" stroke-opacity="0.30" stroke-width="1"/>
+      <line x1="780" y1="58" x2="780" y2="62" stroke-opacity="0.18" stroke-width="0.9"/>
+      <line x1="840" y1="54" x2="840" y2="62" stroke-opacity="0.30" stroke-width="1"/>
+      <line x1="900" y1="58" x2="900" y2="62" stroke-opacity="0.18" stroke-width="0.9"/>
+      <line x1="1020" y1="58" x2="1020" y2="62" stroke-opacity="0.18" stroke-width="0.9"/>
+      <line x1="1080" y1="54" x2="1080" y2="62" stroke-opacity="0.30" stroke-width="1"/>
+      <line x1="1140" y1="58" x2="1140" y2="62" stroke-opacity="0.18" stroke-width="0.9"/>
+      <line x1="1200" y1="54" x2="1200" y2="62" stroke-opacity="0.30" stroke-width="1"/>
+      <line x1="1260" y1="58" x2="1260" y2="62" stroke-opacity="0.18" stroke-width="0.9"/>
+      <line x1="1320" y1="53" x2="1320" y2="62" stroke-opacity="0.36" stroke-width="1"/>
+      <line x1="1380" y1="58" x2="1380" y2="62" stroke-opacity="0.18" stroke-width="0.9"/>
+      <line x1="1440" y1="54" x2="1440" y2="62" stroke-opacity="0.30" stroke-width="1"/>
+      <line x1="1500" y1="58" x2="1500" y2="62" stroke-opacity="0.18" stroke-width="0.9"/>
+      <line x1="1560" y1="53" x2="1560" y2="62" stroke-opacity="0.34" stroke-width="1"/>
+    </g>
+    <!-- Center fossilized amber azimuth marker -->
+    <polygon points="960,64 955,72 965,72" fill="#E6A42E" fill-opacity="0.72"/>
+  </g>
+
+  <g class="hud-mono" font-size="10">
+    <text x="360" y="47" fill="#6AD48E" fill-opacity="0.72">IRIX 5.3 · NUB-01</text>
+    <text x="960" y="94" fill="#E4E8E2" fill-opacity="0.72" text-anchor="middle">09 42 N  ·  87 05 W</text>
+    <text x="1560" y="47" fill="#E6A42E" fill-opacity="0.76" text-anchor="end">PERIMETER · 10kV</text>
+  </g>
+
+  <!-- Subtle outer security console framing brackets around central island map -->
+  <g fill="none" stroke="#6AD48E" stroke-opacity="0.22" stroke-width="1">
+    <path d="M 552 138 L 552 118 L 584 118"/>
+    <path d="M 1368 138 L 1368 118 L 1336 118"/>
+    <path d="M 552 558 L 552 578 L 584 578"/>
+    <path d="M 1368 558 L 1368 578 L 1336 578"/>
+    <!-- Subtle side guide hairlines tying flanks to center perimeter -->
+    <line x1="494" y1="348" x2="682" y2="348" stroke-opacity="0.14" stroke-dasharray="4 6"/>
+    <line x1="1238" y1="348" x2="1426" y2="348" stroke-opacity="0.14" stroke-dasharray="4 6"/>
+  </g>
+
+  <!-- Radar sweep clipped inside circular tracking field -->
+  <g clip-path="url(#radarClip)">
+    <circle cx="960" cy="348" r="212" fill="url(#radarDots)"/>
+    <g class="radar-sweep">
+      <path d="M 960 348 L 960 136 A 212 212 0 0 1 1126 216 Z" fill="url(#sweepWedge)"/>
+      <line x1="960" y1="348" x2="960" y2="136" stroke="#E6A42E" stroke-opacity="0.54" stroke-width="1.2"/>
+    </g>
+  </g>
+
+  <!-- Faint procedural topographic island contours (Isla-inspired original vector curves) -->
+  <g fill="none" stroke-linecap="round">
+    <!-- Outer coastline / 0m -->
+    <path d="M 852 162 C 920 138, 1022 146, 1078 192 C 1138 242, 1188 272, 1212 332 C 1236 392, 1198 468, 1136 508 C 1078 546, 1002 562, 932 544 C 860 526, 774 510, 738 456 C 702 402, 706 318, 748 258 C 778 214, 804 180, 852 162 Z"
+          stroke="#6AD48E" stroke-opacity="0.30" stroke-width="1.25"/>
+    <!-- 120m contour -->
+    <path d="M 868 194 C 924 176, 1006 184, 1054 222 C 1106 264, 1152 292, 1168 340 C 1184 388, 1150 448, 1098 478 C 1046 508, 984 522, 926 508 C 866 494, 800 476, 772 432 C 744 388, 748 320, 782 272 C 806 238, 826 208, 868 194 Z"
+          stroke="#6AD48E" stroke-opacity="0.22" stroke-width="1"/>
+    <!-- 240m contour -->
+    <path d="M 884 230 C 930 216, 996 222, 1036 254 C 1076 286, 1110 310, 1122 348 C 1134 386, 1106 432, 1064 454 C 1020 476, 968 486, 920 474 C 874 462, 826 446, 806 410 C 786 374, 790 322, 818 286 C 838 260, 852 240, 884 230 Z"
+          stroke="#6AD48E" stroke-opacity="0.19" stroke-width="0.95" stroke-dasharray="6 4"/>
+    <!-- 360m contour -->
+    <path d="M 906 268 C 942 256, 992 262, 1024 288 C 1056 314, 1076 332, 1082 360 C 1088 388, 1066 418, 1032 432 C 998 446, 956 452, 918 440 C 882 428, 854 414, 842 386 C 830 358, 836 320, 858 298 C 872 284, 884 275, 906 268 Z"
+          stroke="#E6A42E" stroke-opacity="0.22" stroke-width="0.95"/>
+    <!-- 480m ridge north peak -->
+    <path d="M 922 296 C 948 288, 984 294, 1006 314 C 1026 332, 1024 358, 1002 372 C 978 386, 944 388, 918 374 C 896 362, 886 338, 898 318 C 904 308, 912 300, 922 296 Z"
+          stroke="#E6A42E" stroke-opacity="0.26" stroke-width="0.9"/>
+    <!-- 610m inner crest -->
+    <path d="M 942 318 C 958 314, 978 318, 988 330 C 998 342, 992 356, 976 362 C 960 368, 938 364, 928 352 C 918 340, 926 322, 942 318 Z"
+          stroke="#E6A42E" stroke-opacity="0.30" stroke-width="0.85"/>
+    <!-- Secondary south spur contour -->
+    <path d="M 984 398 C 1006 392, 1030 400, 1038 416 C 1046 432, 1032 448, 1010 452 C 988 456, 964 446, 962 428 C 960 412, 968 402, 984 398 Z"
+          stroke="#6AD48E" stroke-opacity="0.13" stroke-width="0.8"/>
+  </g>
+
+  <!-- Electrified Perimeter Fence Grid (10kV octagonal fence loop & internal SEC-01..SEC-09 dividers) -->
+  <g fill="none">
+    <!-- Internal sector grid hairlines -->
+    <g stroke="#6AD48E" stroke-opacity="0.14" stroke-width="0.8">
+      <line x1="960" y1="136" x2="960" y2="560"/>
+      <line x1="748" y1="348" x2="1172" y2="348"/>
+      <line x1="812" y1="196" x2="1108" y2="500"/>
+      <line x1="1108" y1="196" x2="812" y2="500"/>
+    </g>
+
+    <!-- Main octagonal perimeter fence loop (10kV) -->
+    <polygon points="872,152 1048,152 1178,248 1228,378 1164,496 1040,554 880,554 748,488 696,368 742,240"
+             stroke="#E6A42E" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="10 5"/>
+    <polygon points="866,144 1054,144 1188,242 1238,380 1172,504 1044,562 876,562 740,494 686,368 734,234"
+             stroke="#6AD48E" stroke-opacity="0.14" stroke-width="0.8"/>
+
+    <!-- Single paddock hazard segment highlight on SEC-07 (restrained red line) -->
+    <line x1="748" y1="488" x2="880" y2="554" stroke="#EB5D4E" stroke-opacity="0.62" stroke-width="1.6" class="alert-pulse"/>
+
+    <!-- Perimeter fence pylon corner markers -->
+    <g fill="#E6A42E" fill-opacity="0.65">
+      <rect x="870" y="150" width="4" height="4"/>
+      <rect x="1046" y="150" width="4" height="4"/>
+      <rect x="1176" y="246" width="4" height="4"/>
+      <rect x="1226" y="376" width="4" height="4"/>
+      <rect x="1162" y="494" width="4" height="4"/>
+      <rect x="1038" y="552" width="4" height="4"/>
+      <rect x="878" y="552" width="4" height="4"/>
+      <rect x="746" y="486" width="4" height="4" fill="#EB5D4E" fill-opacity="0.85"/>
+      <rect x="694" y="366" width="4" height="4"/>
+      <rect x="740" y="238" width="4" height="4"/>
+    </g>
+
+    <!-- Precision concentric tracking rings -->
+    <circle cx="960" cy="348" r="212" stroke="#6AD48E" stroke-opacity="0.24" stroke-width="1"/>
+    <circle cx="960" cy="348" r="142" stroke="#6AD48E" stroke-opacity="0.14" stroke-width="0.8" stroke-dasharray="3 9"/>
+
+    <!-- Counter-rotating bearing ring (135s CCW) -->
+    <g class="ring-ccw">
+      <circle cx="960" cy="348" r="224" stroke="#E6A42E" stroke-opacity="0.22" stroke-width="3.2" stroke-dasharray="1 15"/>
+      <path d="M 960 118 A 230 230 0 0 1 1168 248" stroke="#6AD48E" stroke-opacity="0.34" stroke-width="1.2"/>
+      <path d="M 752 448 A 230 230 0 0 1 960 578" stroke="#E6A42E" stroke-opacity="0.28" stroke-width="1.1"/>
+      <path d="M 1118 182 A 230 230 0 0 1 1152 222" stroke="#EB5D4E" stroke-opacity="0.72" stroke-width="1.8"/>
+    </g>
+
+    <!-- Outer slow segmented ring (180s CW) -->
+    <g class="ring-cw">
+      <circle cx="960" cy="348" r="258" stroke="#6AD48E" stroke-opacity="0.12" stroke-width="0.9" stroke-dasharray="90 54 120 68 72 58"/>
+      <line x1="960" y1="84" x2="960" y2="96" stroke="#E6A42E" stroke-opacity="0.46" stroke-width="1.1"/>
+      <line x1="960" y1="600" x2="960" y2="612" stroke="#E6A42E" stroke-opacity="0.46" stroke-width="1.1"/>
+      <line x1="696" y1="348" x2="708" y2="348" stroke="#6AD48E" stroke-opacity="0.42" stroke-width="1.1"/>
+      <line x1="1212" y1="348" x2="1224" y2="348" stroke="#6AD48E" stroke-opacity="0.42" stroke-width="1.1"/>
+    </g>
+
+    <!-- Subtle center crosshair -->
+    <line x1="948" y1="348" x2="972" y2="348" stroke="#E4E8E2" stroke-opacity="0.46" stroke-width="1"/>
+    <line x1="960" y1="336" x2="960" y2="360" stroke="#E4E8E2" stroke-opacity="0.46" stroke-width="1"/>
+  </g>
+
+  <!-- Sector Labels (SEC-01..SEC-09) & Elevation Micro-markers -->
+  <g class="hud-sec" font-size="9">
+    <text x="898" y="136" fill="#6AD48E" fill-opacity="0.68">SEC-01</text>
+    <text x="1062" y="138" fill="#6AD48E" fill-opacity="0.68">SEC-02</text>
+    <text x="1200" y="236" fill="#6AD48E" fill-opacity="0.66">SEC-03</text>
+    <text x="1248" y="382" fill="#E6A42E" fill-opacity="0.72">SEC-04 · 10kV</text>
+    <text x="1182" y="512" fill="#6AD48E" fill-opacity="0.66">SEC-05</text>
+    <text x="1054" y="576" fill="#6AD48E" fill-opacity="0.66">SEC-06</text>
+    <text x="720" y="520" fill="#EB5D4E" fill-opacity="0.86" text-anchor="end">SEC-07 · WARN</text>
+    <text x="676" y="370" fill="#6AD48E" fill-opacity="0.66" text-anchor="end">SEC-08</text>
+    <text x="722" y="228" fill="#6AD48E" fill-opacity="0.66" text-anchor="end">SEC-09</text>
+    <text x="974" y="314" fill="#E6A42E" fill-opacity="0.42" font-size="8">+610m</text>
+    <text x="1044" y="424" fill="#6AD48E" fill-opacity="0.34" font-size="8">+240m</text>
+  </g>
+
+  <!-- Blinking Paddock Telemetry Dots -->
+  <g>
+    <circle cx="912" cy="212" r="2.6" fill="#5ED486" class="ping-a"/>
+    <circle cx="912" cy="212" r="6" fill="none" stroke="#5ED486" stroke-opacity="0.35" stroke-width="0.9" class="ping-a"/>
+
+    <circle cx="1028" cy="238" r="2.4" fill="#5ED486" class="ping-b"/>
+    <circle cx="1098" cy="316" r="2.6" fill="#E6A42E" class="ping-c"/>
+    <circle cx="1098" cy="316" r="6.2" fill="none" stroke="#E6A42E" stroke-opacity="0.34" stroke-width="0.9" class="ping-c"/>
+
+    <circle cx="1114" cy="414" r="2.4" fill="#5ED486" class="ping-a"/>
+    <circle cx="1008" cy="472" r="2.5" fill="#5ED486" class="ping-b"/>
+    <circle cx="888" cy="462" r="2.4" fill="#E6A42E" class="ping-a"/>
+    <circle cx="826" cy="396" r="2.6" fill="#EB5D4E" class="alert-pulse"/>
+    <circle cx="826" cy="396" r="7" fill="none" stroke="#EB5D4E" stroke-opacity="0.42" stroke-width="0.9" class="alert-pulse"/>
+    <circle cx="814" cy="296" r="2.4" fill="#5ED486" class="ping-c"/>
+    <circle cx="868" cy="242" r="2.2" fill="#5ED486" class="ping-b"/>
+  </g>
+
+  <!-- Left Crop-Safe Flank (x=280..480): Original Geometric Amber DNA Double-Helix Micro-Diagram -->
+  <g class="helix-breathe">
+    <!-- Minimal frame brackets -->
+    <g fill="none" stroke="#6AD48E" stroke-opacity="0.24" stroke-width="0.9">
+      <path d="M 326 232 L 326 218 L 340 218"/>
+      <path d="M 434 232 L 434 218 L 420 218"/>
+      <path d="M 326 534 L 326 548 L 340 548"/>
+      <path d="M 434 534 L 434 548 L 420 548"/>
+      <!-- Vertical center guide -->
+      <line x1="380" y1="238" x2="380" y2="528" stroke-opacity="0.10" stroke-dasharray="2 6"/>
+    </g>
+
+    <!-- Base-pair horizontal rungs (amber & phosphor green alternating) -->
+    <g stroke-width="1">
+      <line x1="358" y1="258" x2="402" y2="258" stroke="#E6A42E" stroke-opacity="0.42"/>
+      <line x1="348" y1="278" x2="412" y2="278" stroke="#6AD48E" stroke-opacity="0.34"/>
+      <line x1="352" y1="298" x2="408" y2="298" stroke="#E6A42E" stroke-opacity="0.38"/>
+      <line x1="366" y1="318" x2="394" y2="318" stroke="#6AD48E" stroke-opacity="0.32"/>
+      <line x1="366" y1="348" x2="394" y2="348" stroke="#E6A42E" stroke-opacity="0.46"/>
+      <line x1="352" y1="368" x2="408" y2="368" stroke="#6AD48E" stroke-opacity="0.36"/>
+      <line x1="348" y1="388" x2="412" y2="388" stroke="#E6A42E" stroke-opacity="0.46"/>
+      <line x1="356" y1="408" x2="404" y2="408" stroke="#6AD48E" stroke-opacity="0.34"/>
+      <line x1="368" y1="428" x2="392" y2="428" stroke="#E6A42E" stroke-opacity="0.38"/>
+      <line x1="356" y1="458" x2="404" y2="458" stroke="#6AD48E" stroke-opacity="0.36"/>
+      <line x1="348" y1="478" x2="412" y2="478" stroke="#E6A42E" stroke-opacity="0.42"/>
+      <line x1="356" y1="498" x2="404" y2="498" stroke="#6AD48E" stroke-opacity="0.32"/>
+      <line x1="368" y1="518" x2="392" y2="518" stroke="#E6A42E" stroke-opacity="0.34"/>
+    </g>
+
+    <!-- Twin helical vector strands -->
+    <path d="M 356 244 C 338 274, 338 296, 380 333 C 422 370, 422 396, 380 443 C 338 490, 344 508, 368 526"
+          fill="none" stroke="url(#helixAmber)" stroke-width="1.6"/>
+    <path d="M 404 244 C 422 274, 422 296, 380 333 C 338 370, 338 396, 380 443 C 422 490, 416 508, 392 526"
+          fill="none" stroke="url(#helixGreen)" stroke-width="1.4"/>
+
+    <!-- Tiny geometric strand nodes -->
+    <g fill="#E6A42E">
+      <circle cx="348" cy="278" r="2.2" fill-opacity="0.72"/>
+      <circle cx="380" cy="333" r="2.4" fill-opacity="0.88"/>
+      <circle cx="412" cy="388" r="2.2" fill-opacity="0.72"/>
+      <circle cx="380" cy="443" r="2.4" fill-opacity="0.88"/>
+      <circle cx="348" cy="478" r="2.2" fill-opacity="0.70"/>
+    </g>
+    <g fill="#6AD48E">
+      <circle cx="412" cy="278" r="1.9" fill-opacity="0.62"/>
+      <circle cx="348" cy="388" r="1.9" fill-opacity="0.62"/>
+      <circle cx="412" cy="478" r="1.9" fill-opacity="0.60"/>
+    </g>
+
+    <!-- Micro-readout -->
+    <g class="hud-sec" font-size="8.5">
+      <text x="380" y="206" fill="#E6A42E" fill-opacity="0.74" text-anchor="middle">HELIX · A-01</text>
+      <text x="380" y="566" fill="#6AD48E" fill-opacity="0.64" text-anchor="middle">99.4% SEQ</text>
+    </g>
+    <!-- Small voltage ticks beneath helix -->
+    <g fill="#E6A42E" fill-opacity="0.34">
+      <rect x="336" y="576" width="8" height="2.5"/>
+      <rect x="348" y="576" width="8" height="2.5" fill-opacity="0.52"/>
+      <rect x="360" y="576" width="8" height="2.5" fill="#6AD48E" fill-opacity="0.52"/>
+      <rect x="372" y="576" width="8" height="2.5" fill="#6AD48E" fill-opacity="0.64"/>
+      <rect x="384" y="576" width="8" height="2.5" fill="#6AD48E" fill-opacity="0.52"/>
+      <rect x="396" y="576" width="8" height="2.5" fill-opacity="0.44"/>
+      <rect x="408" y="576" width="8" height="2.5" fill-opacity="0.28"/>
+      <rect x="420" y="576" width="8" height="2.5" fill="#EB5D4E" fill-opacity="0.66"/>
+    </g>
+  </g>
+
+  <!-- Right Crop-Safe Flank (x=1440..1640): Mirrored Geometric Amber DNA Double-Helix Micro-Diagram -->
+  <g class="helix-breathe-r">
+    <g fill="none" stroke="#6AD48E" stroke-opacity="0.24" stroke-width="0.9">
+      <path d="M 1486 232 L 1486 218 L 1500 218"/>
+      <path d="M 1594 232 L 1594 218 L 1580 218"/>
+      <path d="M 1486 534 L 1486 548 L 1500 548"/>
+      <path d="M 1594 534 L 1594 548 L 1580 548"/>
+      <line x1="1540" y1="238" x2="1540" y2="528" stroke-opacity="0.10" stroke-dasharray="2 6"/>
+    </g>
+
+    <g stroke-width="1">
+      <line x1="1518" y1="258" x2="1562" y2="258" stroke="#6AD48E" stroke-opacity="0.36"/>
+      <line x1="1508" y1="278" x2="1572" y2="278" stroke="#E6A42E" stroke-opacity="0.44"/>
+      <line x1="1512" y1="298" x2="1568" y2="298" stroke="#6AD48E" stroke-opacity="0.32"/>
+      <line x1="1526" y1="318" x2="1554" y2="318" stroke="#E6A42E" stroke-opacity="0.36"/>
+      <line x1="1526" y1="348" x2="1554" y2="348" stroke="#6AD48E" stroke-opacity="0.36"/>
+      <line x1="1512" y1="368" x2="1568" y2="368" stroke="#E6A42E" stroke-opacity="0.44"/>
+      <line x1="1508" y1="388" x2="1572" y2="388" stroke="#6AD48E" stroke-opacity="0.38"/>
+      <line x1="1516" y1="408" x2="1564" y2="408" stroke="#E6A42E" stroke-opacity="0.38"/>
+      <line x1="1528" y1="428" x2="1552" y2="428" stroke="#6AD48E" stroke-opacity="0.32"/>
+      <line x1="1516" y1="458" x2="1564" y2="458" stroke="#E6A42E" stroke-opacity="0.44"/>
+      <line x1="1508" y1="478" x2="1572" y2="478" stroke="#6AD48E" stroke-opacity="0.34"/>
+      <line x1="1516" y1="498" x2="1564" y2="498" stroke="#E6A42E" stroke-opacity="0.38"/>
+      <line x1="1528" y1="518" x2="1552" y2="518" stroke="#6AD48E" stroke-opacity="0.30"/>
+    </g>
+
+    <path d="M 1564 244 C 1582 274, 1582 296, 1540 333 C 1498 370, 1498 396, 1540 443 C 1582 490, 1576 508, 1552 526"
+          fill="none" stroke="url(#helixAmber)" stroke-width="1.6"/>
+    <path d="M 1516 244 C 1498 274, 1498 296, 1540 333 C 1582 370, 1582 396, 1540 443 C 1498 490, 1504 508, 1528 526"
+          fill="none" stroke="url(#helixGreen)" stroke-width="1.4"/>
+
+    <g fill="#E6A42E">
+      <circle cx="1572" cy="278" r="2.2" fill-opacity="0.72"/>
+      <circle cx="1540" cy="333" r="2.4" fill-opacity="0.88"/>
+      <circle cx="1508" cy="388" r="2.2" fill-opacity="0.72"/>
+      <circle cx="1540" cy="443" r="2.4" fill-opacity="0.88"/>
+      <circle cx="1572" cy="478" r="2.2" fill-opacity="0.70"/>
+    </g>
+    <g fill="#6AD48E">
+      <circle cx="1508" cy="278" r="1.9" fill-opacity="0.62"/>
+      <circle cx="1572" cy="388" r="1.9" fill-opacity="0.62"/>
+      <circle cx="1508" cy="478" r="1.9" fill-opacity="0.60"/>
+    </g>
+
+    <g class="hud-sec" font-size="8.5">
+      <text x="1540" y="206" fill="#E6A42E" fill-opacity="0.74" text-anchor="middle">HELIX · B-02</text>
+      <text x="1540" y="566" fill="#6AD48E" fill-opacity="0.64" text-anchor="middle">STRAND OK</text>
+    </g>
+    <g fill="#E6A42E" fill-opacity="0.34">
+      <rect x="1496" y="576" width="8" height="2.5" fill="#EB5D4E" fill-opacity="0.66"/>
+      <rect x="1508" y="576" width="8" height="2.5" fill-opacity="0.28"/>
+      <rect x="1520" y="576" width="8" height="2.5" fill-opacity="0.44"/>
+      <rect x="1532" y="576" width="8" height="2.5" fill="#6AD48E" fill-opacity="0.52"/>
+      <rect x="1544" y="576" width="8" height="2.5" fill="#6AD48E" fill-opacity="0.64"/>
+      <rect x="1556" y="576" width="8" height="2.5" fill="#6AD48E" fill-opacity="0.52"/>
+      <rect x="1568" y="576" width="8" height="2.5" fill-opacity="0.52"/>
+      <rect x="1580" y="576" width="8" height="2.5"/>
+    </g>
+  </g>
+
+  <!-- Center bottom 9-sector fence status strip -->
+  <g>
+    <rect x="870" y="592" width="16" height="4" fill="#5ED486" fill-opacity="0.62"/>
+    <rect x="890" y="592" width="16" height="4" fill="#5ED486" fill-opacity="0.56"/>
+    <rect x="910" y="592" width="16" height="4" fill="#5ED486" fill-opacity="0.52"/>
+    <rect x="930" y="592" width="16" height="4" fill="#E6A42E" fill-opacity="0.68"/>
+    <rect x="950" y="592" width="16" height="4" fill="#5ED486" fill-opacity="0.58"/>
+    <rect x="970" y="592" width="16" height="4" fill="#5ED486" fill-opacity="0.52"/>
+    <rect x="990" y="592" width="16" height="4" fill="#EB5D4E" fill-opacity="0.82" class="alert-pulse"/>
+    <rect x="1010" y="592" width="16" height="4" fill="#5ED486" fill-opacity="0.46"/>
+    <rect x="1030" y="592" width="16" height="4" fill="#E6A42E" fill-opacity="0.48"/>
+  </g>
+</svg>

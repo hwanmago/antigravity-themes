@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Ultra-faint flank GIS grid (masked away from calm center corridor x=460..1460) -->
+    <pattern id="flankGis" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#6AD48E" stroke-opacity="0.042" stroke-width="0.7"/>
+    </pattern>
+
+    <linearGradient id="flankMaskGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1920" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="19%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="23.8%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="76.2%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="81%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+    </linearGradient>
+    <mask id="flankMask">
+      <rect x="0" y="0" width="1920" height="1080" fill="url(#flankMaskGrad)"/>
+    </mask>
+
+    <!-- Bottom industrial horizon hairline -->
+    <linearGradient id="bottomRail" gradientUnits="userSpaceOnUse" x1="340" y1="0" x2="1580" y2="0">
+      <stop offset="0%" stop-color="#E6A42E" stop-opacity="0"/>
+      <stop offset="14%" stop-color="#E6A42E" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#6AD48E" stop-opacity="0.20"/>
+      <stop offset="86%" stop-color="#E6A42E" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#E6A42E" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Whisper-faint gliding scan cursor along bottom shelf -->
+    <linearGradient id="bottomSweep" gradientUnits="userSpaceOnUse" x1="780" y1="0" x2="1140" y2="0">
+      <stop offset="0%" stop-color="#6AD48E" stop-opacity="0"/>
+      <stop offset="38%" stop-color="#6AD48E" stop-opacity="0.36"/>
+      <stop offset="50%" stop-color="#E6A42E" stop-opacity="0.62"/>
+      <stop offset="62%" stop-color="#6AD48E" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#6AD48E" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Vertical voltage bar gradient -->
+    <linearGradient id="voltBarGrad" gradientUnits="userSpaceOnUse" x1="0" y1="290" x2="0" y2="630">
+      <stop offset="0%" stop-color="#E6A42E" stop-opacity="0.78"/>
+      <stop offset="28%" stop-color="#6AD48E" stop-opacity="0.60"/>
+      <stop offset="100%" stop-color="#6AD48E" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .volt-drift {
+      animation: driftY 16s ease-in-out infinite;
+    }
+    .sensor-ping {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pingRing 7.6s ease-out infinite;
+    }
+    .sensor-ping-b {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pingRing 7.6s ease-out infinite 3.8s;
+    }
+    .rail-glide {
+      animation: glideX 11s ease-in-out infinite;
+    }
+    .latch-pulse {
+      animation: latchBlink 4.8s ease-in-out infinite;
+    }
+    .gauge-label {
+      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      fill: #6AD48E;
+      fill-opacity: 0.56;
+    }
+    @keyframes driftY {
+      0%, 100% { transform: translateY(-28px); }
+      50% { transform: translateY(34px); }
+    }
+    @keyframes pingRing {
+      0% { transform: scale(0.45); opacity: 0.62; }
+      72% { transform: scale(1.85); opacity: 0; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+    @keyframes glideX {
+      0%, 100% { transform: translateX(-280px); opacity: 0.30; }
+      50% { transform: translateX(280px); opacity: 0.85; }
+    }
+    @keyframes latchBlink {
+      0%, 100% { opacity: 0.38; }
+      50% { opacity: 0.92; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .volt-drift, .sensor-ping, .sensor-ping-b, .rail-glide, .latch-pulse {
+        animation: none;
+      }
+      .sensor-ping, .sensor-ping-b {
+        opacity: 0.28;
+      }
+    }
+  </style>
+
+  <!-- Deep jungle-slate obsidian base -->
+  <rect x="0" y="0" width="1920" height="1080" fill="#090E0C"/>
+
+  <!-- Ultra-faint flank GIS micro-grid (center corridor x=460..1460 calm & clear) -->
+  <rect x="0" y="0" width="1920" height="1080" fill="url(#flankGis)" mask="url(#flankMask)"/>
+
+  <!-- Subtle elevation contour arcs tucked strictly inside left flank (x <= 452) -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 190 120 C 310 170, 392 260, 408 380 C 424 500, 376 620, 290 720 C 242 776, 206 812, 180 860"
+          stroke="#6AD48E" stroke-opacity="0.11" stroke-width="1"/>
+    <path d="M 190 210 C 282 250, 344 328, 356 420 C 368 514, 330 608, 258 688"
+          stroke="#E6A42E" stroke-opacity="0.09" stroke-width="0.9" stroke-dasharray="6 5"/>
+    <path d="M 190 300 C 254 330, 300 392, 306 462 C 312 532, 282 598, 224 654"
+          stroke="#6AD48E" stroke-opacity="0.08" stroke-width="0.8"/>
+  </g>
+
+  <!-- Subtle elevation contour arcs tucked strictly inside right flank (x >= 1468) -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 1730 120 C 1610 170, 1528 260, 1512 380 C 1496 500, 1544 620, 1630 720 C 1678 776, 1714 812, 1740 860"
+          stroke="#6AD48E" stroke-opacity="0.11" stroke-width="1"/>
+    <path d="M 1730 210 C 1638 250, 1576 328, 1564 420 C 1552 514, 1590 608, 1662 688"
+          stroke="#E6A42E" stroke-opacity="0.09" stroke-width="0.9" stroke-dasharray="6 5"/>
+    <path d="M 1730 300 C 1666 330, 1620 392, 1614 462 C 1608 532, 1638 598, 1696 654"
+          stroke="#6AD48E" stroke-opacity="0.08" stroke-width="0.8"/>
+  </g>
+
+  <!-- Left Crop-Safe Flank Voltage Gauge (x=366..448, strictly outside x=460..1460) -->
+  <g fill="none">
+    <text x="414" y="268" class="gauge-label" text-anchor="middle" style="fill:#E6A42E;fill-opacity:0.74;">10kV</text>
+    <!-- Main vertical scale & phosphor/amber load column -->
+    <line x1="414" y1="286" x2="414" y2="634" stroke="#6AD48E" stroke-opacity="0.24" stroke-width="1"/>
+    <rect x="420" y="308" width="4" height="326" fill="url(#voltBarGrad)"/>
+    <!-- Caution top band -->
+    <rect x="420" y="288" width="4" height="16" fill="#EB5D4E" fill-opacity="0.52"/>
+
+    <!-- Major & minor voltage ticks -->
+    <g stroke="#6AD48E">
+      <line x1="400" y1="290" x2="414" y2="290" stroke-opacity="0.46" stroke-width="1"/>
+      <line x1="407" y1="324" x2="414" y2="324" stroke-opacity="0.20" stroke-width="0.8"/>
+      <line x1="400" y1="358" x2="414" y2="358" stroke-opacity="0.38" stroke-width="1"/>
+      <line x1="407" y1="392" x2="414" y2="392" stroke-opacity="0.20" stroke-width="0.8"/>
+      <line x1="400" y1="426" x2="414" y2="426" stroke-opacity="0.38" stroke-width="1"/>
+      <line x1="407" y1="460" x2="414" y2="460" stroke-opacity="0.20" stroke-width="0.8"/>
+      <line x1="400" y1="494" x2="414" y2="494" stroke-opacity="0.38" stroke-width="1"/>
+      <line x1="407" y1="528" x2="414" y2="528" stroke-opacity="0.20" stroke-width="0.8"/>
+      <line x1="400" y1="562" x2="414" y2="562" stroke-opacity="0.38" stroke-width="1"/>
+      <line x1="407" y1="596" x2="414" y2="596" stroke-opacity="0.20" stroke-width="0.8"/>
+      <line x1="400" y1="630" x2="414" y2="630" stroke-opacity="0.44" stroke-width="1"/>
+    </g>
+
+    <!-- Drifting amber voltage index pointer -->
+    <g class="volt-drift">
+      <line x1="396" y1="396" x2="428" y2="396" stroke="#E6A42E" stroke-opacity="0.68" stroke-width="1.2"/>
+      <polygon points="431,396 437,392.5 437,399.5" fill="#E6A42E" fill-opacity="0.62"/>
+    </g>
+  </g>
+  <g class="gauge-label" text-anchor="end">
+    <text x="394" y="293">10</text>
+    <text x="394" y="361">08</text>
+    <text x="394" y="429">06</text>
+    <text x="394" y="497">04</text>
+    <text x="394" y="565">02</text>
+    <text x="394" y="633">00</text>
+  </g>
+  <text x="414" y="658" class="gauge-label" text-anchor="middle" style="fill-opacity:0.56;font-size:8px;">PERIMETER</text>
+
+  <!-- Right Crop-Safe Flank Voltage Gauge (x=1472..1554, strictly outside x=460..1460) -->
+  <g fill="none">
+    <text x="1506" y="268" class="gauge-label" text-anchor="middle" style="fill:#E6A42E;fill-opacity:0.74;">10kV</text>
+    <line x1="1506" y1="286" x2="1506" y2="634" stroke="#6AD48E" stroke-opacity="0.24" stroke-width="1"/>
+    <rect x="1496" y="308" width="4" height="326" fill="url(#voltBarGrad)"/>
+    <rect x="1496" y="288" width="4" height="16" fill="#EB5D4E" fill-opacity="0.52"/>
+
+    <g stroke="#6AD48E">
+      <line x1="1506" y1="290" x2="1520" y2="290" stroke-opacity="0.46" stroke-width="1"/>
+      <line x1="1506" y1="324" x2="1513" y2="324" stroke-opacity="0.20" stroke-width="0.8"/>
+      <line x1="1506" y1="358" x2="1520" y2="358" stroke-opacity="0.38" stroke-width="1"/>
+      <line x1="1506" y1="392" x2="1513" y2="392" stroke-opacity="0.20" stroke-width="0.8"/>
+      <line x1="1506" y1="426" x2="1520" y2="426" stroke-opacity="0.38" stroke-width="1"/>
+      <line x1="1506" y1="460" x2="1513" y2="460" stroke-opacity="0.20" stroke-width="0.8"/>
+      <line x1="1506" y1="494" x2="1520" y2="494" stroke-opacity="0.38" stroke-width="1"/>
+      <line x1="1506" y1="528" x2="1513" y2="528" stroke-opacity="0.20" stroke-width="0.8"/>
+      <line x1="1506" y1="562" x2="1520" y2="562" stroke-opacity="0.38" stroke-width="1"/>
+      <line x1="1506" y1="596" x2="1513" y2="596" stroke-opacity="0.20" stroke-width="0.8"/>
+      <line x1="1506" y1="630" x2="1520" y2="630" stroke-opacity="0.44" stroke-width="1"/>
+    </g>
+
+    <g class="volt-drift">
+      <line x1="1492" y1="396" x2="1524" y2="396" stroke="#E6A42E" stroke-opacity="0.68" stroke-width="1.2"/>
+      <polygon points="1489,396 1483,392.5 1483,399.5" fill="#E6A42E" fill-opacity="0.62"/>
+    </g>
+  </g>
+  <g class="gauge-label">
+    <text x="1526" y="293">10</text>
+    <text x="1526" y="361">08</text>
+    <text x="1526" y="429">06</text>
+    <text x="1526" y="497">04</text>
+    <text x="1526" y="565">02</text>
+    <text x="1526" y="633">00</text>
+  </g>
+  <text x="1506" y="658" class="gauge-label" text-anchor="middle" style="fill-opacity:0.56;font-size:8px;">PERIMETER</text>
+
+  <!-- Slow flank thermal sensor pings -->
+  <g>
+    <circle cx="414" cy="756" r="14" fill="none" stroke="#6AD48E" stroke-width="1" class="sensor-ping"/>
+    <circle cx="414" cy="756" r="7" fill="none" stroke="#E6A42E" stroke-opacity="0.36" stroke-width="0.9"/>
+    <circle cx="414" cy="756" r="2.2" fill="#E6A42E" fill-opacity="0.72"/>
+
+    <circle cx="1506" cy="756" r="14" fill="none" stroke="#6AD48E" stroke-width="1" class="sensor-ping-b"/>
+    <circle cx="1506" cy="756" r="7" fill="none" stroke="#E6A42E" stroke-opacity="0.36" stroke-width="0.9"/>
+    <circle cx="1506" cy="756" r="2.2" fill="#E6A42E" fill-opacity="0.72"/>
+  </g>
+
+  <!-- Whisper-faint industrial amber/charcoal bottom ticks & horizon hairline -->
+  <g fill="none">
+    <line x1="340" y1="1044" x2="1580" y2="1044" stroke="url(#bottomRail)" stroke-width="1"/>
+    <g stroke="#E6A42E" stroke-opacity="0.22" stroke-width="0.9">
+      <line x1="380" y1="1044" x2="380" y2="1052"/>
+      <line x1="420" y1="1044" x2="420" y2="1049" stroke-opacity="0.14"/>
+      <line x1="480" y1="1044" x2="480" y2="1048" stroke="#6AD48E" stroke-opacity="0.14"/>
+      <line x1="560" y1="1044" x2="560" y2="1048" stroke-opacity="0.10"/>
+      <line x1="640" y1="1044" x2="640" y2="1048" stroke-opacity="0.08"/>
+      <line x1="1280" y1="1044" x2="1280" y2="1048" stroke-opacity="0.08"/>
+      <line x1="1360" y1="1044" x2="1360" y2="1048" stroke-opacity="0.10"/>
+      <line x1="1440" y1="1044" x2="1440" y2="1048" stroke="#6AD48E" stroke-opacity="0.14"/>
+      <line x1="1500" y1="1044" x2="1500" y2="1049" stroke-opacity="0.14"/>
+      <line x1="1540" y1="1044" x2="1540" y2="1052"/>
+    </g>
+    <g class="rail-glide">
+      <line x1="780" y1="1044" x2="1140" y2="1044" stroke="url(#bottomSweep)" stroke-width="1.6"/>
+    </g>
+  </g>
+
+  <!-- Subtle bottom flank industrial status segments -->
+  <g>
+    <rect x="380" y="1026" width="12" height="3.5" fill="#5ED486" fill-opacity="0.44"/>
+    <rect x="396" y="1026" width="12" height="3.5" fill="#E6A42E" fill-opacity="0.56"/>
+    <rect x="412" y="1026" width="12" height="3.5" fill="#EB5D4E" fill-opacity="0.78" class="latch-pulse"/>
+
+    <rect x="1496" y="1026" width="12" height="3.5" fill="#EB5D4E" fill-opacity="0.78" class="latch-pulse"/>
+    <rect x="1512" y="1026" width="12" height="3.5" fill="#E6A42E" fill-opacity="0.56"/>
+    <rect x="1528" y="1026" width="12" height="3.5" fill="#5ED486" fill-opacity="0.44"/>
+  </g>
+</svg>

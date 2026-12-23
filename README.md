@@ -1,8 +1,8 @@
 # Antigravity Themes
 
-Curated collection of eye-comfortable cinematic & retro pixel-art UI themes for **Google Antigravity** — packaged as a single theme pack plugin with custom color palettes, Prism syntax highlighting, and lightweight animated SVG wallpapers (including native `rendering: "pixelated"` pixel art).
+Curated collection of eye-comfortable cinematic, retro pixel-art, and anime-inspired UI themes for **Google Antigravity** — packaged as a single theme pack plugin with custom color palettes, Prism syntax highlighting, and lightweight animated SVG wallpapers (including native `rendering: "pixelated"` pixel art).
 
-## Included Themes (6 Themes · 8 Presets)
+## Included Themes (11 Themes · 13 Presets)
 
 | Theme | Mode | Aesthetic | Base | Accent |
 | :--- | :---: | :--- | :---: | :---: |
@@ -12,6 +12,11 @@ Curated collection of eye-comfortable cinematic & retro pixel-art UI themes for 
 | **Retro Tetris** | Dark | 8-bit bevel Tetromino playfield & pixel HUD | `#0B0D14` | Classic 7-piece palette |
 | **Game Boy DMG** | Light & Dark | 1989 dot-matrix LCD & RPG double-line frame | `#C4D4A0` / `#0E150F` | Olive green / backlit moss |
 | **Poké Retro** | Dark & Light | Handheld Pokédex bezel & elemental RPG route | `#0D1019` / `#F3F0E6` | Crimson + Fire/Water/Grass/Electric |
+| **Shinobi Scroll** | Dark | Sumi-ink scroll bezel, spiral seal & mini shinobi FX | `#0E0C0B` | Flame orange + chakra cyan |
+| **Dragon Radar** | Dark | Emerald radar dial, 4-star orb & mini fighter FX | `#0A0D16` | Gi orange + energy-wave cyan |
+| **Grand Line Log** | Dark | Brass nautical chart, Log Pose & mini pirate FX | `#0B1119` | Brass gold + ocean cyan |
+| **Soul Blade** | Dark | Woodblock ink frame, crescent moon & mini swordsmen FX | `#090A0E` | Vermilion-orange + ice-blue |
+| **Jurassic Park 93** | Dark | 1993 IRIX security map, 10kV fence & amber DNA HUD | `#090E0C` | Fossil amber + phosphor green |
 
 All presets meet WCAG AA contrast floors (`>= 4.5:1` for body copy & primary controls, `>= 3.0:1` for accents & all 18 Prism syntax tokens) and honor `@media (prefers-reduced-motion: reduce)`.
 
@@ -89,6 +94,56 @@ Classic handheld monster-catching RPG & Pokédex hardware homage (100% original 
 
 ---
 
+### 7. Shinobi Scroll (`Dark`)
+
+Classic shinobi-manga homage rendered on a crisp `320×180` pixelated grid (100% original copyright-safe fan art — zero copyrighted logos, frames, sprites, or fonts). Pairs a warm charcoal sumi-ink base (`#0E0C0B`) with flame-orange (`#E8762C`) and chakra-cyan (`#63CEF5`) accents, a scroll-framed bezel, an original 8-point spiral ink seal, `NIN`/`CHAKRA` and `INK`/`SCROLL` status plates, and **two animated mini shinobi companions** seated along the composer top border — patrolling, flipping, hopping, and unleashing **2-frame chakra orb and lightning palm FX** (with `prefers-reduced-motion` support).
+
+| Home | Chat |
+| :---: | :---: |
+| ![Shinobi Scroll Home](previews/preview-shinobi-home.png) | ![Shinobi Scroll Chat](previews/preview-shinobi-chat.png) |
+
+---
+
+### 8. Dragon Radar (`Dark`)
+
+Retro martial-arts adventure homage rendered on a crisp `320×180` pixelated grid (100% original copyright-safe fan art — zero copyrighted logos, frames, sprites, or fonts). Sets a deep indigo-slate base (`#0A0D16`) with gi-orange (`#F08228`), emerald radar (`#52D98A`), and energy-wave cyan (`#5CE0FA`) accents, an emerald radar dial with a 4-star amber orb, `RADAR`/`LV` and `KI`/`PW` status plates, and **two animated mini martial-artist companions** patrolling above the composer and firing **2-frame energy-wave and golden-violet ki blast FX** (with `prefers-reduced-motion` support).
+
+| Home | Chat |
+| :---: | :---: |
+| ![Dragon Radar Home](previews/preview-dragon-home.png) | ![Dragon Radar Chat](previews/preview-dragon-chat.png) |
+
+---
+
+### 9. Grand Line Log (`Dark`)
+
+High-seas nautical adventure homage rendered on a crisp `320×180` pixelated grid (100% original copyright-safe fan art — zero copyrighted logos, frames, sprites, or fonts). Combines a midnight ocean base (`#0B1119`) with brass-gold (`#E6B84C`) and ocean-cyan (`#58D1DE`) accents, a brass nautical chart bezel, a Log Pose compass rose, `LOG`/`SEA` bitmap plates, and **two animated mini pirate companions** seated on the composer rail — periodically unleashing **2-frame shockwave punch and emerald crescent slash FX** (with `prefers-reduced-motion` support).
+
+| Home | Chat |
+| :---: | :---: |
+| ![Grand Line Log Home](previews/preview-grandline-home.png) | ![Grand Line Log Chat](previews/preview-grandline-chat.png) |
+
+---
+
+### 10. Soul Blade (`Dark`)
+
+Midnight woodblock-ink sword-opera homage rendered on a crisp `320×180` pixelated grid (100% original copyright-safe fan art — zero copyrighted logos, frames, sprites, or fonts). Balances an obsidian ink base (`#090A0E`) with vermilion-orange (`#EB5B34`) and glacial ice-blue (`#68D4F8`) accents, a woodblock-framed bezel, crescent-moon motif, and **two animated mini swordsmen companions** perched above the composer — periodically unleashing **2-frame crimson crescent wave and ice-blue frost/petal slash FX** (with `prefers-reduced-motion` support).
+
+| Home | Chat |
+| :---: | :---: |
+| ![Soul Blade Home](previews/preview-soulblade-home.png) | ![Soul Blade Chat](previews/preview-soulblade-chat.png) |
+
+---
+
+### 11. Jurassic Park 93 (`Dark`)
+
+Restrained 1993 IRIX security console homage rendered as crisp scalable vector HUD art (100% original copyright-safe fan homage — zero copyrighted logos, film stills, trademarks, or proprietary fonts). Features a deep jungle-obsidian base (`#090E0C`), fossil-amber (`#E6A42E`) and phosphor-green (`#6AD48E`) telemetry accents, security perimeter map framing, 10kV fence grid lines, dual amber DNA helix flanking diagrams, and a calm distraction-free center chat corridor (with `prefers-reduced-motion` support).
+
+| Home | Chat |
+| :---: | :---: |
+| ![Jurassic Park 93 Home](previews/preview-jurassic-home.png) | ![Jurassic Park 93 Chat](previews/preview-jurassic-chat.png) |
+
+---
+
 ## Installation
 
 ### macOS / Linux
@@ -115,7 +170,7 @@ git -C ~/.gemini/config/plugins/antigravity-themes pull
 
 1. Open **Settings → Appearance → Preset** in Google Antigravity.
 2. Select **Light** or **Dark** mode (`Game Boy DMG` and `Poké Retro` include both!).
-3. Pick **Oblivion HUD**, **Matrix CRT**, **Minority Report**, **Retro Tetris**, **Game Boy DMG**, or **Poké Retro**.
+3. Pick **Oblivion HUD**, **Matrix CRT**, **Minority Report**, **Retro Tetris**, **Game Boy DMG**, **Poké Retro**, **Shinobi Scroll**, **Dragon Radar**, **Grand Line Log**, **Soul Blade**, or **Jurassic Park 93**.
 4. Switch back to **Default** anytime under the same menu.
 
 *(If you just cloned the repo and don't see the presets immediately, refresh or restart the Antigravity desktop app once.)*
@@ -134,5 +189,5 @@ agy plugin validate --strict https://github.com/hwanmago/antigravity-themes
 
 ## Disclaimer & License
 
-- **Unofficial fan-made theme pack.** All themes, pixel art, and SVG assets are 100% original creations inspired by classic sci-fi film UI and retro hardware aesthetics. No copyrighted film stills, game sprites, trademarks, or proprietary fonts are included.
+- **Unofficial fan-made theme pack.** All themes, pixel art, and SVG assets are 100% original creations inspired by classic sci-fi film UI, retro hardware, and anime-inspired pixel art aesthetics. No copyrighted film stills, anime/manga frames, game sprites, trademarks, or proprietary fonts are included.
 - Released under the [MIT License](LICENSE).

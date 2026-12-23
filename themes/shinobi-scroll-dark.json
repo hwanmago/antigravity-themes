@@ -1,0 +1,62 @@
+{
+  "id": "shinobi-scroll-dark",
+  "label": "Shinobi Scroll",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0E0C0B",
+    "foreground": "#EBE4D6",
+    "primary": "#E8762C",
+    "primaryForeground": "#0D0A08",
+    "codeForeground": "#63CEF5",
+    "sidebar": "#0A0807F2",
+    "card": "#171311EB",
+    "homeGlow": "#E8762C18",
+    "border": "#B8A89026",
+    "cardBorder": "#E8762C3D",
+    "link": "#63CEF5",
+    "success": "#63CF82",
+    "warning": "#E8C468",
+    "error": "#F06A62",
+    "sidebarStrong": "#070605",
+    "cardStrong": "#201A16",
+    "borderStrong": "#B8A89040",
+    "cardBorderStrong": "#E8762C66"
+  },
+  "syntax": {
+    "comment": "#8E8375",
+    "punctuation": "#B0A494",
+    "property": "#63CEF5",
+    "deleted": "#F06A62",
+    "inserted": "#63CF82",
+    "tag": "#F06A62",
+    "constant": "#E8C468",
+    "number": "#F09B54",
+    "string": "#74D68E",
+    "attrName": "#E8C468",
+    "builtin": "#76D4F8",
+    "operator": "#C8BCA8",
+    "variable": "#EBE4D6",
+    "attrValue": "#74D68E",
+    "keyword": "#F28B44",
+    "function": "#63CEF5",
+    "className": "#C8A0F5",
+    "regex": "#E8C468"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/shinobi-home.svg",
+      "rendering": "pixelated",
+      "opacity": 0.58
+    },
+    "chat": {
+      "src": "assets/shinobi-chat.svg",
+      "rendering": "pixelated",
+      "opacity": 0.5
+    },
+    "chatColumn": {
+      "src": "assets/shinobi-chat-column.svg",
+      "rendering": "auto",
+      "opacity": 0.48
+    }
+  }
+}
