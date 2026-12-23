@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Ultra-faint flank drafting grid masked strictly outside center corridor x=460..1460 -->
+    <pattern id="flankGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#5CCEE0" stroke-opacity="0.036" stroke-width="0.7"/>
+    </pattern>
+
+    <linearGradient id="flankMaskGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1920" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.82"/>
+      <stop offset="18%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="23.8%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="76.2%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="82%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.82"/>
+    </linearGradient>
+    <mask id="flankMask">
+      <rect x="0" y="0" width="1920" height="1080" fill="url(#flankMaskGrad)"/>
+    </mask>
+
+    <!-- Bottom clean horizon rule -->
+    <linearGradient id="bottomRail" gradientUnits="userSpaceOnUse" x1="320" y1="0" x2="1600" y2="0">
+      <stop offset="0%" stop-color="#E69F38" stop-opacity="0"/>
+      <stop offset="14%" stop-color="#E69F38" stop-opacity="0.28"/>
+      <stop offset="32%" stop-color="#EB5B4E" stop-opacity="0.24"/>
+      <stop offset="50%" stop-color="#5CCEE0" stop-opacity="0.20"/>
+      <stop offset="68%" stop-color="#EB5B4E" stop-opacity="0.24"/>
+      <stop offset="86%" stop-color="#E69F38" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#E69F38" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Subtle gliding scan pulse along bottom horizon -->
+    <linearGradient id="bottomSweep" gradientUnits="userSpaceOnUse" x1="780" y1="0" x2="1140" y2="0">
+      <stop offset="0%" stop-color="#5CCEE0" stop-opacity="0"/>
+      <stop offset="36%" stop-color="#5CCEE0" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#E69F38" stop-opacity="0.62"/>
+      <stop offset="64%" stop-color="#5CCEE0" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#5CCEE0" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Vertical graphic index bar gradients -->
+    <linearGradient id="brassBarGrad" gradientUnits="userSpaceOnUse" x1="0" y1="240" x2="0" y2="660">
+      <stop offset="0%" stop-color="#E69F38" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#E69F38" stop-opacity="0.58"/>
+      <stop offset="82%" stop-color="#E69F38" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#E69F38" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="vermilionBarGrad" gradientUnits="userSpaceOnUse" x1="0" y1="260" x2="0" y2="620">
+      <stop offset="0%" stop-color="#EB5B4E" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#EB5B4E" stop-opacity="0.54"/>
+      <stop offset="80%" stop-color="#EB5B4E" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#EB5B4E" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cyanLoadGrad" gradientUnits="userSpaceOnUse" x1="0" y1="290" x2="0" y2="630">
+      <stop offset="0%" stop-color="#E69F38" stop-opacity="0.72"/>
+      <stop offset="32%" stop-color="#5CCEE0" stop-opacity="0.54"/>
+      <stop offset="100%" stop-color="#5CCEE0" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .index-drift {
+      animation: driftY 15s ease-in-out infinite;
+    }
+    .beacon-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ringPing 7.4s ease-out infinite;
+    }
+    .beacon-ring-b {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ringPing 7.4s ease-out infinite 3.7s;
+    }
+    .rail-glide {
+      animation: glideX 12s ease-in-out infinite;
+    }
+    .status-pulse {
+      animation: pulseSoft 4.6s ease-in-out infinite;
+    }
+    .tick-label {
+      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      fill: #5CCEE0;
+      fill-opacity: 0.56;
+    }
+    @keyframes driftY {
+      0%, 100% { transform: translateY(-28px); }
+      50% { transform: translateY(34px); }
+    }
+    @keyframes ringPing {
+      0% { transform: scale(0.45); opacity: 0.62; }
+      72% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    @keyframes glideX {
+      0%, 100% { transform: translateX(-270px); opacity: 0.28; }
+      50% { transform: translateX(270px); opacity: 0.84; }
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.36; }
+      50% { opacity: 0.94; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .index-drift, .beacon-ring, .beacon-ring-b, .rail-glide, .status-pulse {
+        animation: none;
+      }
+      .beacon-ring, .beacon-ring-b {
+        opacity: 0.28;
+      }
+    }
+  </style>
+
+  <!-- Smoked jazz-club noir base -->
+  <rect x="0" y="0" width="1920" height="1080" fill="#0B090D"/>
+
+  <!-- Ultra-faint flank drafting grid (center corridor x=460..1460 calm and clear) -->
+  <rect x="0" y="0" width="1920" height="1080" fill="url(#flankGrid)" mask="url(#flankMask)"/>
+
+  <!-- Subtle outer orbital range arcs tucked strictly outside x=460..1460 -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 180 140 C 310 196, 384 300, 396 420 C 408 540, 354 660, 260 756"
+          stroke="#E69F38" stroke-opacity="0.11" stroke-width="1"/>
+    <path d="M 180 230 C 276 276, 336 356, 344 452 C 352 548, 306 640, 232 716"
+          stroke="#5CCEE0" stroke-opacity="0.09" stroke-width="0.9" stroke-dasharray="6 6"/>
+
+    <path d="M 1740 140 C 1610 196, 1536 300, 1524 420 C 1512 540, 1566 660, 1660 756"
+          stroke="#E69F38" stroke-opacity="0.11" stroke-width="1"/>
+    <path d="M 1740 230 C 1644 276, 1584 356, 1576 452 C 1568 548, 1614 640, 1688 716"
+          stroke="#5CCEE0" stroke-opacity="0.09" stroke-width="0.9" stroke-dasharray="6 6"/>
+  </g>
+
+  <!-- Left Crop-Safe Flank (x=280..440): Saul Bass Graphic Index Bars & Orbital Range Ticks -->
+  <g>
+    <!-- Asymmetrical vertical graphic index strips (visible at both 16:9 and 1440×1080 slice) -->
+    <polygon points="362,250 370,242 370,624 362,632" fill="url(#vermilionBarGrad)"/>
+    <rect x="374" y="274" width="2.5" height="320" fill="url(#brassBarGrad)"/>
+    <polygon points="362,644 398,634 398,638 362,648" fill="#E69F38" fill-opacity="0.48"/>
+    <rect x="362" y="224" width="20" height="3" fill="#5CCEE0" fill-opacity="0.56"/>
+
+    <!-- Orbital range vertical gauge -->
+    <g fill="none">
+      <text x="424" y="266" class="tick-label" text-anchor="middle" style="fill:#E69F38;fill-opacity:0.74;">G-07</text>
+      <line x1="424" y1="286" x2="424" y2="634" stroke="#5CCEE0" stroke-opacity="0.24" stroke-width="1"/>
+      <rect x="430" y="308" width="4" height="326" fill="url(#cyanLoadGrad)"/>
+      <rect x="430" y="288" width="4" height="16" fill="#EB5B4E" fill-opacity="0.58"/>
+
+      <g stroke="#5CCEE0">
+        <line x1="410" y1="290" x2="424" y2="290" stroke-opacity="0.46" stroke-width="1"/>
+        <line x1="417" y1="324" x2="424" y2="324" stroke-opacity="0.20" stroke-width="0.8"/>
+        <line x1="410" y1="358" x2="424" y2="358" stroke-opacity="0.38" stroke-width="1"/>
+        <line x1="417" y1="392" x2="424" y2="392" stroke-opacity="0.20" stroke-width="0.8"/>
+        <line x1="410" y1="426" x2="424" y2="426" stroke-opacity="0.38" stroke-width="1"/>
+        <line x1="417" y1="460" x2="424" y2="460" stroke-opacity="0.20" stroke-width="0.8"/>
+        <line x1="410" y1="494" x2="424" y2="494" stroke-opacity="0.38" stroke-width="1"/>
+        <line x1="417" y1="528" x2="424" y2="528" stroke-opacity="0.20" stroke-width="0.8"/>
+        <line x1="410" y1="562" x2="424" y2="562" stroke-opacity="0.38" stroke-width="1"/>
+        <line x1="417" y1="596" x2="424" y2="596" stroke-opacity="0.20" stroke-width="0.8"/>
+        <line x1="410" y1="630" x2="424" y2="630" stroke-opacity="0.44" stroke-width="1"/>
+      </g>
+
+      <!-- Drifting brass index cursor -->
+      <g class="index-drift">
+        <line x1="406" y1="402" x2="438" y2="402" stroke="#E69F38" stroke-opacity="0.72" stroke-width="1.2"/>
+        <polygon points="441,402 447,398.5 447,405.5" fill="#E69F38" fill-opacity="0.66"/>
+      </g>
+    </g>
+    <g class="tick-label" text-anchor="end">
+      <text x="404" y="293">10</text>
+      <text x="404" y="361">08</text>
+      <text x="404" y="429">06</text>
+      <text x="404" y="497">04</text>
+      <text x="404" y="565">02</text>
+      <text x="404" y="633">00</text>
+    </g>
+    <text x="424" y="658" class="tick-label" text-anchor="middle" style="fill-opacity:0.54;font-size:8px;">RANGE</text>
+  </g>
+
+  <!-- Right Crop-Safe Flank (x=1480..1640): Asymmetrical Graphic Index Bars & Orbital Range Ticks -->
+  <g>
+    <!-- Asymmetrical vertical graphic index strips (inverted color hierarchy vs left) -->
+    <polygon points="1550,264 1558,272 1558,638 1550,630" fill="url(#brassBarGrad)"/>
+    <rect x="1543.5" y="250" width="2.5" height="340" fill="url(#vermilionBarGrad)"/>
+    <polygon points="1522,638 1558,648 1558,652 1522,642" fill="#EB5B4E" fill-opacity="0.48"/>
+    <rect x="1538" y="224" width="20" height="3" fill="#E69F38" fill-opacity="0.56"/>
+
+    <!-- Orbital range vertical gauge -->
+    <g fill="none">
+      <text x="1496" y="266" class="tick-label" text-anchor="middle" style="fill:#E69F38;fill-opacity:0.74;">CH-B</text>
+      <line x1="1496" y1="286" x2="1496" y2="634" stroke="#5CCEE0" stroke-opacity="0.24" stroke-width="1"/>
+      <rect x="1486" y="308" width="4" height="326" fill="url(#cyanLoadGrad)"/>
+      <rect x="1486" y="288" width="4" height="16" fill="#EB5B4E" fill-opacity="0.58"/>
+
+      <g stroke="#5CCEE0">
+        <line x1="1496" y1="290" x2="1510" y2="290" stroke-opacity="0.46" stroke-width="1"/>
+        <line x1="1496" y1="324" x2="1503" y2="324" stroke-opacity="0.20" stroke-width="0.8"/>
+        <line x1="1496" y1="358" x2="1510" y2="358" stroke-opacity="0.38" stroke-width="1"/>
+        <line x1="1496" y1="392" x2="1503" y2="392" stroke-opacity="0.20" stroke-width="0.8"/>
+        <line x1="1496" y1="426" x2="1510" y2="426" stroke-opacity="0.38" stroke-width="1"/>
+        <line x1="1496" y1="460" x2="1503" y2="460" stroke-opacity="0.20" stroke-width="0.8"/>
+        <line x1="1496" y1="494" x2="1510" y2="494" stroke-opacity="0.38" stroke-width="1"/>
+        <line x1="1496" y1="528" x2="1503" y2="528" stroke-opacity="0.20" stroke-width="0.8"/>
+        <line x1="1496" y1="562" x2="1510" y2="562" stroke-opacity="0.38" stroke-width="1"/>
+        <line x1="1496" y1="596" x2="1503" y2="596" stroke-opacity="0.20" stroke-width="0.8"/>
+        <line x1="1496" y1="630" x2="1510" y2="630" stroke-opacity="0.44" stroke-width="1"/>
+      </g>
+
+      <g class="index-drift">
+        <line x1="1482" y1="402" x2="1514" y2="402" stroke="#E69F38" stroke-opacity="0.72" stroke-width="1.2"/>
+        <polygon points="1479,402 1473,398.5 1473,405.5" fill="#E69F38" fill-opacity="0.66"/>
+      </g>
+    </g>
+    <g class="tick-label">
+      <text x="1516" y="293">10</text>
+      <text x="1516" y="361">08</text>
+      <text x="1516" y="429">06</text>
+      <text x="1516" y="497">04</text>
+      <text x="1516" y="565">02</text>
+      <text x="1516" y="633">00</text>
+    </g>
+    <text x="1496" y="658" class="tick-label" text-anchor="middle" style="fill-opacity:0.54;font-size:8px;">BPM 132</text>
+  </g>
+
+  <!-- Slow pulsing orbital flank beacons -->
+  <g>
+    <circle cx="424" cy="756" r="14" fill="none" stroke="#5CCEE0" stroke-width="1" class="beacon-ring"/>
+    <circle cx="424" cy="756" r="7" fill="none" stroke="#E69F38" stroke-opacity="0.38" stroke-width="0.9"/>
+    <circle cx="424" cy="756" r="2.2" fill="#E69F38" fill-opacity="0.78"/>
+
+    <circle cx="1496" cy="756" r="14" fill="none" stroke="#5CCEE0" stroke-width="1" class="beacon-ring-b"/>
+    <circle cx="1496" cy="756" r="7" fill="none" stroke="#EB5B4E" stroke-opacity="0.40" stroke-width="0.9"/>
+    <circle cx="1496" cy="756" r="2.2" fill="#E69F38" fill-opacity="0.78"/>
+  </g>
+
+  <!-- Clean bottom horizon rule & restrained ticks -->
+  <g fill="none">
+    <line x1="320" y1="1044" x2="1600" y2="1044" stroke="url(#bottomRail)" stroke-width="1"/>
+    <g stroke="#E69F38" stroke-opacity="0.24" stroke-width="0.9">
+      <line x1="360" y1="1044" x2="360" y2="1052"/>
+      <line x1="400" y1="1044" x2="400" y2="1049" stroke-opacity="0.16"/>
+      <line x1="480" y1="1044" x2="480" y2="1048" stroke="#5CCEE0" stroke-opacity="0.16"/>
+      <line x1="560" y1="1044" x2="560" y2="1048" stroke-opacity="0.10"/>
+      <line x1="640" y1="1044" x2="640" y2="1048" stroke-opacity="0.08"/>
+      <line x1="1280" y1="1044" x2="1280" y2="1048" stroke-opacity="0.08"/>
+      <line x1="1360" y1="1044" x2="1360" y2="1048" stroke-opacity="0.10"/>
+      <line x1="1440" y1="1044" x2="1440" y2="1048" stroke="#5CCEE0" stroke-opacity="0.16"/>
+      <line x1="1520" y1="1044" x2="1520" y2="1049" stroke-opacity="0.16"/>
+      <line x1="1560" y1="1044" x2="1560" y2="1052"/>
+    </g>
+    <g class="rail-glide">
+      <line x1="780" y1="1044" x2="1140" y2="1044" stroke="url(#bottomSweep)" stroke-width="1.6"/>
+    </g>
+  </g>
+
+  <!-- Subtle bottom flank index segments -->
+  <g>
+    <rect x="360" y="1026" width="12" height="3.5" fill="#5ED198" fill-opacity="0.46"/>
+    <rect x="376" y="1026" width="12" height="3.5" fill="#E69F38" fill-opacity="0.60"/>
+    <rect x="392" y="1026" width="12" height="3.5" fill="#EB5B4E" fill-opacity="0.80" class="status-pulse"/>
+
+    <rect x="1516" y="1026" width="12" height="3.5" fill="#EB5B4E" fill-opacity="0.80" class="status-pulse"/>
+    <rect x="1532" y="1026" width="12" height="3.5" fill="#E69F38" fill-opacity="0.60"/>
+    <rect x="1548" y="1026" width="12" height="3.5" fill="#5ED198" fill-opacity="0.46"/>
+  </g>
+</svg>

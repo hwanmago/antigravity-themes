@@ -2,7 +2,7 @@
 
 Curated collection of eye-comfortable cinematic, retro pixel-art, and anime-inspired UI themes for **Google Antigravity** — packaged as a single theme pack plugin with custom color palettes, Prism syntax highlighting, and lightweight animated SVG wallpapers (including native `rendering: "pixelated"` pixel art).
 
-## Included Themes (11 Themes · 13 Presets)
+## Included Themes (14 Themes · 16 Presets)
 
 | Theme | Mode | Aesthetic | Base | Accent |
 | :--- | :---: | :--- | :---: | :---: |
@@ -17,6 +17,9 @@ Curated collection of eye-comfortable cinematic, retro pixel-art, and anime-insp
 | **Grand Line Log** | Dark | Brass nautical chart, Log Pose & mini pirate FX | `#0B1119` | Brass gold + ocean cyan |
 | **Soul Blade** | Dark | Woodblock ink frame, crescent moon & mini swordsmen FX | `#090A0E` | Vermilion-orange + ice-blue |
 | **Jurassic Park 93** | Dark | 1993 IRIX security map, 10kV fence & amber DNA HUD | `#090E0C` | Fossil amber + phosphor green |
+| **Bebop Noir** | Dark | 1998 jazz-noir space bounty terminal & brass vector HUD | `#0B090D` | Jazz brass + CRT cyan |
+| **Case File 4869** | Dark | Mystery brick bezel, keyhole-lens & mini detective/thief FX | `#0B0E17` | Crimson bow-tie + radar cyan |
+| **Touge Drift 86** | Dark | Midnight 11k RPM cluster & mini drift-car backfire FX | `#0B0C10` | Fog-lamp gold + ice cyan |
 
 All presets meet WCAG AA contrast floors (`>= 4.5:1` for body copy & primary controls, `>= 3.0:1` for accents & all 18 Prism syntax tokens) and honor `@media (prefers-reduced-motion: reduce)`.
 
@@ -144,6 +147,36 @@ Restrained 1993 IRIX security console homage rendered as crisp scalable vector H
 
 ---
 
+### 12. Bebop Noir (`Dark`)
+
+1998 jazz-noir space-western bounty console homage rendered as crisp scalable vector HUD art (100% original copyright-safe fan homage — zero official logos, trademarks, anime frames, or proprietary fonts). Pairs a smoked jazz-club base (`#0B090D`) with jazz-brass gold (`#E69F38`), CRT cyan (`#5CCEE0`), and burnt vermilion (`#EB5B4E`) accents, asymmetrical flank geometry, subtle analog bounty-terminal telemetry, an original starfighter wireframe schematic, and a calm distraction-free center chat corridor (with `prefers-reduced-motion` support).
+
+| Home | Chat |
+| :---: | :---: |
+| ![Bebop Noir Home](previews/preview-bebop-home.png) | ![Bebop Noir Chat](previews/preview-bebop-chat.png) |
+
+---
+
+### 13. Case File 4869 (`Dark`)
+
+Classic mystery-detective homage rendered on a crisp `320×180` pixelated grid (100% original copyright-safe fan homage — zero official logos, trademarks, frames, or proprietary fonts). Combines a midnight detective-coat navy base (`#0B0E17`) with crimson bow-tie (`#C93631`) and tracking-radar cyan (`#63C9F5`) accents, a dark brick bezel, an original keyhole & magnifying-lens centerpiece, `CASE`/`CLUE` bitmap plates, and **two animated mini companions** (**Boy Detective** & **White Phantom Thief**) seated above the composer — periodically unleashing **2-frame glowing soccer-ball kick and flying playing-card FX** (with `prefers-reduced-motion` support).
+
+| Home | Chat |
+| :---: | :---: |
+| ![Case File 4869 Home](previews/preview-detective-home.png) | ![Case File 4869 Chat](previews/preview-detective-chat.png) |
+
+---
+
+### 14. Touge Drift 86 (`Dark`)
+
+Midnight mountain-pass drift homage rendered on a crisp `320×180` pixelated grid (100% original copyright-safe fan homage — zero official logos, trademarks, badges, stills, or proprietary fonts). Sets an asphalt-black base (`#0B0C10`) with fog-lamp gold (`#F0B93A`), ice cyan (`#68D6F0`), and taillight redline (`#F05E54`) accents, an `11,000 RPM` tachometer cluster with oscillating pixel needle, guardrail-framed chat flanks, and **two animated mini drift cars** seated along the composer rail — periodically firing **2-frame exhaust backfire, turbo afterfire, drift smoke, and headlight flash FX** (with `prefers-reduced-motion` support).
+
+| Home | Chat |
+| :---: | :---: |
+| ![Touge Drift 86 Home](previews/preview-touge-home.png) | ![Touge Drift 86 Chat](previews/preview-touge-chat.png) |
+
+---
+
 ## Installation
 
 ### macOS / Linux
@@ -170,7 +203,7 @@ git -C ~/.gemini/config/plugins/antigravity-themes pull
 
 1. Open **Settings → Appearance → Preset** in Google Antigravity.
 2. Select **Light** or **Dark** mode (`Game Boy DMG` and `Poké Retro` include both!).
-3. Pick **Oblivion HUD**, **Matrix CRT**, **Minority Report**, **Retro Tetris**, **Game Boy DMG**, **Poké Retro**, **Shinobi Scroll**, **Dragon Radar**, **Grand Line Log**, **Soul Blade**, or **Jurassic Park 93**.
+3. Pick **Oblivion HUD**, **Matrix CRT**, **Minority Report**, **Retro Tetris**, **Game Boy DMG**, **Poké Retro**, **Shinobi Scroll**, **Dragon Radar**, **Grand Line Log**, **Soul Blade**, **Jurassic Park 93**, **Bebop Noir**, **Case File 4869**, or **Touge Drift 86**.
 4. Switch back to **Default** anytime under the same menu.
 
 *(If you just cloned the repo and don't see the presets immediately, refresh or restart the Antigravity desktop app once.)*

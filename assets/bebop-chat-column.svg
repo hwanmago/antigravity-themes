@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1000" preserveAspectRatio="none">
+  <defs>
+    <!-- Outer jazz-brass hairline rail gradient -->
+    <linearGradient id="brassRailFade" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="982">
+      <stop offset="0%" stop-color="#E69F38" stop-opacity="0.38"/>
+      <stop offset="18%" stop-color="#E69F38" stop-opacity="0.18"/>
+      <stop offset="78%" stop-color="#E69F38" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#E69F38" stop-opacity="0.44"/>
+    </linearGradient>
+
+    <!-- Inner burnt-vermilion secondary rail gradient -->
+    <linearGradient id="vermilionRailFade" gradientUnits="userSpaceOnUse" x1="0" y1="26" x2="0" y2="974">
+      <stop offset="0%" stop-color="#EB5B4E" stop-opacity="0.30"/>
+      <stop offset="22%" stop-color="#EB5B4E" stop-opacity="0.12"/>
+      <stop offset="74%" stop-color="#EB5B4E" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#EB5B4E" stop-opacity="0.36"/>
+    </linearGradient>
+
+    <!-- Smooth slow amber scan pulse -->
+    <linearGradient id="scanAmberV" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="190">
+      <stop offset="0%" stop-color="#E69F38" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#E69F38" stop-opacity="0.38"/>
+      <stop offset="50%" stop-color="#F0B94A" stop-opacity="0.88"/>
+      <stop offset="70%" stop-color="#E69F38" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#E69F38" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Smooth slow CRT-cyan scan pulse -->
+    <linearGradient id="scanCyanV" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="190">
+      <stop offset="0%" stop-color="#5CCEE0" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#5CCEE0" stop-opacity="0.36"/>
+      <stop offset="50%" stop-color="#5CCEE0" stop-opacity="0.84"/>
+      <stop offset="70%" stop-color="#E69F38" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#5CCEE0" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Bottom composer dock scan sweep -->
+    <linearGradient id="dockSweepGrad" gradientUnits="userSpaceOnUse" x1="250" y1="0" x2="630" y2="0">
+      <stop offset="0%" stop-color="#5CCEE0" stop-opacity="0"/>
+      <stop offset="34%" stop-color="#5CCEE0" stop-opacity="0.36"/>
+      <stop offset="50%" stop-color="#E69F38" stop-opacity="0.82"/>
+      <stop offset="66%" stop-color="#EB5B4E" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#5CCEE0" stop-opacity="0"/>
+    </linearGradient>
+
+    <clipPath id="railClip">
+      <rect x="0" y="18" width="880" height="964"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .scan-l {
+      animation: railScanL 13s linear infinite;
+    }
+    .scan-r {
+      animation: railScanR 16s linear infinite 5s;
+    }
+    .dock-sweep {
+      animation: sweepX 9s ease-in-out infinite;
+    }
+    .tick-a {
+      animation: tickPulse 4.8s ease-in-out infinite;
+    }
+    .tick-b {
+      animation: tickPulse 4.8s ease-in-out infinite 2.4s;
+    }
+    @keyframes railScanL {
+      0% { transform: translateY(-190px); opacity: 0; }
+      10% { opacity: 0.92; }
+      88% { opacity: 0.84; }
+      100% { transform: translateY(1000px); opacity: 0; }
+    }
+    @keyframes railScanR {
+      0% { transform: translateY(-190px); opacity: 0; }
+      10% { opacity: 0.88; }
+      88% { opacity: 0.80; }
+      100% { transform: translateY(1000px); opacity: 0; }
+    }
+    @keyframes sweepX {
+      0%, 100% { transform: translateX(-200px); opacity: 0.30; }
+      50% { transform: translateX(200px); opacity: 0.92; }
+    }
+    @keyframes tickPulse {
+      0%, 100% { opacity: 0.40; }
+      50% { opacity: 0.96; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scan-l, .scan-r, .dock-sweep, .tick-a, .tick-b {
+        animation: none;
+      }
+    }
+  </style>
+
+  <!-- Jazz-brass & burnt-vermilion double rails -->
+  <g fill="none">
+    <line x1="10" y1="18" x2="10" y2="982" stroke="url(#brassRailFade)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <line x1="17" y1="26" x2="17" y2="974" stroke="url(#vermilionRailFade)" stroke-width="0.9" vector-effect="non-scaling-stroke"/>
+
+    <line x1="870" y1="18" x2="870" y2="982" stroke="url(#brassRailFade)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <line x1="863" y1="26" x2="863" y2="974" stroke="url(#vermilionRailFade)" stroke-width="0.9" vector-effect="non-scaling-stroke"/>
+
+    <!-- Subtle bottom hairline connecting composer corners -->
+    <line x1="68" y1="982" x2="812" y2="982" stroke="#E69F38" stroke-opacity="0.18" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  </g>
+
+  <!-- Vinyl-groove graduation ticks & mid-height '+' registration notches -->
+  <g fill="none" stroke-width="1">
+    <!-- Left vinyl-groove tick cluster -->
+    <line x1="5" y1="96" x2="17" y2="96" stroke="#E69F38" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/>
+    <line x1="6" y1="114" x2="10" y2="114" stroke="#ECE7DF" stroke-opacity="0.18" vector-effect="non-scaling-stroke"/>
+    <line x1="6" y1="126" x2="10" y2="126" stroke="#5CCEE0" stroke-opacity="0.28" vector-effect="non-scaling-stroke"/>
+    <line x1="6" y1="208" x2="10" y2="208" stroke="#EB5B4E" stroke-opacity="0.36" vector-effect="non-scaling-stroke"/>
+    <line x1="4" y1="220" x2="17" y2="220" stroke="#E69F38" stroke-opacity="0.34" vector-effect="non-scaling-stroke"/>
+    <line x1="6" y1="308" x2="10" y2="308" stroke="#ECE7DF" stroke-opacity="0.16" vector-effect="non-scaling-stroke"/>
+    <line x1="4" y1="320" x2="17" y2="320" stroke="#5CCEE0" stroke-opacity="0.36" vector-effect="non-scaling-stroke"/>
+    <line x1="6" y1="332" x2="10" y2="332" stroke="#ECE7DF" stroke-opacity="0.16" vector-effect="non-scaling-stroke"/>
+    <line x1="6" y1="410" x2="10" y2="410" stroke="#E69F38" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/>
+    <!-- Mid-height '+' notch -->
+    <line x1="3" y1="500" x2="22" y2="500" stroke="#E69F38" stroke-opacity="0.58" vector-effect="non-scaling-stroke"/>
+    <line x1="10" y1="493" x2="10" y2="507" stroke="#5CCEE0" stroke-opacity="0.52" vector-effect="non-scaling-stroke"/>
+    <line x1="6" y1="590" x2="10" y2="590" stroke="#E69F38" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/>
+    <line x1="4" y1="680" x2="17" y2="680" stroke="#5CCEE0" stroke-opacity="0.36" vector-effect="non-scaling-stroke"/>
+    <line x1="6" y1="692" x2="10" y2="692" stroke="#ECE7DF" stroke-opacity="0.16" vector-effect="non-scaling-stroke"/>
+    <line x1="6" y1="770" x2="10" y2="770" stroke="#EB5B4E" stroke-opacity="0.34" vector-effect="non-scaling-stroke"/>
+    <line x1="5" y1="782" x2="17" y2="782" stroke="#E69F38" stroke-opacity="0.28" vector-effect="non-scaling-stroke"/>
+
+    <!-- Right vinyl-groove tick cluster -->
+    <line x1="863" y1="96" x2="875" y2="96" stroke="#E69F38" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/>
+    <line x1="870" y1="114" x2="874" y2="114" stroke="#ECE7DF" stroke-opacity="0.18" vector-effect="non-scaling-stroke"/>
+    <line x1="870" y1="126" x2="874" y2="126" stroke="#5CCEE0" stroke-opacity="0.28" vector-effect="non-scaling-stroke"/>
+    <line x1="870" y1="208" x2="874" y2="208" stroke="#EB5B4E" stroke-opacity="0.36" vector-effect="non-scaling-stroke"/>
+    <line x1="863" y1="220" x2="876" y2="220" stroke="#E69F38" stroke-opacity="0.34" vector-effect="non-scaling-stroke"/>
+    <line x1="870" y1="308" x2="874" y2="308" stroke="#ECE7DF" stroke-opacity="0.16" vector-effect="non-scaling-stroke"/>
+    <line x1="863" y1="320" x2="876" y2="320" stroke="#5CCEE0" stroke-opacity="0.36" vector-effect="non-scaling-stroke"/>
+    <line x1="870" y1="332" x2="874" y2="332" stroke="#ECE7DF" stroke-opacity="0.16" vector-effect="non-scaling-stroke"/>
+    <line x1="870" y1="410" x2="874" y2="410" stroke="#E69F38" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/>
+    <!-- Mid-height '+' notch -->
+    <line x1="858" y1="500" x2="877" y2="500" stroke="#E69F38" stroke-opacity="0.58" vector-effect="non-scaling-stroke"/>
+    <line x1="870" y1="493" x2="870" y2="507" stroke="#5CCEE0" stroke-opacity="0.52" vector-effect="non-scaling-stroke"/>
+    <line x1="870" y1="590" x2="874" y2="590" stroke="#E69F38" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/>
+    <line x1="863" y1="680" x2="876" y2="680" stroke="#5CCEE0" stroke-opacity="0.36" vector-effect="non-scaling-stroke"/>
+    <line x1="870" y1="692" x2="874" y2="692" stroke="#ECE7DF" stroke-opacity="0.16" vector-effect="non-scaling-stroke"/>
+    <line x1="870" y1="770" x2="874" y2="770" stroke="#EB5B4E" stroke-opacity="0.34" vector-effect="non-scaling-stroke"/>
+    <line x1="863" y1="782" x2="875" y2="782" stroke="#E69F38" stroke-opacity="0.28" vector-effect="non-scaling-stroke"/>
+  </g>
+
+  <!-- Smooth animated amber (left) & CRT-cyan (right) scan pulses riding rails -->
+  <g clip-path="url(#railClip)" fill="none">
+    <g class="scan-l">
+      <line x1="10" y1="0" x2="10" y2="190" stroke="url(#scanAmberV)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <line x1="4" y1="95" x2="19" y2="95" stroke="#5CCEE0" stroke-opacity="0.64" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </g>
+    <g class="scan-r">
+      <line x1="870" y1="0" x2="870" y2="190" stroke="url(#scanCyanV)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <line x1="861" y1="95" x2="876" y2="95" stroke="#E69F38" stroke-opacity="0.64" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </g>
+  </g>
+
+  <!-- Saul Bass-flavored corner L-brackets -->
+  <g fill="none">
+    <path d="M 10 42 L 10 18 L 38 18" stroke="#E69F38" stroke-opacity="0.56" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+    <path d="M 870 42 L 870 18 L 842 18" stroke="#E69F38" stroke-opacity="0.56" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+    <path d="M 10 858 L 10 842 L 26 842" stroke="#5CCEE0" stroke-opacity="0.40" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <path d="M 870 858 L 870 842 L 854 842" stroke="#5CCEE0" stroke-opacity="0.40" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <path d="M 10 932 L 10 982 L 68 982" stroke="#E69F38" stroke-opacity="0.58" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+    <path d="M 870 932 L 870 982 L 812 982" stroke="#E69F38" stroke-opacity="0.58" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+  </g>
+
+  <!-- Burnt-vermilion & cyan corner hazard ticks on baseline -->
+  <g fill="none" stroke-linecap="butt">
+    <line x1="20" y1="982" x2="32" y2="982" stroke="#EB5B4E" stroke-width="2" vector-effect="non-scaling-stroke" class="tick-a"/>
+    <line x1="36" y1="982" x2="46" y2="982" stroke="#5CCEE0" stroke-opacity="0.62" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <line x1="834" y1="982" x2="844" y2="982" stroke="#5CCEE0" stroke-opacity="0.62" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <line x1="848" y1="982" x2="860" y2="982" stroke="#EB5B4E" stroke-width="2" vector-effect="non-scaling-stroke" class="tick-b"/>
+  </g>
+
+  <!-- Smooth amber/cyan/vermilion bottom dock baseline sweep -->
+  <g class="dock-sweep" fill="none">
+    <line x1="250" y1="982" x2="630" y2="982" stroke="url(#dockSweepGrad)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>

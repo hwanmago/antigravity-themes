@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1000" preserveAspectRatio="none">
+  <defs>
+    <!-- Guardrail silver-white & taillight-crimson double rail gradients -->
+    <linearGradient id="railOuter" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="982">
+      <stop offset="0%" stop-color="#E84D44" stop-opacity="0.58"/>
+      <stop offset="14%" stop-color="#E84D44" stop-opacity="0.26"/>
+      <stop offset="84%" stop-color="#E84D44" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#E84D44" stop-opacity="0.60"/>
+    </linearGradient>
+    <linearGradient id="railInner" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="982">
+      <stop offset="0%" stop-color="#C8D2E0" stop-opacity="0.48"/>
+      <stop offset="15%" stop-color="#C8D2E0" stop-opacity="0.20"/>
+      <stop offset="82%" stop-color="#C8D2E0" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#C8D2E0" stop-opacity="0.50"/>
+    </linearGradient>
+    <linearGradient id="redlinePulse" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="110">
+      <stop offset="0%" stop-color="#F05E54" stop-opacity="0"/>
+      <stop offset="38%" stop-color="#F05E54" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#FFF4C4" stop-opacity="0.95"/>
+      <stop offset="62%" stop-color="#F0B93A" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F05E54" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="headlightPulse" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="110">
+      <stop offset="0%" stop-color="#68D6F0" stop-opacity="0"/>
+      <stop offset="40%" stop-color="#F0B93A" stop-opacity="0.48"/>
+      <stop offset="50%" stop-color="#FFF4C4" stop-opacity="0.92"/>
+      <stop offset="60%" stop-color="#68D6F0" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#68D6F0" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="railClip">
+      <rect x="0" y="18" width="880" height="964"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .fast-pulse-l {
+      animation: passScanL 9s steps(24, end) infinite;
+      animation-delay: -3s;
+    }
+    .fast-pulse-r {
+      animation: passScanR 11s steps(24, end) infinite;
+      animation-delay: -6s;
+    }
+    .shift-caret {
+      animation: shiftBlink 1.1s steps(2, end) infinite;
+    }
+    @keyframes passScanL {
+      0% { transform: translateY(-110px); opacity: 0.82; }
+      88% { opacity: 0.82; }
+      100% { transform: translateY(1000px); opacity: 0; }
+    }
+    @keyframes passScanR {
+      0% { transform: translateY(1000px); opacity: 0.78; }
+      88% { opacity: 0.78; }
+      100% { transform: translateY(-110px); opacity: 0; }
+    }
+    @keyframes shiftBlink {
+      0%, 49% { opacity: 0.94; }
+      50%, 100% { opacity: 0.16; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fast-pulse-l, .fast-pulse-r, .shift-caret {
+        animation: none;
+      }
+    }
+  </style>
+
+  <!-- Double-framed guardrail silver-white + taillight-crimson rails -->
+  <g fill="none">
+    <line x1="10" y1="18" x2="10" y2="982" stroke="url(#railOuter)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+    <line x1="15" y1="18" x2="15" y2="982" stroke="url(#railInner)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <line x1="865" y1="18" x2="865" y2="982" stroke="url(#railInner)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <line x1="870" y1="18" x2="870" y2="982" stroke="url(#railOuter)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  </g>
+
+  <!-- Lane-marker / guardrail-bolt ticks between double rails -->
+  <g fill="none" stroke="#C8D2E0" stroke-width="1">
+    <line x1="10" y1="80" x2="15" y2="80" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="865" y1="80" x2="870" y2="80" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="10" y1="140" x2="15" y2="140" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="865" y1="140" x2="870" y2="140" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="10" y1="200" x2="15" y2="200" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="865" y1="200" x2="870" y2="200" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="10" y1="260" x2="15" y2="260" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="865" y1="260" x2="870" y2="260" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="10" y1="320" x2="15" y2="320" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="865" y1="320" x2="870" y2="320" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="10" y1="380" x2="15" y2="380" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="865" y1="380" x2="870" y2="380" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="10" y1="440" x2="15" y2="440" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="865" y1="440" x2="870" y2="440" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="10" y1="500" x2="15" y2="500" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="865" y1="500" x2="870" y2="500" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="10" y1="560" x2="15" y2="560" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="865" y1="560" x2="870" y2="560" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="10" y1="620" x2="15" y2="620" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="865" y1="620" x2="870" y2="620" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="10" y1="680" x2="15" y2="680" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="865" y1="680" x2="870" y2="680" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="10" y1="740" x2="15" y2="740" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="865" y1="740" x2="870" y2="740" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="10" y1="800" x2="15" y2="800" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="865" y1="800" x2="870" y2="800" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="10" y1="860" x2="15" y2="860" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="865" y1="860" x2="870" y2="860" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="10" y1="920" x2="15" y2="920" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/><line x1="865" y1="920" x2="870" y2="920" stroke-opacity="0.30" vector-effect="non-scaling-stroke"/>
+  </g>
+
+  <!-- Mid-height hairpin apex chevron markers (y=500) -->
+  <g fill="none" stroke="#F0B93A" stroke-opacity="0.58" stroke-width="1.2">
+    <path d="M12.5 493 L18 500 L12.5 507 L7 500 Z" vector-effect="non-scaling-stroke"/>
+    <path d="M867.5 493 L873 500 L867.5 507 L862 500 Z" vector-effect="non-scaling-stroke"/>
+  </g>
+
+  <!-- Fast stepped redline / headlight pulses along outer rails -->
+  <g clip-path="url(#railClip)">
+    <g class="fast-pulse-l">
+      <line x1="10" y1="0" x2="10" y2="110" stroke="url(#redlinePulse)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <line x1="6" y1="55" x2="19" y2="55" stroke="#F0B93A" stroke-opacity="0.78" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+    </g>
+    <g class="fast-pulse-r">
+      <line x1="870" y1="0" x2="870" y2="110" stroke="url(#headlightPulse)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <line x1="861" y1="55" x2="874" y2="55" stroke="#68D6F0" stroke-opacity="0.78" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+    </g>
+  </g>
+
+  <!-- Stepped 90-degree double-framed corner brackets -->
+  <g fill="none" stroke="#E84D44" stroke-opacity="0.68" stroke-width="1.5">
+    <path d="M10 38 L10 18 L14 18 L14 14 L46 14" vector-effect="non-scaling-stroke"/>
+    <path d="M15 38 L15 22 L19 22 L19 19 L46 19" stroke="#C8D2E0" stroke-opacity="0.52" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <path d="M870 38 L870 18 L866 18 L866 14 L834 14" vector-effect="non-scaling-stroke"/>
+    <path d="M865 38 L865 22 L861 22 L861 19 L834 19" stroke="#C8D2E0" stroke-opacity="0.52" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <path d="M10 962 L10 982 L14 982 L14 986 L46 986" vector-effect="non-scaling-stroke"/>
+    <path d="M15 962 L15 978 L19 978 L19 981 L46 981" stroke="#C8D2E0" stroke-opacity="0.52" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <path d="M870 962 L870 982 L866 982 L866 986 L834 986" vector-effect="non-scaling-stroke"/>
+    <path d="M865 962 L865 978 L861 978 L861 981 L834 981" stroke="#C8D2E0" stroke-opacity="0.52" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  </g>
+
+  <!-- Subtle bottom composer baseline hairline & corner ticks (y=982) -->
+  <line x1="46" y1="982" x2="824" y2="982" stroke="#C8D2E0" stroke-opacity="0.28" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <g fill="none" stroke-width="1.5">
+    <line x1="46" y1="979" x2="46" y2="985" stroke="#E84D44" stroke-opacity="0.72" vector-effect="non-scaling-stroke"/>
+    <line x1="50" y1="980" x2="50" y2="984" stroke="#F0B93A" stroke-opacity="0.76" vector-effect="non-scaling-stroke"/>
+    <line x1="820" y1="980" x2="820" y2="984" stroke="#F0B93A" stroke-opacity="0.76" vector-effect="non-scaling-stroke"/>
+    <line x1="824" y1="979" x2="824" y2="985" stroke="#E84D44" stroke-opacity="0.72" vector-effect="non-scaling-stroke"/>
+  </g>
+
+  <!-- Blinking redline shift arrow near bottom-right composer corner -->
+  <g class="shift-caret" fill="none" stroke="#E84D44" stroke-width="1.5">
+    <path d="M832 979 L846 979 L839 985 Z" vector-effect="non-scaling-stroke"/>
+    <line x1="835" y1="981" x2="843" y2="981" stroke="#F0B93A" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>

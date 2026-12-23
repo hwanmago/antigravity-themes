@@ -1,0 +1,62 @@
+{
+  "id": "bebop-noir-dark",
+  "label": "Bebop Noir",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0B090D",
+    "foreground": "#ECE7DF",
+    "primary": "#E69F38",
+    "primaryForeground": "#0B090D",
+    "codeForeground": "#5CCEE0",
+    "sidebar": "#070609F2",
+    "card": "#141118EB",
+    "homeGlow": "#E69F3812",
+    "border": "#DFD7CC18",
+    "cardBorder": "#DFD7CC2B",
+    "link": "#5CCEE0",
+    "success": "#5ED198",
+    "warning": "#F0B94A",
+    "error": "#EB5B4E",
+    "sidebarStrong": "#060508",
+    "cardStrong": "#1A161F",
+    "borderStrong": "#DFD7CC30",
+    "cardBorderStrong": "#DFD7CC4A"
+  },
+  "syntax": {
+    "comment": "#7D7582",
+    "punctuation": "#A098A3",
+    "property": "#C4D6DA",
+    "deleted": "#EB5B4E",
+    "inserted": "#5ED198",
+    "tag": "#E69F38",
+    "constant": "#F0B94A",
+    "number": "#F2C86E",
+    "string": "#88D6B2",
+    "attrName": "#D8B98E",
+    "builtin": "#5CCEE0",
+    "operator": "#B6ABB8",
+    "variable": "#ECE7DF",
+    "attrValue": "#88D6B2",
+    "keyword": "#E69F38",
+    "function": "#F5F0E8",
+    "className": "#F0B94A",
+    "regex": "#EB5B4E"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/bebop-home.svg",
+      "rendering": "auto",
+      "opacity": 0.54
+    },
+    "chat": {
+      "src": "assets/bebop-chat.svg",
+      "rendering": "auto",
+      "opacity": 0.44
+    },
+    "chatColumn": {
+      "src": "assets/bebop-chat-column.svg",
+      "rendering": "auto",
+      "opacity": 0.48
+    }
+  }
+}

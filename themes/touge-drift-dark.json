@@ -1,0 +1,62 @@
+{
+  "id": "touge-drift-dark",
+  "label": "Touge Drift 86",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0B0C10",
+    "foreground": "#ECEEF0",
+    "primary": "#F0B93A",
+    "primaryForeground": "#0B0C10",
+    "codeForeground": "#68D6F0",
+    "sidebar": "#07080BF2",
+    "card": "#13161FEB",
+    "homeGlow": "#F0B93A18",
+    "border": "#8F9BB224",
+    "cardBorder": "#F0B93A3D",
+    "link": "#68D6F0",
+    "success": "#5ED48A",
+    "warning": "#F5C445",
+    "error": "#F05E54",
+    "sidebarStrong": "#050609",
+    "cardStrong": "#181C27",
+    "borderStrong": "#8F9BB23D",
+    "cardBorderStrong": "#F0B93A66"
+  },
+  "syntax": {
+    "comment": "#74829C",
+    "punctuation": "#92A0B8",
+    "property": "#68D6F0",
+    "deleted": "#F05E54",
+    "inserted": "#5ED48A",
+    "tag": "#F05E54",
+    "constant": "#F5C445",
+    "number": "#F2AA52",
+    "string": "#6DD694",
+    "attrName": "#F0B93A",
+    "builtin": "#68D6F0",
+    "operator": "#ABB9CF",
+    "variable": "#ECEEF0",
+    "attrValue": "#6DD694",
+    "keyword": "#F05E54",
+    "function": "#68D6F0",
+    "className": "#B896F5",
+    "regex": "#F5C445"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/touge-home.svg",
+      "rendering": "pixelated",
+      "opacity": 0.58
+    },
+    "chat": {
+      "src": "assets/touge-chat.svg",
+      "rendering": "pixelated",
+      "opacity": 0.5
+    },
+    "chatColumn": {
+      "src": "assets/touge-chat-column.svg",
+      "rendering": "auto",
+      "opacity": 0.48
+    }
+  }
+}

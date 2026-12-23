@@ -1,0 +1,505 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Ultra-faint analog CRT phosphor drafting grid -->
+    <pattern id="crtGrid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#5CCEE0" stroke-opacity="0.036" stroke-width="0.7"/>
+    </pattern>
+
+    <!-- Subtle vinyl micro-dot texture inside orbital aperture -->
+    <pattern id="dialDots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="0.75" fill="#ECE7DF" fill-opacity="0.16"/>
+    </pattern>
+
+    <!-- Smoked jazz-club brass & teal ambient sheen (no neon glow) -->
+    <radialGradient id="loungeSheen" cx="50%" cy="32%" r="54%">
+      <stop offset="0%" stop-color="#E69F38" stop-opacity="0.052"/>
+      <stop offset="38%" stop-color="#5CCEE0" stop-opacity="0.024"/>
+      <stop offset="72%" stop-color="#EB5B4E" stop-opacity="0.012"/>
+      <stop offset="100%" stop-color="#0B090D" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Radial fade mask for CRT drafting grid -->
+    <radialGradient id="gridFade" cx="50%" cy="35%" r="52%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="56%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="gridMask">
+      <rect x="0" y="0" width="1920" height="1080" fill="url(#gridFade)"/>
+    </mask>
+
+    <!-- Circular clip for orbital radar sweep -->
+    <clipPath id="radarAperture">
+      <circle cx="960" cy="346" r="204"/>
+    </clipPath>
+
+    <!-- Brass-to-cyan radar sweep wedge -->
+    <linearGradient id="sweepGrad" gradientUnits="userSpaceOnUse" x1="960" y1="142" x2="1126" y2="288">
+      <stop offset="0%" stop-color="#E69F38" stop-opacity="0.20"/>
+      <stop offset="48%" stop-color="#5CCEE0" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#5CCEE0" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Top telemetry rail fade -->
+    <linearGradient id="topRailGrad" gradientUnits="userSpaceOnUse" x1="300" y1="0" x2="1620" y2="0">
+      <stop offset="0%" stop-color="#E69F38" stop-opacity="0"/>
+      <stop offset="12%" stop-color="#E69F38" stop-opacity="0.34"/>
+      <stop offset="42%" stop-color="#EB5B4E" stop-opacity="0.32"/>
+      <stop offset="58%" stop-color="#5CCEE0" stop-opacity="0.32"/>
+      <stop offset="88%" stop-color="#E69F38" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#E69F38" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Flank vertical brass & vermilion framing strips -->
+    <linearGradient id="stripBrass" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="660">
+      <stop offset="0%" stop-color="#E69F38" stop-opacity="0"/>
+      <stop offset="14%" stop-color="#E69F38" stop-opacity="0.62"/>
+      <stop offset="82%" stop-color="#E69F38" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#E69F38" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="stripVermilion" gradientUnits="userSpaceOnUse" x1="0" y1="180" x2="0" y2="620">
+      <stop offset="0%" stop-color="#EB5B4E" stop-opacity="0"/>
+      <stop offset="16%" stop-color="#EB5B4E" stop-opacity="0.58"/>
+      <stop offset="84%" stop-color="#EB5B4E" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#EB5B4E" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="stripTeal" gradientUnits="userSpaceOnUse" x1="0" y1="160" x2="0" y2="640">
+      <stop offset="0%" stop-color="#5CCEE0" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#5CCEE0" stop-opacity="0.48"/>
+      <stop offset="84%" stop-color="#5CCEE0" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#5CCEE0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="eqGrad" gradientUnits="userSpaceOnUse" x1="0" y1="360" x2="0" y2="496">
+      <stop offset="0%" stop-color="#EB5B4E" stop-opacity="0.72"/>
+      <stop offset="28%" stop-color="#E69F38" stop-opacity="0.66"/>
+      <stop offset="72%" stop-color="#5CCEE0" stop-opacity="0.54"/>
+      <stop offset="100%" stop-color="#5CCEE0" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="craftFill" gradientUnits="userSpaceOnUse" x1="1460" y1="260" x2="1620" y2="500">
+      <stop offset="0%" stop-color="#E69F38" stop-opacity="0.10"/>
+      <stop offset="55%" stop-color="#5CCEE0" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#EB5B4E" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .radar-sweep {
+      transform-origin: 960px 346px;
+      animation: spinCW 34s linear infinite;
+    }
+    .ring-ccw {
+      transform-origin: 960px 346px;
+      animation: spinCCW 148s linear infinite;
+    }
+    .ring-cw {
+      transform-origin: 960px 346px;
+      animation: spinCW 196s linear infinite;
+    }
+    .orbit-dot {
+      transform-origin: 960px 346px;
+      animation: spinCW 58s linear infinite;
+    }
+    .live-pulse {
+      animation: softPulse 4.2s ease-in-out infinite;
+    }
+    .ping-a {
+      animation: nodeBlink 5.2s ease-in-out infinite;
+    }
+    .ping-b {
+      animation: nodeBlink 6.4s ease-in-out infinite 2.1s;
+    }
+    .eq-a {
+      transform-origin: 0px 494px;
+      animation: eqDanceA 2.2s ease-in-out infinite;
+    }
+    .eq-b {
+      transform-origin: 0px 494px;
+      animation: eqDanceB 1.8s ease-in-out infinite 0.35s;
+    }
+    .eq-c {
+      transform-origin: 0px 494px;
+      animation: eqDanceC 2.6s ease-in-out infinite 0.7s;
+    }
+    .eq-d {
+      transform-origin: 0px 494px;
+      animation: eqDanceA 2.0s ease-in-out infinite 1.05s;
+    }
+    .eq-e {
+      transform-origin: 0px 494px;
+      animation: eqDanceB 2.4s ease-in-out infinite 0.15s;
+    }
+    .hud-mono {
+      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.2em;
+    }
+    .hud-sec {
+      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.14em;
+    }
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes softPulse {
+      0%, 100% { opacity: 0.36; }
+      50% { opacity: 0.96; }
+    }
+    @keyframes nodeBlink {
+      0%, 100% { opacity: 0.28; }
+      50% { opacity: 0.92; }
+    }
+    @keyframes eqDanceA {
+      0%, 100% { transform: scaleY(0.58); }
+      45% { transform: scaleY(1.0); }
+      75% { transform: scaleY(0.74); }
+    }
+    @keyframes eqDanceB {
+      0%, 100% { transform: scaleY(0.82); }
+      40% { transform: scaleY(0.46); }
+      78% { transform: scaleY(0.96); }
+    }
+    @keyframes eqDanceC {
+      0%, 100% { transform: scaleY(0.48); }
+      50% { transform: scaleY(0.94); }
+      82% { transform: scaleY(0.66); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .radar-sweep, .ring-ccw, .ring-cw, .orbit-dot,
+      .live-pulse, .ping-a, .ping-b,
+      .eq-a, .eq-b, .eq-c, .eq-d, .eq-e {
+        animation: none;
+      }
+    }
+  </style>
+
+  <!-- Smoked jazz-club noir base & ambient sheen -->
+  <rect x="0" y="0" width="1920" height="1080" fill="#0B090D"/>
+  <rect x="0" y="0" width="1920" height="1080" fill="url(#loungeSheen)"/>
+  <rect x="0" y="0" width="1920" height="1080" fill="url(#crtGrid)" mask="url(#gridMask)"/>
+
+  <!-- Restrained horizontal jazz-club brass register lines in upper/lower bands -->
+  <g fill="none">
+    <line x1="300" y1="62" x2="1620" y2="62" stroke="url(#topRailGrad)" stroke-width="1"/>
+    <g stroke="#E69F38">
+      <line x1="320" y1="53" x2="320" y2="62" stroke-opacity="0.42" stroke-width="1"/>
+      <line x1="380" y1="58" x2="380" y2="62" stroke-opacity="0.18" stroke-width="0.9"/>
+      <line x1="440" y1="54" x2="440" y2="62" stroke-opacity="0.32" stroke-width="1"/>
+      <line x1="500" y1="58" x2="500" y2="62" stroke-opacity="0.16" stroke-width="0.9"/>
+      <line x1="560" y1="53" x2="560" y2="62" stroke="#5CCEE0" stroke-opacity="0.34" stroke-width="1"/>
+      <line x1="620" y1="58" x2="620" y2="62" stroke-opacity="0.16" stroke-width="0.9"/>
+      <line x1="680" y1="54" x2="680" y2="62" stroke-opacity="0.28" stroke-width="1"/>
+      <line x1="740" y1="58" x2="740" y2="62" stroke-opacity="0.16" stroke-width="0.9"/>
+      <line x1="800" y1="54" x2="800" y2="62" stroke="#EB5B4E" stroke-opacity="0.34" stroke-width="1"/>
+      <line x1="860" y1="58" x2="860" y2="62" stroke-opacity="0.16" stroke-width="0.9"/>
+      <line x1="1060" y1="58" x2="1060" y2="62" stroke-opacity="0.16" stroke-width="0.9"/>
+      <line x1="1120" y1="54" x2="1120" y2="62" stroke="#EB5B4E" stroke-opacity="0.34" stroke-width="1"/>
+      <line x1="1180" y1="58" x2="1180" y2="62" stroke-opacity="0.16" stroke-width="0.9"/>
+      <line x1="1240" y1="54" x2="1240" y2="62" stroke-opacity="0.28" stroke-width="1"/>
+      <line x1="1300" y1="58" x2="1300" y2="62" stroke-opacity="0.16" stroke-width="0.9"/>
+      <line x1="1360" y1="53" x2="1360" y2="62" stroke="#5CCEE0" stroke-opacity="0.34" stroke-width="1"/>
+      <line x1="1420" y1="58" x2="1420" y2="62" stroke-opacity="0.16" stroke-width="0.9"/>
+      <line x1="1480" y1="54" x2="1480" y2="62" stroke-opacity="0.32" stroke-width="1"/>
+      <line x1="1540" y1="58" x2="1540" y2="62" stroke-opacity="0.18" stroke-width="0.9"/>
+      <line x1="1600" y1="53" x2="1600" y2="62" stroke-opacity="0.42" stroke-width="1"/>
+    </g>
+    <!-- Small Saul Bass geometric accent tab under left & right top rail -->
+    <rect x="320" y="64" width="38" height="2.5" fill="#EB5B4E" fill-opacity="0.64"/>
+    <rect x="362" y="64" width="16" height="2.5" fill="#E69F38" fill-opacity="0.58"/>
+    <rect x="1562" y="64" width="38" height="2.5" fill="#5CCEE0" fill-opacity="0.58"/>
+    <rect x="1542" y="64" width="16" height="2.5" fill="#E69F38" fill-opacity="0.58"/>
+    <!-- Center brass azimuth chevron -->
+    <polygon points="960,64 955,72 965,72" fill="#E69F38" fill-opacity="0.78"/>
+  </g>
+
+  <!-- Analog CRT bounty-terminal top monospace telemetry -->
+  <g class="hud-mono" font-size="10">
+    <text x="320" y="46" fill="#E69F38" fill-opacity="0.80">SESSION // 01</text>
+    <text x="488" y="46" fill="#ECE7DF" fill-opacity="0.46" font-size="9">BPM 132</text>
+    <text x="960" y="83" fill="#ECE7DF" fill-opacity="0.72" text-anchor="middle">GATE-07  ·  33°14′N  118°24′W</text>
+    <text x="1600" y="46" fill="#5CCEE0" fill-opacity="0.80" text-anchor="end">BOUNTY NET</text>
+    <circle cx="1484" cy="42.5" r="2.6" fill="#EB5B4E" class="live-pulse"/>
+  </g>
+
+  <!-- Subtle outer framing brackets tying flanks to orbital center dial -->
+  <g fill="none">
+    <path d="M 556 140 L 556 118 L 592 118" stroke="#E69F38" stroke-opacity="0.28" stroke-width="1.1"/>
+    <path d="M 1364 140 L 1364 118 L 1328 118" stroke="#5CCEE0" stroke-opacity="0.28" stroke-width="1.1"/>
+    <path d="M 556 556 L 556 578 L 592 578" stroke="#EB5B4E" stroke-opacity="0.32" stroke-width="1.1"/>
+    <path d="M 1364 556 L 1364 578 L 1328 578" stroke="#E69F38" stroke-opacity="0.28" stroke-width="1.1"/>
+    <!-- Delicate leader rules -->
+    <line x1="486" y1="346" x2="688" y2="346" stroke="#ECE7DF" stroke-opacity="0.12" stroke-width="0.9" stroke-dasharray="4 7"/>
+    <line x1="1232" y1="346" x2="1434" y2="346" stroke="#ECE7DF" stroke-opacity="0.12" stroke-width="0.9" stroke-dasharray="4 7"/>
+  </g>
+
+  <!-- Center Orbital Radar & Vinyl-Groove Dial (centered above home prompt) -->
+  <g clip-path="url(#radarAperture)">
+    <circle cx="960" cy="346" r="204" fill="url(#dialDots)"/>
+    <g class="radar-sweep">
+      <path d="M 960 346 L 960 142 A 204 204 0 0 1 1122 222 Z" fill="url(#sweepGrad)"/>
+      <line x1="960" y1="346" x2="960" y2="142" stroke="#E69F38" stroke-opacity="0.58" stroke-width="1.25"/>
+    </g>
+  </g>
+
+  <!-- Concentric vinyl-groove & orbital arc rings -->
+  <g fill="none">
+    <!-- Subtle angled Saul Bass horizon accents behind dial -->
+    <line x1="704" y1="454" x2="778" y2="412" stroke="#EB5B4E" stroke-opacity="0.24" stroke-width="1.4"/>
+    <line x1="1142" y1="280" x2="1216" y2="238" stroke="#E69F38" stroke-opacity="0.24" stroke-width="1.4"/>
+
+    <!-- Fine concentric vinyl grooves -->
+    <circle cx="960" cy="346" r="204" stroke="#5CCEE0" stroke-opacity="0.26" stroke-width="1"/>
+    <circle cx="960" cy="346" r="186" stroke="#ECE7DF" stroke-opacity="0.065" stroke-width="0.8"/>
+    <circle cx="960" cy="346" r="170" stroke="#E69F38" stroke-opacity="0.12" stroke-width="0.85"/>
+    <circle cx="960" cy="346" r="154" stroke="#ECE7DF" stroke-opacity="0.055" stroke-width="0.8"/>
+    <circle cx="960" cy="346" r="136" stroke="#5CCEE0" stroke-opacity="0.16" stroke-width="0.85" stroke-dasharray="3 8"/>
+    <circle cx="960" cy="346" r="112" stroke="#ECE7DF" stroke-opacity="0.06" stroke-width="0.8"/>
+    <circle cx="960" cy="346" r="88" stroke="#E69F38" stroke-opacity="0.18" stroke-width="0.9"/>
+    <circle cx="960" cy="346" r="56" stroke="#EB5B4E" stroke-opacity="0.16" stroke-width="0.8"/>
+    <circle cx="960" cy="346" r="24" stroke="#E69F38" stroke-opacity="0.34" stroke-width="1"/>
+
+    <!-- Tilted Kepler orbital transfer ellipses -->
+    <ellipse cx="960" cy="346" rx="224" ry="86" transform="rotate(-18 960 346)" stroke="#E69F38" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="10 6"/>
+    <ellipse cx="960" cy="346" rx="196" ry="68" transform="rotate(24 960 346)" stroke="#5CCEE0" stroke-opacity="0.18" stroke-width="0.9"/>
+
+    <!-- Axis hairlines -->
+    <line x1="744" y1="346" x2="1176" y2="346" stroke="#ECE7DF" stroke-opacity="0.10" stroke-width="0.8"/>
+    <line x1="960" y1="130" x2="960" y2="562" stroke="#ECE7DF" stroke-opacity="0.10" stroke-width="0.8"/>
+
+    <!-- Counter-rotating bearing ring -->
+    <g class="ring-ccw">
+      <circle cx="960" cy="346" r="218" stroke="#E69F38" stroke-opacity="0.24" stroke-width="3" stroke-dasharray="1 16"/>
+      <path d="M 960 120 A 226 226 0 0 1 1164 248" stroke="#5CCEE0" stroke-opacity="0.34" stroke-width="1.2"/>
+      <path d="M 756 444 A 226 226 0 0 1 960 572" stroke="#E69F38" stroke-opacity="0.28" stroke-width="1.15"/>
+      <path d="M 1110 176 A 226 226 0 0 1 1152 224" stroke="#EB5B4E" stroke-opacity="0.72" stroke-width="2"/>
+    </g>
+
+    <!-- Outer slow segmented azimuth ring -->
+    <g class="ring-cw">
+      <circle cx="960" cy="346" r="246" stroke="#5CCEE0" stroke-opacity="0.12" stroke-width="0.9" stroke-dasharray="84 48 112 64 68 56"/>
+      <line x1="960" y1="93" x2="960" y2="104" stroke="#E69F38" stroke-opacity="0.52" stroke-width="1.1"/>
+      <line x1="960" y1="588" x2="960" y2="599" stroke="#E69F38" stroke-opacity="0.52" stroke-width="1.1"/>
+      <line x1="707" y1="346" x2="718" y2="346" stroke="#5CCEE0" stroke-opacity="0.46" stroke-width="1.1"/>
+      <line x1="1202" y1="346" x2="1213" y2="346" stroke="#5CCEE0" stroke-opacity="0.46" stroke-width="1.1"/>
+    </g>
+
+    <!-- Slow orbiting transit beacon -->
+    <g class="orbit-dot">
+      <circle cx="960" cy="142" r="3" fill="#5CCEE0" fill-opacity="0.82"/>
+      <circle cx="960" cy="142" r="7" stroke="#5CCEE0" stroke-opacity="0.34" stroke-width="0.8"/>
+    </g>
+
+    <!-- Center crosshair -->
+    <line x1="948" y1="346" x2="972" y2="346" stroke="#ECE7DF" stroke-opacity="0.52" stroke-width="1"/>
+    <line x1="960" y1="334" x2="960" y2="358" stroke="#ECE7DF" stroke-opacity="0.52" stroke-width="1"/>
+  </g>
+
+  <!-- Subtle orbital sector beacons & labels -->
+  <g>
+    <circle cx="844" cy="242" r="2.6" fill="#E69F38" class="ping-a"/>
+    <circle cx="844" cy="242" r="6.5" fill="none" stroke="#E69F38" stroke-opacity="0.32" stroke-width="0.9" class="ping-a"/>
+    <circle cx="1096" cy="296" r="2.5" fill="#5CCEE0" class="ping-b"/>
+    <circle cx="1032" cy="442" r="2.6" fill="#5ED198" class="ping-a"/>
+    <circle cx="812" cy="410" r="2.8" fill="#EB5B4E" class="live-pulse"/>
+    <circle cx="812" cy="410" r="7.2" fill="none" stroke="#EB5B4E" stroke-opacity="0.40" stroke-width="0.9" class="live-pulse"/>
+  </g>
+  <g class="hud-sec" font-size="8.5">
+    <text x="1162" y="218" fill="#EB5B4E" fill-opacity="0.80">GATE-07</text>
+    <text x="752" y="458" fill="#E69F38" fill-opacity="0.62" text-anchor="end">PHASE · 03</text>
+    <text x="1168" y="476" fill="#5CCEE0" fill-opacity="0.60">SYNC · 132</text>
+    <text x="760" y="220" fill="#ECE7DF" fill-opacity="0.46" text-anchor="end">ARC 01</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- LEFT CROP-SAFE FLANK (x=280..480): Saul Bass Strips + Jazz Equalizer -->
+  <!-- =================================================================== -->
+  <g>
+    <!-- Asymmetrical Saul Bass-inspired geometric framing strips -->
+    <polygon points="292,158 308,144 308,582 292,596" fill="url(#stripVermilion)"/>
+    <polygon points="315,192 321,186 321,548 315,554" fill="url(#stripBrass)"/>
+    <rect x="328" y="228" width="2.5" height="296" fill="url(#stripTeal)"/>
+    <!-- Crisp diagonal cut bars -->
+    <polygon points="292,610 356,592 356,598 292,616" fill="#E69F38" fill-opacity="0.46"/>
+    <polygon points="292,624 334,612 334,617 292,629" fill="#EB5B4E" fill-opacity="0.52"/>
+    <rect x="342" y="611" width="14" height="3" fill="#5CCEE0" fill-opacity="0.52"/>
+
+    <!-- Framing corner brackets for left telemetry module -->
+    <g fill="none" stroke="#E69F38" stroke-opacity="0.30" stroke-width="1">
+      <path d="M 342 214 L 342 198 L 358 198"/>
+      <path d="M 468 214 L 468 198 L 452 198"/>
+      <path d="M 342 544 L 342 560 L 358 560"/>
+      <path d="M 468 544 L 468 560 L 452 560"/>
+    </g>
+
+    <!-- Left flank monospace telemetry -->
+    <g class="hud-sec" font-size="8.5">
+      <text x="346" y="188" fill="#E69F38" fill-opacity="0.78">SESSION // 01</text>
+      <text x="346" y="232" fill="#ECE7DF" fill-opacity="0.54">TEMPO</text>
+      <text x="464" y="232" fill="#5CCEE0" fill-opacity="0.76" text-anchor="end">BPM 132</text>
+      <line x1="346" y1="242" x2="464" y2="242" stroke="#ECE7DF" stroke-opacity="0.14" stroke-width="0.9"/>
+    </g>
+
+    <!-- Stylized vinyl half-disc groove arc -->
+    <g fill="none">
+      <path d="M 348 332 A 54 54 0 0 1 456 332" stroke="#E69F38" stroke-opacity="0.34" stroke-width="1.2"/>
+      <path d="M 358 332 A 44 44 0 0 1 446 332" stroke="#ECE7DF" stroke-opacity="0.14" stroke-width="0.8"/>
+      <path d="M 368 332 A 34 34 0 0 1 436 332" stroke="#5CCEE0" stroke-opacity="0.22" stroke-width="0.9"/>
+      <path d="M 378 332 A 24 24 0 0 1 426 332" stroke="#EB5B4E" stroke-opacity="0.38" stroke-width="1.2"/>
+      <circle cx="402" cy="332" r="5" fill="#E69F38" fill-opacity="0.62"/>
+      <circle cx="402" cy="332" r="1.8" fill="#0B090D"/>
+      <line x1="346" y1="336" x2="464" y2="336" stroke="#ECE7DF" stroke-opacity="0.18" stroke-width="0.9"/>
+    </g>
+    <g class="hud-sec" font-size="8">
+      <text x="405" y="352" fill="#ECE7DF" fill-opacity="0.46" text-anchor="middle">SIDE A · 33 RPM</text>
+    </g>
+
+    <!-- Animated jazz-equalizer ticks (12 precision bars) -->
+    <g>
+      <line x1="346" y1="494" x2="464" y2="494" stroke="#E69F38" stroke-opacity="0.38" stroke-width="1"/>
+      <line x1="346" y1="430" x2="464" y2="430" stroke="#ECE7DF" stroke-opacity="0.08" stroke-width="0.8" stroke-dasharray="2 4"/>
+      <line x1="346" y1="396" x2="464" y2="396" stroke="#ECE7DF" stroke-opacity="0.08" stroke-width="0.8" stroke-dasharray="2 4"/>
+      <g fill="url(#eqGrad)">
+        <rect class="eq-a" x="348" y="426" width="5" height="68"/>
+        <rect class="eq-b" x="358" y="400" width="5" height="94"/>
+        <rect class="eq-c" x="368" y="378" width="5" height="116"/>
+        <rect class="eq-d" x="378" y="410" width="5" height="84"/>
+        <rect class="eq-e" x="388" y="366" width="5" height="128"/>
+        <rect class="eq-a" x="398" y="388" width="5" height="106"/>
+        <rect class="eq-c" x="408" y="372" width="5" height="122"/>
+        <rect class="eq-b" x="418" y="416" width="5" height="78"/>
+        <rect class="eq-e" x="428" y="394" width="5" height="100"/>
+        <rect class="eq-d" x="438" y="420" width="5" height="74"/>
+        <rect class="eq-b" x="448" y="438" width="5" height="56"/>
+        <rect class="eq-c" x="458" y="408" width="5" height="86"/>
+      </g>
+      <!-- Tiny peak dots -->
+      <g fill="#EB5B4E" fill-opacity="0.62">
+        <rect x="388" y="358" width="5" height="2"/>
+        <rect x="408" y="364" width="5" height="2"/>
+        <rect x="368" y="370" width="5" height="2"/>
+      </g>
+    </g>
+
+    <g class="hud-sec" font-size="8">
+      <text x="346" y="514" fill="#5CCEE0" fill-opacity="0.62">CH-01</text>
+      <text x="405" y="514" fill="#E69F38" fill-opacity="0.62" text-anchor="middle">BRASS</text>
+      <text x="464" y="514" fill="#ECE7DF" fill-opacity="0.48" text-anchor="end">CH-04</text>
+    </g>
+    <!-- Small status bar cluster -->
+    <g>
+      <rect x="346" y="530" width="14" height="3" fill="#5ED198" fill-opacity="0.58"/>
+      <rect x="364" y="530" width="14" height="3" fill="#5CCEE0" fill-opacity="0.54"/>
+      <rect x="382" y="530" width="14" height="3" fill="#E69F38" fill-opacity="0.64"/>
+      <rect x="400" y="530" width="14" height="3" fill="#E69F38" fill-opacity="0.42"/>
+      <rect x="418" y="530" width="14" height="3" fill="#EB5B4E" fill-opacity="0.68" class="live-pulse"/>
+      <rect x="436" y="530" width="14" height="3" fill="#ECE7DF" fill-opacity="0.22"/>
+    </g>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- RIGHT CROP-SAFE FLANK (x=1440..1640): Strips + Original Starfighter Wire -->
+  <!-- ========================================================================= -->
+  <g>
+    <!-- Asymmetrical Saul Bass-inspired framing strips (offset rhythm vs left) -->
+    <polygon points="1612,172 1628,186 1628,572 1612,558" fill="url(#stripBrass)"/>
+    <polygon points="1599,144 1605,150 1605,594 1599,588" fill="url(#stripVermilion)"/>
+    <rect x="1589" y="210" width="2.5" height="320" fill="url(#stripTeal)"/>
+    <!-- Crisp diagonal cut bars -->
+    <polygon points="1564,598 1628,616 1628,622 1564,604" fill="#EB5B4E" fill-opacity="0.50"/>
+    <polygon points="1586,618 1628,630 1628,635 1586,623" fill="#E69F38" fill-opacity="0.44"/>
+    <rect x="1564" y="616" width="14" height="3" fill="#5CCEE0" fill-opacity="0.52"/>
+
+    <!-- Framing corner brackets for right schematic module -->
+    <g fill="none" stroke="#5CCEE0" stroke-opacity="0.30" stroke-width="1">
+      <path d="M 1452 214 L 1452 198 L 1468 198"/>
+      <path d="M 1578 214 L 1578 198 L 1562 198"/>
+      <path d="M 1452 544 L 1452 560 L 1468 560"/>
+      <path d="M 1578 544 L 1578 560 L 1562 560"/>
+    </g>
+
+    <!-- Right flank monospace telemetry -->
+    <g class="hud-sec" font-size="8.5">
+      <text x="1574" y="188" fill="#5CCEE0" fill-opacity="0.78" text-anchor="end">BOUNTY NET</text>
+      <text x="1456" y="232" fill="#E69F38" fill-opacity="0.76">GATE-07</text>
+      <text x="1574" y="232" fill="#ECE7DF" fill-opacity="0.54" text-anchor="end">MK-IV</text>
+      <line x1="1456" y1="242" x2="1574" y2="242" stroke="#ECE7DF" stroke-opacity="0.14" stroke-width="0.9"/>
+    </g>
+
+    <!-- Original Geometric Needle-Nose Starfighter Wireframe Schematic -->
+    <!-- (Top-down orthographic blueprint, slim canard interceptor — 100% original geometry) -->
+    <g transform="translate(1515, 382)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Drafting centerline & horizontal station ticks -->
+      <line x1="0" y1="-122" x2="0" y2="112" stroke="#ECE7DF" stroke-opacity="0.16" stroke-width="0.8" stroke-dasharray="3 5"/>
+      <line x1="-54" y1="18" x2="54" y2="18" stroke="#5CCEE0" stroke-opacity="0.14" stroke-width="0.8" stroke-dasharray="2 5"/>
+      <line x1="-42" y1="-52" x2="42" y2="-52" stroke="#E69F38" stroke-opacity="0.14" stroke-width="0.8" stroke-dasharray="2 5"/>
+
+      <!-- Main slim fuselage & needle-nose sensor lance -->
+      <polygon points="0,-116 4,-72 11,-24 16,24 12,72 7,90 -7,90 -12,72 -16,24 -11,-24 -4,-72"
+               fill="url(#craftFill)" stroke="#ECE7DF" stroke-opacity="0.52" stroke-width="1.1"/>
+      <!-- Forward lance tip -->
+      <line x1="0" y1="-116" x2="0" y2="-92" stroke="#EB5B4E" stroke-opacity="0.72" stroke-width="1.2"/>
+      <!-- Angular cockpit canopy wireframe (hexagonal facet) -->
+      <polygon points="0,-42 6,-24 6,6 0,18 -6,6 -6,-24" stroke="#5CCEE0" stroke-opacity="0.68" stroke-width="1"/>
+      <line x1="0" y1="-42" x2="0" y2="18" stroke="#5CCEE0" stroke-opacity="0.34" stroke-width="0.8"/>
+
+      <!-- Forward swept diamond canards -->
+      <polygon points="-7,-52 -32,-38 -28,-32 -10,-36" stroke="#E69F38" stroke-opacity="0.64" stroke-width="1"/>
+      <polygon points="7,-52 32,-38 28,-32 10,-36" stroke="#E69F38" stroke-opacity="0.64" stroke-width="1"/>
+
+      <!-- Main split-delta swept wing struts (distinctive original silhouette) -->
+      <polygon points="-13,-4 -54,30 -54,48 -36,52 -15,34" stroke="#E69F38" stroke-opacity="0.68" stroke-width="1.05"/>
+      <polygon points="13,-4 54,30 54,48 36,52 15,34" stroke="#E69F38" stroke-opacity="0.68" stroke-width="1.05"/>
+      <!-- Wingtip stabilizer fins & internal truss lines -->
+      <line x1="-54" y1="30" x2="-54" y2="62" stroke="#EB5B4E" stroke-opacity="0.68" stroke-width="1.4"/>
+      <line x1="54" y1="30" x2="54" y2="62" stroke="#EB5B4E" stroke-opacity="0.68" stroke-width="1.4"/>
+      <line x1="-15" y1="18" x2="-44" y2="42" stroke="#5CCEE0" stroke-opacity="0.36" stroke-width="0.8"/>
+      <line x1="15" y1="18" x2="44" y2="42" stroke="#5CCEE0" stroke-opacity="0.36" stroke-width="0.8"/>
+
+      <!-- Aft angular tailplanes & recessed thruster cowling -->
+      <polygon points="-12,62 -28,76 -26,86 -10,82" stroke="#5CCEE0" stroke-opacity="0.54" stroke-width="0.95"/>
+      <polygon points="12,62 28,76 26,86 10,82" stroke="#5CCEE0" stroke-opacity="0.54" stroke-width="0.95"/>
+      <line x1="-8" y1="90" x2="-10" y2="98" stroke="#E69F38" stroke-opacity="0.62" stroke-width="1"/>
+      <line x1="8" y1="90" x2="10" y2="98" stroke="#E69F38" stroke-opacity="0.62" stroke-width="1"/>
+      <line x1="-10" y1="98" x2="10" y2="98" stroke="#EB5B4E" stroke-opacity="0.72" stroke-width="1.2"/>
+      <!-- Subtle thruster plume tick -->
+      <line x1="-4" y1="103" x2="-4" y2="112" stroke="#5CCEE0" stroke-opacity="0.48" stroke-width="0.9" class="ping-b"/>
+      <line x1="0" y1="103" x2="0" y2="118" stroke="#E69F38" stroke-opacity="0.58" stroke-width="1" class="ping-a"/>
+      <line x1="4" y1="103" x2="4" y2="112" stroke="#5CCEE0" stroke-opacity="0.48" stroke-width="0.9" class="ping-b"/>
+
+      <!-- Technical callout brackets & micro ticks -->
+      <polyline points="20,-64 36,-76 48,-76" stroke="#5CCEE0" stroke-opacity="0.42" stroke-width="0.8"/>
+      <circle cx="20" cy="-64" r="1.5" fill="#5CCEE0" fill-opacity="0.70"/>
+      <polyline points="-38,54 -46,72 -56,72" stroke="#E69F38" stroke-opacity="0.42" stroke-width="0.8"/>
+      <circle cx="-38" cy="54" r="1.5" fill="#E69F38" fill-opacity="0.70"/>
+    </g>
+
+    <g class="hud-sec" font-size="8">
+      <text x="1456" y="514" fill="#ECE7DF" fill-opacity="0.48">SPAN 9.4M</text>
+      <text x="1574" y="514" fill="#5ED198" fill-opacity="0.68" text-anchor="end">SYS OK</text>
+    </g>
+    <g>
+      <rect x="1474" y="530" width="14" height="3" fill="#ECE7DF" fill-opacity="0.22"/>
+      <rect x="1492" y="530" width="14" height="3" fill="#EB5B4E" fill-opacity="0.68" class="live-pulse"/>
+      <rect x="1510" y="530" width="14" height="3" fill="#E69F38" fill-opacity="0.42"/>
+      <rect x="1528" y="530" width="14" height="3" fill="#E69F38" fill-opacity="0.64"/>
+      <rect x="1546" y="530" width="14" height="3" fill="#5CCEE0" fill-opacity="0.54"/>
+      <rect x="1564" y="530" width="14" height="3" fill="#5ED198" fill-opacity="0.58"/>
+    </g>
+  </g>
+
+  <!-- Center bottom restrained session-track equalizer ticks -->
+  <g>
+    <rect x="866" y="592" width="16" height="3.5" fill="#5ED198" fill-opacity="0.54"/>
+    <rect x="886" y="592" width="16" height="3.5" fill="#5CCEE0" fill-opacity="0.50"/>
+    <rect x="906" y="592" width="16" height="3.5" fill="#E69F38" fill-opacity="0.66"/>
+    <rect x="926" y="592" width="16" height="3.5" fill="#E69F38" fill-opacity="0.46"/>
+    <rect x="946" y="592" width="28" height="3.5" fill="#ECE7DF" fill-opacity="0.34"/>
+    <rect x="978" y="592" width="16" height="3.5" fill="#EB5B4E" fill-opacity="0.80" class="live-pulse"/>
+    <rect x="998" y="592" width="16" height="3.5" fill="#E69F38" fill-opacity="0.58"/>
+    <rect x="1018" y="592" width="16" height="3.5" fill="#5CCEE0" fill-opacity="0.50"/>
+    <rect x="1038" y="592" width="16" height="3.5" fill="#5ED198" fill-opacity="0.44"/>
+  </g>
+</svg>
