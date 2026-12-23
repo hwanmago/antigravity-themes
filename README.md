@@ -75,7 +75,7 @@ Nostalgic 1989 dot-matrix LCD + classic RPG dialog frame (100% original pixel ar
 
 ### 6. Poké Retro (`Dark` + `Light` Paired)
 
-Classic handheld monster-catching RPG & Pokédex hardware homage (100% original geometric pixel art, zero copyrighted sprites or logos). Features a stepped crimson bezel with glass lens & 3 status LEDs, `LV`/`HP`/`DEX`/`EXP` bitmap status plates, geometric capture-capsule emblem, tall-grass route horizon, double-framed crimson RPG rails, an elemental Fire/Water/Grass/Electric/Psychic syntax palette, and **two animated 16×16 pixel companions** (**Spark Mouse** & **Ember Lizard**) strolling with 2-frame walk/flame cycles, turnaround flips, and celebratory hops along the Home route and right above the chat composer.
+Classic handheld monster-catching RPG & Pokédex hardware homage (100% original geometric pixel art, zero copyrighted sprites or logos). Features a stepped crimson bezel with glass lens & 3 status LEDs, `LV`/`HP`/`DEX`/`EXP` bitmap status plates, geometric capture-capsule emblem, tall-grass route horizon, double-framed crimson RPG rails, an elemental Fire/Water/Grass/Electric/Psychic syntax palette, and **two compact animated pixel companions** (**Spark Mouse** & **Ember Lizard**) seated right above the chat composer — patrolling, flipping, hopping, and periodically firing a **2-frame electric lightning bolt** and **fire-breath stream** (with clean `prefers-reduced-motion` support).
 
 #### Dark Mode (Night Route / Pokédex Dark)
 | Home | Chat |
